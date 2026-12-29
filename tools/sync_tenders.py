@@ -51,6 +51,12 @@ def save(name, obj):
     os.chmod(tmp, 0o640); os.replace(tmp, OUT + "/" + name)
     os.system("chown root:www-data %s/%s" % (OUT, name))
 today = datetime.date.today().isoformat()
+def nrm(s):
+    s = re.sub(r"[\u0640\u064B-\u0652]", "", str(s or "")).replace("ی", "ي").replace("ـ", "")
+    s = re.sub("[أإآ]", "ا", s).replace("ة", "ه").replace("ى", "ي")
+    return re.sub(r"\s+", " ", s.split(" — ")[0].split(" - ")[0]).strip()
+try: ENTC = json.load(open(OUT + "/ent_contacts.json", encoding="utf-8"))
+except Exception: ENTC = {}
 rows, det_pub, det_mem, stats = {}, {}, {}, {"skip_mil": 0, "skip_open_noct": 0}
 for f in sorted(glob.glob("/var/www/tenders/*/.private/tenders-full.json")) + sorted(glob.glob(OUT + "/ext/*.json")):
     site = "ext" if "/ext/" in f else f.split("/")[4]
@@ -68,6 +74,11 @@ for f in sorted(glob.glob("/var/www/tenders/*/.private/tenders-full.json")) + so
         email = det.get("email") or ""
         has_ct = bool(email or [c for c in ct if c[0].lower() in ("phone", "email", "tel", "mobile", "fax", "contact")])
         close = r[11] or ""; st = "o" if close >= today else "c"
+        if not has_ct and st == "o":
+            ec = ENTC.get(cc + "|" + nrm(r[8] or r[9]))
+            if ec and (ec.get("email") or ec.get("phone") or ec.get("contact")):
+                ct += [c for c in (["email", ec.get("email")], ["phone", ec.get("phone")], ["contact page", ec.get("contact")], ["website", ec.get("site")]) if c[1]]
+                email = email or ec.get("email") or ""; has_ct = True; stats["enriched"] = stats.get("enriched", 0) + 1
         if st == "o" and not has_ct: stats["skip_open_noct"] += 1; continue
         ref = r[0]
         if ref in rows and rows[ref][9] and not has_ct: continue

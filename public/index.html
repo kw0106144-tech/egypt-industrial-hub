@@ -85,11 +85,32 @@ section[hidden]{display:none!important}
 .qc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;max-width:640px}
 .qc button{border:1px solid rgba(255,255,255,.3);background:rgba(10,20,56,.35);color:#fff;border-radius:99px;padding:6px 13px;font-size:14px;cursor:pointer;backdrop-filter:blur(6px)}
 .qc button:hover{background:#fff;color:#0a1438}
-.lv{position:absolute;inset-inline-end:max(5vw,16px);bottom:clamp(96px,11vw,130px);width:330px;background:rgba(255,255,255,.96);color:#0f1420;border-radius:18px;padding:16px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-decoration:none;display:block;transition:transform .25s}
-.lv:hover{transform:translateY(-4px)}
-.lv small{display:flex;justify-content:space-between;color:#e3121b;font-weight:700;font-size:13px}
-.lv b{display:block;font-size:15.5px;line-height:1.45;margin:6px 0;min-height:4.3em;transition:opacity .35s}
-.lv span{color:#596273;font-size:13.5px}
+.lv{position:absolute;inset-inline-end:max(5vw,16px);bottom:clamp(96px,11vw,130px);width:350px;display:block;text-decoration:none;color:#fff;border-radius:20px;padding:1.5px;background:conic-gradient(from var(--ang,0deg),#e3121b,#ff8a3d,#1b3a8f,#e3121b);animation:lvspin 6s linear infinite;box-shadow:0 30px 70px rgba(0,0,0,.45);transition:transform .3s}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes lvspin{to{--ang:360deg}}
+.lv:hover{transform:translateY(-5px) scale(1.01)}
+.lv:before,.lv:after{content:"";position:absolute;inset-inline:14px;height:100%;border-radius:20px;background:rgba(255,255,255,.08);z-index:-1;backdrop-filter:blur(6px)}
+.lv:before{bottom:-9px;inset-inline:10px}.lv:after{bottom:-17px;inset-inline:22px;background:rgba(255,255,255,.05)}
+.lv .lvi{background:linear-gradient(160deg,rgba(14,20,34,.93),rgba(24,32,54,.9));border-radius:19px;padding:15px 17px 13px;overflow:hidden;position:relative;backdrop-filter:blur(14px)}
+.lv .lvi:after{content:"";position:absolute;top:-60%;inset-inline-start:-40%;width:60%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent);transform:rotate(12deg);animation:lvshine 4.5s ease-in-out infinite}
+@keyframes lvshine{0%{inset-inline-start:-60%}60%,100%{inset-inline-start:130%}}
+.lv small{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12.5px;letter-spacing:.2px}
+.lv .lvh{display:flex;align-items:center;gap:7px;color:#ff6b6b}
+.lv .lvh i{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 0 rgba(255,59,59,.7);animation:lvpulse 1.4s infinite}
+@keyframes lvpulse{70%{box-shadow:0 0 0 9px rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
+.lv #lvn{color:#9aa6bf;font-weight:600;font-variant-numeric:tabular-nums}
+.lv .lvs{position:relative;min-height:6.6em;margin-top:8px}
+.lv .lvx{position:absolute;inset:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.lv .lvx.in{transform:translateY(16px);opacity:0}.lv .lvx.out{transform:translateY(-18px);opacity:0}
+.lv b{display:block;font-size:15.5px;line-height:1.5;color:#fff;max-height:4.6em;overflow:hidden}
+.lv .lve{display:block;color:#aab4c8;font-size:12.8px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv .lvc{display:flex;gap:6px;margin-top:11px;direction:ltr;justify-content:flex-end}
+.lv .lvc span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:4px 7px;min-width:42px;text-align:center;font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;color:#fff;line-height:1.1}
+.lv .lvc span em{display:block;font-style:normal;font-weight:600;font-size:9.5px;color:#9aa6bf;margin-top:2px}
+.lv .lvc span.u{background:rgba(227,18,27,.22);border-color:rgba(255,80,80,.5)}
+.lv .lvp{height:3px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:12px;overflow:hidden}
+.lv .lvp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e3121b,#ff8a3d)}
+.lv .lvp i.go{width:100%;transition:width 5s linear}
 .cap{position:absolute;bottom:22px;inset-inline:max(5vw,16px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .cap .pl{font-size:15px}.cap .pl b{display:block;font:800 18px Cairo,sans-serif}
 .cap .pl a{color:#b9c8ff;font-size:12px;text-decoration:none}
@@ -119,7 +140,7 @@ section[hidden]{display:none!important}
       <form class="srch" id="hs" role="search"><input id="hq" type="search" placeholder="منتج، مصنع، أو قطاع…" aria-label="كلمة البحث"><button class="btn" type="submit" id="hsb">ابحث</button></form>
       <div class="qc" id="qc"></div>
   </div>
-  <a class="lv" id="lv" href="#tenders" data-ref=""><small><span>⏳ بتقفل قريب</span><span id="lvd"></span></small><b id="lvt">…</b><span id="lve"></span></a>
+  <a class="lv" id="lv" href="#tenders" data-ref=""><div class="lvi"><small><span class="lvh"><i></i>بتقفل قريب</span><span id="lvn"></span></small><div class="lvs" id="lvs"></div><div class="lvc" id="lvc"></div><div class="lvp"><i id="lvp"></i></div></div></a>
   <div class="cap"><div class="pl" id="cap"></div><div class="dots" id="dots"></div></div>
 </section>
 <section class="figs band" data-page="home" style="padding-block:0">
@@ -775,7 +796,13 @@ let SW="dir";
 document.querySelector(".st").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;SW=b.dataset.w;document.querySelectorAll(".st button").forEach(x=>x.classList.toggle("on",x===b));
   $("#hq").placeholder=SW==="ten"?"اسم المناقصة أو الجهة الطارحة…":SW==="rfq"?"إنت محتاج إيه؟ مثلاً: 500 متر كابلات جهد متوسط":"منتج، مصنع، أو قطاع…";$("#hsb").textContent=SW==="rfq"?"اطلب عروض":"ابحث";$("#hq").focus()});
 function go(k){if(location.hash==="#"+k)route();else location.hash=k}
-function liveCard(){const L=TT.slice(0,10);if(!L.length)return;let i=0;const f=()=>{const t=L[i%L.length],k=days(t[4]);$("#lvt").style.opacity=0;setTimeout(()=>{$("#lv").dataset.ref=t[6];$("#lvt").textContent=t[0].length>110?t[0].slice(0,110)+"…":t[0];$("#lve").textContent=t[1];$("#lvd").textContent=left(k);$("#lvt").style.opacity=1},300);i++};f();setInterval(f,4500)}
+function liveCard(){const L=TT.slice(0,10);if(!L.length)return;let i=0,end=0;const box=$("#lvs"),ctr=$("#lvc"),bar=$("#lvp");
+const tick=()=>{let ms=Math.max(0,end-Date.now());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60;const p=n=>String(n).padStart(2,"0");
+ctr.innerHTML=[[d,"يوم"],[p(h),"ساعة"],[p(m),"دقيقة"],[p(sc),"ثانية"]].map((x,k)=>'<span'+(d<1&&k<3?' class="u"':'')+'>'+x[0]+'<em>'+x[1]+'</em></span>').join("")};
+const f=()=>{const t=L[i%L.length];end=new Date(t[4]+"T23:59:59").getTime();const old=box.querySelector(".lvx");if(old){old.classList.add("out");setTimeout(()=>old.remove(),550)}
+const n=document.createElement("div");n.className="lvx in";const b=document.createElement("b");b.textContent=t[0].length>110?t[0].slice(0,110)+"…":t[0];const e=document.createElement("span");e.className="lve";e.textContent=t[1];n.append(b,e);box.append(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove("in")));
+$("#lv").dataset.ref=t[6];$("#lvn").textContent=(i%L.length+1)+" / "+L.length;bar.classList.remove("go");void bar.offsetWidth;bar.classList.add("go");tick();i++};
+f();setInterval(f,5000);setInterval(tick,1000)}
 function countUp(){document.querySelectorAll(".figs b").forEach(b=>{if(LIVE&&b.id==="fT")return;const n=+String(b.textContent).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g,"");if(!n)return;const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=fmt(Math.round(n*e));if(k<1)requestAnimationFrame(st)})(t0)})}
 const PIMG={dir:"pv/p2252.jpg",zones:"pv/p1947.jpg",tenders:"pv/p4319.jpg",rfq:"pv/p2233.jpg",projects:"pv/p4010.jpg",export:"pv/p4450.jpg",market:"pv/p1675.jpg",events:"pv/p4011.jpg",invest:"pv/p4069.jpg",services:"pv/p4125.jpg",plans:"pv/p2237.jpg"};
 const NAV={buyers:"plans"};
