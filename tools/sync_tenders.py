@@ -52,12 +52,12 @@ def save(name, obj):
     os.system("chown root:www-data %s/%s" % (OUT, name))
 today = datetime.date.today().isoformat()
 rows, det_pub, det_mem, stats = {}, {}, {}, {"skip_mil": 0, "skip_open_noct": 0}
-for f in sorted(glob.glob("/var/www/tenders/*/.private/tenders-full.json")):
-    site = f.split("/")[4]
+for f in sorted(glob.glob("/var/www/tenders/*/.private/tenders-full.json")) + sorted(glob.glob(OUT + "/ext/*.json")):
+    site = "ext" if "/ext/" in f else f.split("/")[4]
     d = json.load(open(f, encoding="utf-8")); R = d["records"] if isinstance(d, dict) else d
     for r in R:
         if len(r) < 12: continue
-        cc = r[1] if site == "eg" else PLAT.get(site, "")
+        cc = r[1] if site in ("eg", "ext") else PLAT.get(site, "")
         if site == "eg" and cc == "xa": cc = "intl"
         det = r[13] if len(r) > 13 and isinstance(r[13], dict) else {}
         title = clean(r[4] or r[5] or ""); ent = clean(r[8] or r[9] or "")

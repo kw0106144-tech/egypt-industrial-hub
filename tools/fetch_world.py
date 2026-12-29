@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Daily: open public tenders for Europe and the world, from two open-data APIs (EU TED, World Bank).
+Writes /var/www/eihub/data/ext/<src>.json in our platform record format; sync_tenders.py merges it.
+Only open notices (deadline today or later) that carry the buyer's e-mail or phone. Nothing is invented:
+a field the notice lacks stays empty."""
+import json, os, sys, time, urllib.request, datetime, tempfile
+OUT = "/var/www/eihub/data/ext"
+UA = {"User-Agent": "EgyptIndustrialHub/1.0 (+https://hub.elhousenigroup.com)", "Content-Type": "application/json"}
+today = datetime.date.today(); T = today.isoformat()
+I3 = dict(x.split(":") for x in ("AUT:at BEL:be BGR:bg HRV:hr CYP:cy CZE:cz DNK:dk EST:ee FIN:fi FRA:fr DEU:de GRC:gr HUN:hu IRL:ie ITA:it "
+ "LVA:lv LTU:lt LUX:lu MLT:mt NLD:nl POL:pl PRT:pt ROU:ro SVK:sk SVN:si ESP:es SWE:se NOR:no ISL:is LIE:li CHE:ch GBR:gb ALB:al "
+ "MKD:mk MNE:me SRB:rs BIH:ba MDA:md UKR:ua GEO:ge ARM:am AZE:az TUR:tr XKX:xk EGY:eg MAR:ma TUN:tn DZA:dz USA:us CAN:ca").split())
+CPV = {"03": "agriculture", "09": "energy", "14": "manufacturing", "15": "agriculture", "16": "agriculture", "18": "trade", "19": "manufacturing",
+       "22": "media", "24": "manufacturing", "30": "technology", "31": "energy", "32": "technology", "33": "health", "34": "logistics",
+       "37": "sports", "38": "technology", "39": "trade", "41": "energy", "42": "manufacturing", "43": "construction", "44": "construction",
+       "45": "construction", "48": "technology", "50": "operations", "51": "operations", "55": "tourism", "60": "logistics", "63": "logistics",
+       "64": "technology", "65": "energy", "66": "finance", "70": "realestate", "71": "professional", "72": "technology", "73": "professional",
+       "75": "government", "76": "energy", "77": "agriculture", "79": "professional", "80": "education", "85": "health", "90": "services",
+       "92": "media", "98": "services"}
+def req(url, body=None):
+    for i in range(4):
+        try:
+            r = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers=UA, method="POST" if body else "GET")
+            return json.load(urllib.request.urlopen(r, timeout=60))
+        except Exception as e:
+            err = e; time.sleep(5 * (i + 1))
+    raise err
+def pick(v, pref=("eng",)):
+    if isinstance(v, dict):
+        for p in pref:
+            if v.get(p): v = v[p]; break
+        else: v = next(iter(v.values()), "")
+    if isinstance(v, list): v = v[0] if v else ""
+    return str(v or "").strip()
+def save(name, recs):
+    os.makedirs(OUT, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=OUT)
+    with os.fdopen(fd, "w", encoding="utf-8") as f: json.dump(recs, f, ensure_ascii=False, separators=(",", ":"))
+    os.chmod(tmp, 0o640); os.replace(tmp, OUT + "/" + name); os.system("chown root:www-data %s %s/%s" % (OUT, OUT, name))
+def ted():
+    F = ["publication-number", "notice-title", "buyer-name", "buyer-email", "organisation-tel-buyer", "buyer-country", "buyer-city",
+         "classification-cpv", "publication-date", "deadline-receipt-tender-date-lot"]
+    q = {"query": "deadline-receipt-tender-date-lot>=%s AND notice-type IN (cn-standard cn-social cn-desg)" % today.strftime("%Y%m%d"),
+         "fields": F, "limit": 250, "paginationMode": "ITERATION"}
+    out, tok, n = {}, None, 0
+    while n < 400:
+        if tok: q["iterationNextToken"] = tok
+        d = req("https://api.ted.europa.eu/v3/notices/search", q); n += 1
+        for x in d.get("notices", []):
+            dl = sorted(str(v)[:10] for v in (x.get("deadline-receipt-tender-date-lot") or []) if str(v)[:10] >= T)
+            em, tel = pick(x.get("buyer-email")), pick(x.get("organisation-tel-buyer"))
+            cpv = [str(c) for c in (x.get("classification-cpv") or [])]
+            if not dl or not (em or tel) or (cpv and cpv[0][:2] == "35"): continue
+            pn = x.get("publication-number"); cc = I3.get(pick(x.get("buyer-country")), "")
+            title = pick(x.get("notice-title")); ent = pick(x.get("buyer-name")); city = pick(x.get("buyer-city"), ("mul", "eng"))
+            ct = [c for c in (["email", em], ["phone", tel]) if c[1]]
+            out["ted-" + pn] = ["ted-" + pn, cc, CPV.get(cpv[0][:2] if cpv else "", "services"), "", "", title, ", ".join(p for p in (ent, city) if p), "",
+                                "", ent, pick(x.get("publication-date"))[:10], dl[-1], "", {"no": pn, "ct": ct, "email": em,
+                                "src": "https://ted.europa.eu/en/notice/" + pn}]
+        tok = d.get("iterationNextToken")
+        if not tok or not d.get("notices"): break
+        time.sleep(0.6)
+    save("ted.json", list(out.values())); return len(out)
+WBG = {"CW": "construction", "CS": "professional", "NC": "services", "GO": "trade"}
+def wb():
+    out, stop = {}, (today - datetime.timedelta(days=240))
+    for nt in ("Invitation for Bids", "Request for Expression of Interest"):
+        for page in range(40):
+            d = req("https://search.worldbank.org/api/v2/procnotices?format=json&rows=500&os=%d&notice_type_exact=%s&fl=*"
+                    % (page * 500, urllib.request.quote(nt)))
+            L = d.get("procnotices") or []
+            old = 0
+            for x in L:
+                try: nd = datetime.datetime.strptime(x.get("noticedate", ""), "%d-%b-%Y").date()
+                except Exception: nd = today
+                if nd < stop: old += 1; continue
+                dl = str(x.get("submission_deadline_date") or "")[:10]
+                em, tel = (x.get("contact_email") or "").strip(), (x.get("contact_phone_no") or "").strip()
+                if dl < T or not (em or tel) or x.get("notice_status") not in (None, "Published"): continue
+                cc = (x.get("contact_ctry_code") or "").lower()
+                ct = [c for c in (["name", x.get("contact_name") or ""], ["email", em], ["phone", tel],
+                                  ["address", (x.get("contact_address") or "").replace("\n", ", ")]) if c[1]]
+                val = ("%s %s" % (x.get("bid_currency_code") or "", x.get("bid_estimate_amount") or "")).strip() if x.get("bid_estimate_amount") else ""
+                desc = " — ".join(p for p in (x.get("bid_description"), x.get("project_name"), x.get("procurement_method_name")) if p)
+                out["wb-" + x["id"]] = ["wb-" + x["id"], cc, WBG.get(x.get("procurement_group"), "services"), "", "",
+                                        x.get("bid_description") or x.get("noticetitle") or "", desc, "", "", x.get("contact_organization") or x.get("agency_name") or "",
+                                        nd.isoformat(), dl, "", {"no": x.get("bid_reference_no") or "", "val": val, "ct": ct, "email": em}]
+            if not L or old == len(L): break
+            time.sleep(0.6)
+    save("wb.json", list(out.values())); return len(out)
+for name, fn in (("ted", ted), ("wb", wb)):
+    try: print(name, fn())
+    except Exception as e: print(name, "FAILED (previous file kept):", e, file=sys.stderr)
