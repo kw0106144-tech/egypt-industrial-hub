@@ -7,7 +7,7 @@ import json, re, os, ast, tempfile
 SRC = "/var/www/tenders/eg/.private/tenders-full.json"
 OUT = "/var/www/eihub/data"
 EM = re.compile(r"\S+@\S+")
-LBL = re.compile(r"((العنوان|عنوان|ثمن كراسة الشروط|ثمن الكراسة|سعر الكراسة|التأمين الابتدائي|التأمين المؤقت|التأمين النهائي|القيمة التقديرية|Address|Tender documents|Bid bond|Estimated value)\s*[:：]\s*)[^.؛\n]+")
+LBL = re.compile(r"((العنوان|عنوان|ثمن كراسة الشروط|ثمن الكراسة|سعر الكراسة|التأمين الابتدائي|التأمين المؤقت|التأمين النهائي|القيمة التقديرية|Address|Tender documents|Bid bond|Estimated value)\s*[:：]\s*)(?:(?!\.\s)[^؛\n])+")
 PH = re.compile(r"(\+?\d[\d\s\-()]{6,}\d)")
 URL = re.compile(r"(https?://\S+|www\.\S+|\b[\w-]+\.(com|org|net|gov|eg|io)(\.eg)?\b\S*)", re.I)
 NUM = re.compile(r"(رقم\s*(المناقصة|الطرح|الممارسة|العملية|الطلب|المرجع)\s*[:：]?\s*)[^\s.،,؛]+")
