@@ -68,7 +68,10 @@ def main():
     try: sites = json.load(open(OUT))
     except Exception: sites = {}
     for k in list(sites):
-        if k in cache and not pick(sites[k]["name"], cache[k]): del sites[k]
+        if k in cache:
+            p = pick(sites[k]["name"], cache[k])
+            if not p: del sites[k]
+            else: sites[k]["domain"], sites[k]["word"] = p
     todo = missing(); q = 0; found = 0
     for cc, name, n in todo:
         k = cc + "|" + norm(name)
