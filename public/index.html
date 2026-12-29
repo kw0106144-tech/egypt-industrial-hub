@@ -22,6 +22,7 @@ a{color:inherit}
 button,select,input{font:inherit;font-size:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
 :focus-visible{outline:3px solid #ffb4a8;outline-offset:2px}
+section[hidden]{display:none!important}
 .f{min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink)}
 .tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--tintk);margin:0 0 4px 4px;font-weight:500}
 .tag.r{background:var(--redt);color:var(--redk)}
@@ -55,93 +56,79 @@ button,select,input{font:inherit;font-size:16px}
     <nav class="nav" aria-label="الأقسام">
       <a href="#dir">المصانع</a><a href="#zones">المناطق الصناعية</a><a href="#tenders">المناقصات</a><a href="#rfq">الطلبيات</a><a href="#projects">المشروعات</a><a href="#export">التصدير</a><a href="#market">السوق</a><a href="#services">الخدمات</a><a href="#plans">الباقات</a>
     </nav>
-    <a class="btn" href="#join">سجّل مصنعك</a>
+    <button class="btn" type="button" id="hjb">سجّل مصنعك</button>
   </div>
 </header>
+<section class="pbn band" id="pbn" hidden><div class="in"><div class="bc"><a href="#">الرئيسية</a> ‹ <span id="pbc"></span></div><h1 id="pbt"></h1><p id="pbl"></p></div></section>
 
 <style>
-.hero{position:relative;background:var(--lap);color:#fff;padding:0;overflow:hidden}
-.hero svg.scene{display:block;width:100%;height:auto;min-height:440px}
-.hero .ov{position:absolute;inset:0;background:linear-gradient(to left,rgba(19,44,128,.94) 0%,rgba(29,63,176,.82) 38%,rgba(29,63,176,0) 62%);padding:clamp(28px,5vw,72px) max(5vw,16px) 0}
-.hero h1{font-size:clamp(36px,5.6vw,64px);font-weight:900;line-height:1.04;max-width:13ch;text-shadow:0 2px 24px rgba(10,25,80,.35)}
-.hero p{font-size:clamp(16px,1.6vw,19px);color:#e1e8ff;max-width:44ch;margin:16px 0 24px;text-shadow:0 1px 12px rgba(10,25,80,.4)}
-.srch{display:flex;gap:6px;background:#fff;border-radius:16px;padding:6px;max-width:600px;box-shadow:0 20px 50px rgba(8,20,70,.35)}
-.srch select{border:0;background:#eef2fd;border-radius:11px;padding:0 12px;color:#1d3fb0;font-weight:600;min-height:46px}
-.srch input{flex:1;border:0;padding:10px 12px;background:transparent;color:#0f1420;outline:none}
-@media(max-width:700px){.hero .ov{background:linear-gradient(to bottom,rgba(19,44,128,.95) 0%,rgba(29,63,176,.85) 62%,rgba(29,63,176,0) 85%)}.hero svg.scene{min-height:680px;width:200%;max-width:none;margin-inline-start:-50%}.srch{flex-wrap:wrap}.srch input{flex:1 1 100%}.srch select,.srch .btn{flex:1}}
+.hero{padding-inline:max(5vw,16px);position:relative;color:#fff;overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:center;background:#0a1438;isolation:isolate}
+.hero .sl{position:absolute;inset:-3%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease;z-index:-2;will-change:transform,opacity}
+.hero .sl.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02) translate(var(--px,0),var(--py,0))}to{transform:scale(1.14) translate(var(--px,0),var(--py,0))}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to left,rgba(10,20,56,.93) 0%,rgba(10,20,56,.78) 38%,rgba(10,20,56,.25) 72%,rgba(10,20,56,.1) 100%),linear-gradient(to top,rgba(10,20,56,.85),rgba(10,20,56,0) 40%)}
+.hero>.in{width:100%}
+.hero .ey{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:99px;padding:6px 14px;font-size:14px;margin-bottom:18px}
+.hero .ey i{width:8px;height:8px;border-radius:50%;background:#2ee07f;box-shadow:0 0 0 0 rgba(46,224,127,.7);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 10px rgba(46,224,127,0)}100%{box-shadow:0 0 0 0 rgba(46,224,127,0)}}
+.hero h1{font-size:clamp(36px,4.8vw,62px);font-weight:900;line-height:1.1;max-width:15ch;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero h1 .rw{display:inline-block;color:#ff4d55;min-width:4ch;transition:opacity .35s,transform .35s}
+.hero h1 .rw.out{opacity:0;transform:translateY(12px)}
+.hero p.sub{font-size:clamp(16px,1.6vw,19px);color:#dfe6ff;max-width:46ch;margin:18px 0 26px}
+.st{display:flex;gap:6px;margin-bottom:8px}
+.st button{border:0;border-radius:12px 12px 0 0;padding:10px 16px;background:rgba(255,255,255,.14);color:#fff;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.st button.on{background:#fff;color:#0a1438}
+.srch{display:flex;gap:6px;background:#fff;border-radius:0 16px 16px 16px;padding:7px;max-width:640px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.srch input{flex:1;border:0;padding:12px 14px;background:transparent;color:#0f1420;outline:none;font-size:16.5px}
+.srch .btn{min-width:110px}
+.qc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;max-width:640px}
+.qc button{border:1px solid rgba(255,255,255,.3);background:rgba(10,20,56,.35);color:#fff;border-radius:99px;padding:6px 13px;font-size:14px;cursor:pointer;backdrop-filter:blur(6px)}
+.qc button:hover{background:#fff;color:#0a1438}
+.lv{position:absolute;inset-inline-end:max(5vw,16px);bottom:clamp(96px,11vw,130px);width:330px;background:rgba(255,255,255,.96);color:#0f1420;border-radius:18px;padding:16px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-decoration:none;display:block;transition:transform .25s}
+.lv:hover{transform:translateY(-4px)}
+.lv small{display:flex;justify-content:space-between;color:#e3121b;font-weight:700;font-size:13px}
+.lv b{display:block;font-size:15.5px;line-height:1.45;margin:6px 0;min-height:4.3em;transition:opacity .35s}
+.lv span{color:#596273;font-size:13.5px}
+.cap{position:absolute;bottom:22px;inset-inline:max(5vw,16px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.cap .pl{font-size:15px}.cap .pl b{display:block;font:800 18px Cairo,sans-serif}
+.cap .pl a{color:#b9c8ff;font-size:12px;text-decoration:none}
+.dots{display:flex;gap:6px}
+.dots button{width:42px;height:6px;border-radius:3px;border:0;background:rgba(255,255,255,.3);cursor:pointer;padding:0;overflow:hidden;position:relative}
+.dots button i{position:absolute;inset:0;background:#fff;transform-origin:right;transform:scaleX(0)}
+.dots button.on i{animation:prog 7s linear forwards}
+@keyframes prog{to{transform:scaleX(1)}}
+@media(max-width:1000px){.lv{display:none}}
+@media(max-width:600px){.hero{min-height:auto}.hero::after{background:linear-gradient(to top,rgba(10,20,56,.95) 10%,rgba(10,20,56,.6) 60%,rgba(10,20,56,.45))}.srch{flex-wrap:wrap;border-radius:0 16px 16px 16px}.srch input{flex:1 1 100%}.srch .btn{flex:1}.dots button{width:26px}.cap{bottom:14px}}
 .figs{background:var(--lapd);color:#fff}
 .figs .in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.figs div{padding:22px 0;border-inline-start:1px solid rgba(255,255,255,.16);padding-inline-start:18px}
-.figs div:first-child{border:0;padding-inline-start:0}
+.figs a{padding:22px 0;border-inline-start:1px solid rgba(255,255,255,.16);padding-inline-start:18px;text-decoration:none;transition:background .2s}
+.figs a:hover{background:rgba(255,255,255,.06)}
+.figs a:first-child{border:0;padding-inline-start:0}
 .figs b{display:block;font:900 clamp(30px,4vw,46px)/1 Cairo,sans-serif}
 .figs span{color:#c9d5ff;font-size:15px}
-@media(max-width:900px){.figs .in{grid-template-columns:repeat(3,minmax(0,1fr))}.figs div:nth-child(4){border:0;padding-inline-start:0}}@media(max-width:560px){.figs .in{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(odd){border:0;padding-inline-start:0}.figs div:nth-child(4){border-inline-start:1px solid rgba(255,255,255,.16);padding-inline-start:18px}}
+@media(max-width:900px){.figs .in{grid-template-columns:repeat(3,minmax(0,1fr))}.figs a:nth-child(4){border:0;padding-inline-start:0}}@media(max-width:560px){.figs .in{grid-template-columns:repeat(2,minmax(0,1fr))}.figs a:nth-child(odd){border:0;padding-inline-start:0}.figs a:nth-child(4){border-inline-start:1px solid rgba(255,255,255,.16);padding-inline-start:18px}}
 </style>
-<section class="hero" id="top">
-  <svg class="scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="مشهد صناعي مصري على النيل: أهرامات في الأفق، مصانع ومداخن، ألواح شمسية وتوربينات رياح، رافعات ميناء وسفينة حاويات وشاحنات">
-    <defs>
-      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3fb0"/><stop offset=".62" stop-color="#4f74e6"/><stop offset="1" stop-color="#9db4f6"/></linearGradient>
-      <linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#ffb86b"/></linearGradient>
-      <linearGradient id="nl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b62d8"/><stop offset="1" stop-color="#142f86"/></linearGradient>
-      <linearGradient id="sl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4fc4"/><stop offset="1" stop-color="#0f2366"/></linearGradient>
-    </defs>
-    <rect width="1440" height="640" fill="url(#sk)"/>
-    <circle cx="300" cy="300" r="150" fill="#ffd98a" opacity=".12"/>
-    <circle cx="300" cy="300" r="92" fill="url(#sn)" opacity=".95"/>
-    <g fill="#8fa8f0" opacity=".9"><path d="M120 440 L250 300 L380 440Z"/><path d="M330 440 L420 342 L510 440Z"/><path d="M470 440 L530 376 L590 440Z"/></g>
-    <g fill="#7593e9"><path d="M250 300 L380 440 L280 440Z"/><path d="M420 342 L510 440 L440 440Z"/><path d="M530 376 L590 440 L545 440Z"/></g>
-    <path d="M0 430 Q360 410 720 424 T1440 418 V640 H0Z" fill="#6d8de6"/>
-    <g fill="#163a9e">
-      <rect x="760" y="250" width="22" height="190"/><rect x="800" y="290" width="18" height="150"/><rect x="1000" y="270" width="20" height="170"/>
-      <path d="M700 440 V340 l70 40 v-40 l70 40 v-40 l70 40 v-40 l70 40 v100z"/>
-      <rect x="980" y="360" width="150" height="80"/><path d="M980 360 l75-36 75 36z"/>
-    </g>
-    <g fill="#2a52c8"><rect x="760" y="250" width="7" height="190"/><rect x="1000" y="270" width="6" height="170"/>
-      <path d="M700 340 l70 40 v7 l-70-40z"/><path d="M770 340 l70 40 v7 l-70-40z"/><path d="M840 340 l70 40 v7 l-70-40z"/><path d="M910 340 l70 40 v7 l-70-40z"/></g>
-    <g fill="#ffd36b"><rect x="716" y="400" width="26" height="22" rx="2"/><rect x="786" y="400" width="26" height="22" rx="2"/><rect x="856" y="400" width="26" height="22" rx="2"/><rect x="926" y="400" width="26" height="22" rx="2"/><rect x="1000" y="388" width="20" height="16"/><rect x="1035" y="388" width="20" height="16"/><rect x="1070" y="388" width="20" height="16"/></g>
-    <g fill="#e3342a"><rect x="760" y="270" width="22" height="10"/><rect x="760" y="296" width="22" height="10"/><rect x="1000" y="290" width="20" height="9"/></g>
-    <g stroke="#e8eeff" stroke-linecap="round" fill="none" opacity=".75"><path d="M771 240c-18-22 22-30 4-56" stroke-width="14"/><path d="M1010 260c16-20-20-30 0-52" stroke-width="12"/></g>
-    <g><rect x="1180" y="190" width="8" height="250" fill="#e8eeff"/><g transform="translate(1184 190)"><path d="M0 0 L-6 -95 L6 -95Z" fill="#fff"/><path d="M0 0 L85 42 L80 52Z" fill="#fff"/><path d="M0 0 L-80 52 L-85 42Z" fill="#fff"/><circle r="9" fill="#e3342a"/></g>
-      <rect x="1290" y="240" width="7" height="200" fill="#e8eeff"/><g transform="translate(1293 240)"><path d="M0 0 L-5 -78 L5 -78Z" fill="#fff"/><path d="M0 0 L70 34 L66 43Z" fill="#fff"/><path d="M0 0 L-66 43 L-70 34Z" fill="#fff"/><circle r="8" fill="#e3342a"/></g></g>
-    <g fill="url(#sl)"><path d="M1150 440 l40-46 h120 l-40 46z"/><path d="M1300 440 l40-46 h100 v46z"/></g>
-    <g stroke="#7fa0ff" stroke-width="2" opacity=".7"><path d="M1170 417 h125M1185 400 h120M1320 417 h120"/></g>
-    <path d="M0 470 Q360 452 720 466 T1440 460 V640 H0Z" fill="url(#nl)"/>
-    <g stroke="#8eaaf7" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M90 512h80M260 540h120M520 506h70M640 560h110M980 520h90"/></g>
-    <g>
-      <rect x="430" y="160" width="14" height="330" fill="#e3342a"/><rect x="380" y="160" width="260" height="16" fill="#e3342a"/><path d="M437 120 l-50 40 h100z" fill="#b8241c"/>
-      <path d="M600 176 v70" stroke="#fff" stroke-width="3"/><rect x="584" y="246" width="32" height="22" fill="#fff"/>
-      <rect x="230" y="210" width="12" height="280" fill="#ff6a5f"/><rect x="190" y="210" width="210" height="13" fill="#ff6a5f"/>
-    </g>
-    <g transform="translate(250 482)">
-      <path d="M0 0 h560 l-40 58 H40z" fill="#0f2366"/><path d="M0 0 h560 l-8 12 H8z" fill="#2a4fc4"/>
-      <g><rect x="40" y="-62" width="80" height="31" fill="#e3342a"/><rect x="40" y="-31" width="80" height="31" fill="#ffd36b"/><rect x="124" y="-31" width="80" height="31" fill="#fff"/><rect x="124" y="-62" width="80" height="31" fill="#4f74e6"/><rect x="208" y="-31" width="80" height="31" fill="#e3342a"/><rect x="208" y="-62" width="80" height="31" fill="#fff"/><rect x="292" y="-31" width="80" height="31" fill="#4f74e6"/><rect x="376" y="-31" width="80" height="31" fill="#ffd36b"/><rect x="292" y="-62" width="80" height="31" fill="#ff8a80"/></g>
-      <g stroke="rgba(0,0,0,.18)" stroke-width="2"><path d="M60 -62v62M80 -62v62M100 -62v62M144 -62v62M164 -62v62M184 -62v62M228 -62v62M248 -62v62M268 -62v62M312 -62v62M332 -62v62M352 -62v62M396 -31v31M416 -31v31M436 -31v31"/></g>
-      <rect x="470" y="-70" width="60" height="70" fill="#fff"/><rect x="480" y="-58" width="40" height="12" fill="#1d3fb0"/>
-    </g>
-    <path d="M0 590 H1440 V640 H0Z" fill="#0f2366"/>
-    <g transform="translate(1000 560)"><rect x="0" y="-36" width="110" height="36" rx="4" fill="#fff"/><rect x="112" y="-28" width="40" height="28" rx="4" fill="#e3342a"/><circle cx="24" cy="2" r="9" fill="#0b1d52"/><circle cx="90" cy="2" r="9" fill="#0b1d52"/><circle cx="134" cy="2" r="9" fill="#0b1d52"/></g>
-    <g transform="translate(1210 560)"><rect x="0" y="-36" width="110" height="36" rx="4" fill="#ffd36b"/><rect x="112" y="-28" width="40" height="28" rx="4" fill="#fff"/><circle cx="24" cy="2" r="9" fill="#0b1d52"/><circle cx="90" cy="2" r="9" fill="#0b1d52"/><circle cx="134" cy="2" r="9" fill="#0b1d52"/></g>
-  </svg>
-  <div class="ov">
-    <div class="in">
-      <h1>كل صناعة مصر في مكان واحد</h1>
-      <p>آلاف المصانع، وعشرات المناطق الصناعية والحرة، والمناقصات السارية من كل الجهات، وفرص الأراضي والاستثمار، والخدمات اللي المصنع محتاجها حوالين كل صفقة.</p>
-      <form class="srch" id="hs" role="search">
-        <select id="hw" aria-label="ابحث في"><option value="dir">المصانع</option><option value="ten">المناقصات</option></select>
-        <input id="hq" type="search" placeholder="منتج، مصنع، أو جهة طارحة…" aria-label="كلمة البحث">
-        <button class="btn" type="submit">ابحث</button>
-      </form>
-    </div>
+<section class="hero" id="top" data-page="home" aria-label="صور من الصناعة المصرية">
+  <div id="sls"></div>
+  <div class="in" style="padding:clamp(40px,7vw,90px) 0 clamp(120px,12vw,160px)">
+      <div class="ey"><i></i><span id="hey">بيانات محدّثة النهارده</span></div>
+      <h1>كل <span class="rw" id="rw">المصانع</span><br>في مكان واحد</h1>
+      <p class="sub">دليل المصانع، والمناطق الصناعية على الخريطة، والمناقصات السارية، والمشروعات اللي محتاجة توريد، والطلبيات من المشترين، في بوابة واحدة.</p>
+      <div class="st" role="tablist" aria-label="ابحث في"><button type="button" class="on" data-w="dir">المصانع</button><button type="button" data-w="ten">المناقصات</button><button type="button" data-w="rfq">اطلب عرض سعر</button></div>
+      <form class="srch" id="hs" role="search"><input id="hq" type="search" placeholder="منتج، مصنع، أو قطاع…" aria-label="كلمة البحث"><button class="btn" type="submit" id="hsb">ابحث</button></form>
+      <div class="qc" id="qc"></div>
   </div>
+  <a class="lv" id="lv" href="#tenders" data-ref=""><small><span>⏳ بتقفل قريب</span><span id="lvd"></span></small><b id="lvt">…</b><span id="lve"></span></a>
+  <div class="cap"><div class="pl" id="cap"></div><div class="dots" id="dots"></div></div>
 </section>
-<section class="figs band" style="padding-block:0">
+<section class="figs band" data-page="home" style="padding-block:0">
   <div class="in">
-    <div><b id="fD">—</b><span>مصنع وشركة في الدليل</span></div>
-    <div><b id="fT">—</b><span>مناقصة سارية الآن</span></div>
-    <div><b id="fZ">—</b><span>منطقة صناعية وحرة</span></div>
-    <div><b id="fP">—</b><span>مشروع محتاج توريد</span></div>
-    <div><b id="fX">—</b><span>مناقصة تصدير دولية</span></div>
-    <div><b id="fE">—</b><span>معرض وفعالية جاية</span></div>
+    <a href="#dir"><b id="fD" data-n="0">—</b><span>مصنع وشركة في الدليل</span></a>
+    <a href="#tenders"><b id="fT">—</b><span>مناقصة سارية الآن</span></a>
+    <a href="#zones"><b id="fZ">—</b><span>منطقة صناعية وحرة</span></a>
+    <a href="#projects"><b id="fP">—</b><span>مشروع محتاج توريد</span></a>
+    <a href="#export"><b id="fX">—</b><span>مناقصة تصدير دولية</span></a>
+    <a href="#events"><b id="fE">—</b><span>معرض وفعالية جاية</span></a>
   </div>
 </section>
 
@@ -153,7 +140,7 @@ button,select,input{font:inherit;font-size:16px}
 .tick .rl a{text-decoration:none;font-size:15px;flex:none}
 .tick .rl span{color:var(--red);font-weight:600;margin-inline-start:6px}
 </style>
-<section class="tick band">
+<section class="tick band" data-page="home">
   <div class="in"><b>بتقفل قريب</b><div class="rl" id="tk"></div></div>
 </section>
 
@@ -167,7 +154,7 @@ button,select,input{font:inherit;font-size:16px}
 .who em{font-style:normal;font:800 13px Cairo,sans-serif;color:var(--c)}
 @media(max-width:1000px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.who{grid-template-columns:1fr}}
 </style>
-<section class="band" id="who">
+<section class="band" id="who" data-page="home">
   <div class="in">
     <h2>بوابة واحدة لكل اللي في السوق الصناعي</h2>
     <p class="lead">المصنع الكبير، والورشة اللي بتكبر، والمشتري اللي بيدوّر على مورد، والشركة اللي بتخدم المصانع: كل واحد ليه مكانه وأدواته.</p>
@@ -177,6 +164,34 @@ button,select,input{font:inherit;font-size:16px}
       <div style="--c:#0f766e"><em>للمشترين والمقاولين</em><h3>لاقي المورد الصح</h3><ul><li>دوّر في آلاف المصانع بالقطاع والمحافظة</li><li>ابعت طلب سعر واحد يوصل لكل المناسبين</li><li>مصانع قريبة من موقع مشروعك</li><li>مقارنة العروض في مكان واحد</li></ul></div>
       <div style="--c:#b45309"><em>لمقدمي الخدمات</em><h3>اوصل للمصانع مباشرة</h3><ul><li>التمويل والشحن والتأمين والشهادات</li><li>الصيانة والمعدات والخامات</li><li>التسويق والتحول الرقمي</li><li>ظهور قدام المصانع اللي محتاجاك</li></ul></div>
     </div>
+  </div>
+</section>
+
+<style>
+.xp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.xp a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;padding:20px;background:#0a1438 center/cover;isolation:isolate}
+.xp a::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,56,.95),rgba(10,20,56,.2) 70%);z-index:-1;transition:background .3s}
+.xp a:hover::before{background:linear-gradient(to top,rgba(227,18,27,.92),rgba(10,20,56,.25) 75%)}
+.xp a .bg{position:absolute;inset:0;background:inherit;z-index:-2;transition:transform .6s}
+.xp a:hover .bg{transform:scale(1.07)}
+.xp b{font:900 30px/1 Cairo,sans-serif}
+.xp h3{font-size:21px;margin:6px 0 4px}
+.xp span{font-size:14px;color:#dfe6ff}
+.xp em{position:absolute;top:16px;inset-inline-end:16px;font-style:normal;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:99px;padding:4px 12px;font-size:13px}
+@media(max-width:900px){.xp{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.xp{grid-template-columns:1fr}.xp a{min-height:160px}}
+.pbn{position:relative;color:#fff;background:#0a1438 center/cover;isolation:isolate;padding-block:clamp(34px,5vw,64px) clamp(26px,4vw,48px)!important}
+.pbn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to left,rgba(10,20,56,.95),rgba(10,20,56,.7) 55%,rgba(10,20,56,.45))}
+.pbn .bc{font-size:14px;color:#b9c8ff;margin-bottom:10px}.pbn .bc a{color:#fff}
+.pbn h1{font-size:clamp(30px,4.4vw,52px);font-weight:900}
+.pbn p{color:#dfe6ff;max-width:64ch;margin:12px 0 0;font-size:17px}
+.sub-on .hidehead>.in>h2:first-child,.sub-on .hidehead>.in>.lead:nth-child(2),.sub-on .hidehead>.in>div>h2:first-child,.sub-on .hidehead>.in>div>.lead:nth-child(2){display:none}
+.nav a.on{background:var(--red);color:#fff}
+</style>
+<section class="band" id="explore" data-page="home">
+  <div class="in">
+    <h2>اكتشف البوابة</h2>
+    <p class="lead">كل قسم في صفحة لوحده. اختار اللي محتاجه.</p>
+    <div class="xp" id="xp"></div>
   </div>
 </section>
 
@@ -193,7 +208,7 @@ button,select,input{font:inherit;font-size:16px}
 .card h3{font-size:16.5px;margin-bottom:6px;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600}
 .card .w{color:var(--mute);font-size:14px}
 </style>
-<section class="band" id="dir">
+<section class="band" id="dir" data-page="dir">
   <div class="in">
     <h2>دليل المصانع والشركات</h2>
     <p class="lead">منشآت صناعية وتجارية مصرية مقسّمة على القطاعات والمحافظات. اختار قطاع، أو دوّر باسم أو منتج.</p>
@@ -252,7 +267,7 @@ button,select,input{font:inherit;font-size:16px}
 .zl small{opacity:.8}
 @media(max-width:900px){.zw{grid-template-columns:1fr}.zl{max-height:420px}}
 </style>
-<section class="zones band" id="zones">
+<section class="zones band" id="zones" data-page="zones">
   <div class="in">
     <h2>المناطق الصناعية والحرة على خريطة مصر</h2>
     <p class="lead">المدن الصناعية والمناطق الحرة والتكنولوجية ومناطق الموانئ من الإسكندرية لأسوان. كبّر واسحب الخريطة، وبدّل بين المناطق والمصانع والمشروعات، واضغط على أي نقطة تشوف تفاصيلها.</p>
@@ -290,7 +305,7 @@ button,select,input{font:inherit;font-size:16px}
 .sec2 i{grid-column:1/-1;display:block;height:6px;border-radius:3px;background:var(--lap)}
 @media(max-width:900px){.tw{grid-template-columns:1fr}.side{position:static}}
 </style>
-<section class="band" id="tenders">
+<section class="band" id="tenders" data-page="tenders">
   <div class="in">
     <h2>مناقصات سارية في مصر</h2>
     <p class="lead">من كل الجهات الحكومية والخاصة، مرتبة بأقرب موعد إغلاق. المناقصة سارية لحد آخر يوم في موعدها.</p>
@@ -341,7 +356,7 @@ button,select,input{font:inherit;font-size:16px}
 .rl small{display:block;color:#ffd0cb;font-size:13px}
 @media(max-width:900px){.rw{grid-template-columns:1fr}}@media(max-width:480px){.rs,.rf .two{grid-template-columns:1fr}}
 </style>
-<section class="rfq band" id="rfq">
+<section class="rfq band" id="rfq" data-page="rfq">
   <div class="in">
     <h2>الطلبيات وطلبات عروض الأسعار</h2>
     <p class="lead">نشر الطلبية مجاني للمشتري. محتاج توريد؟ اكتب طلبيتك مرة واحدة، والبوابة توصّلها لكل المصانع والشركات اللي بتشتغل في نفس القطاع، والعروض توصلك وتقارن بينها في مكان واحد. وعندك مصنع؟ الطلبيات بتوصلك أول ما تتنشر.</p>
@@ -415,7 +430,7 @@ button,select,input{font:inherit;font-size:16px}
 .nw{padding:14px 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.ew{grid-template-columns:1fr}}
 </style>
-<section class="band" id="projects" style="background:var(--soft)">
+<section class="band" id="projects" data-page="projects" style="background:var(--soft)">
   <div class="in">
     <h2>مشروعات كبيرة محتاجة توريد</h2>
     <p class="lead">مصانع ومحطات طاقة ومياه وبنية تحتية تحت التخطيط والتنفيذ في مصر، وكل مشروع معاه المواد والمعدات اللي محتاجها. لو بتصنّع حاجة منهم، دي فرصتك.</p>
@@ -426,7 +441,7 @@ button,select,input{font:inherit;font-size:16px}
   </div>
 </section>
 
-<section class="exp band" id="export">
+<section class="exp band" id="export" data-page="export">
   <div class="in">
     <h2>مناقصات تصدير للمصانع المصرية</h2>
     <p class="lead">مناقصات سارية بره مصر في الخليج وأفريقيا وآسيا وأوروبا، المصنع المصري يقدر يدخلها ويصدّر منتجه.</p>
@@ -436,7 +451,7 @@ button,select,input{font:inherit;font-size:16px}
   </div>
 </section>
 
-<section class="band" id="market">
+<section class="band" id="market" data-page="market">
   <div class="in">
     <h2>البورصة الصناعية</h2>
     <p class="lead">أسعار إغلاق أسهم أكبر الشركات الصناعية في البورصة المصرية، والتاريخ تحت كل سهم. دي أسعار إغلاق، مش لحظية.</p>
@@ -444,7 +459,7 @@ button,select,input{font:inherit;font-size:16px}
   </div>
 </section>
 
-<section class="band" id="events" style="padding-top:0">
+<section class="band" id="events" data-page="events" style="padding-top:0">
   <div class="in ew">
     <div><h2>المعارض الجاية</h2><p class="lead">معارض صناعية في مصر تقدر تعرض فيها أو تقابل مشترين.</p><div id="evl"></div></div>
     <div><h2>أخبار الصناعة</h2><p class="lead">آخر أخبار القطاع الصناعي، وكل خبر معاه مصدره.</p><div id="nwl"></div></div>
@@ -461,7 +476,7 @@ button,select,input{font:inherit;font-size:16px}
 .ig p{margin:0;color:var(--mute);font-size:15px;flex:1}
 .ig span{margin-top:14px;color:var(--tintk);font-weight:600}
 </style>
-<section class="inv band" id="invest">
+<section class="inv band" id="invest" data-page="invest">
   <div class="in">
     <h2>فرص الاستثمار والأراضي الصناعية</h2>
     <p class="lead">طرح الأراضي الصناعية والتراخيص والحوافز بيتم عن طريق الجهات الرسمية دي. البوابة بتجمعلك الطريق ليها، وبتتابعلك الطرح الجديد.</p>
@@ -483,7 +498,7 @@ button,select,input{font:inherit;font-size:16px}
 .steps p{margin:0;color:var(--mute);font-size:14.5px}
 @media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div:nth-child(3){border-inline-start:0}.steps div:nth-child(n+3){border-top:1.5px solid var(--line)}}
 </style>
-<section class="band" id="services">
+<section class="band" id="services" data-page="services">
   <div class="in">
     <h2>خدمات للمصانع حوالين كل صفقة</h2>
     <p class="lead">من أول طلب السعر لحد ما الشحنة توصل: كل اللي المصنع محتاجه حوالين الصفقة في مكان واحد.</p>
@@ -547,7 +562,7 @@ button,select,input{font:inherit;font-size:16px}
 @media(max-width:800px){.ent{grid-template-columns:1fr}.ent ul{columns:1}}
 @media(max-width:560px){.pl{grid-template-columns:1fr}}
 </style>
-<section class="plans band" id="plans">
+<section class="plans band" id="plans" data-page="plans">
   <div class="in">
     <h2>باقات العضوية</h2>
     <p class="lead">باقات للمصانع والشركات، وباقات للمشترين. الاشتراك السنوي بسعر 10 شهور بس: وفّر شهرين.</p>
@@ -592,7 +607,7 @@ button,select,input{font:inherit;font-size:16px}
 .join .btn{background:#fff;color:#b8241c;min-height:54px;padding:0 28px;font-size:17px}
 .join .ok{background:#fff;color:#0f1420;border-radius:12px;padding:12px 16px;width:100%}
 </style>
-<section class="join band" id="join">
+<section class="join band" id="join" data-page="all">
   <div class="in">
     <div><h2>مصنعك يستاهل يتشاف</h2><p>سجّل مصنعك في البوابة، وخلي المشترين والجهات الطارحة يلاقوك.</p></div>
     <button class="btn" id="jb" type="button">سجّل مصنعك</button>
@@ -624,8 +639,32 @@ button,select,input{font:inherit;font-size:16px}
 </form></dialog>
 
 <style>
+.dd{border:0;border-radius:22px;padding:0;max-width:720px;width:calc(100% - 24px);max-height:90vh;box-shadow:0 30px 80px rgba(0,0,0,.4);color:#0f1420;background:#fff}
+.dd::backdrop{background:rgba(10,20,56,.65)}
+.dd .hd{background:#0a1438;color:#fff;padding:22px 24px;position:relative}
+.dd .hd h3{font-size:clamp(19px,2.4vw,24px);line-height:1.4;margin-top:8px;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700}
+.dd .hd .x{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}
+.dd .hd .tg2{display:flex;gap:6px;flex-wrap:wrap}.dd .hd .tg2 span{background:rgba(255,255,255,.14);border-radius:99px;padding:3px 11px;font-size:13px}
+.dd .hd .tg2 span.r{background:#e3121b}
+.dd .bd{padding:20px 24px 24px;display:grid;gap:16px}
+.dd .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.dd .kv div{background:#f3f4f6;border-radius:12px;padding:10px 12px}.dd .kv small{display:block;color:#596273;font-size:12.5px}.dd .kv b{font-size:15px}
+.dd p{margin:0;line-height:1.8}
+.dd ul{margin:0;padding-inline-start:20px}.dd li{margin:4px 0}
+.lk{position:relative;border-radius:16px;border:1.5px dashed #e3121b;padding:16px 18px;background:#fff7f6;overflow:hidden}
+.lk h4{margin:0 0 10px;font:800 17px Cairo,sans-serif;display:flex;gap:8px;align-items:center}
+.lk .bl{filter:blur(5px);user-select:none;pointer-events:none;color:#0f1420;line-height:2;font-size:14.5px}
+.lk .ov{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.lk .ov .btn{min-height:44px;font-size:15px}
+.lki{display:inline-flex;align-items:center;gap:6px;background:#fff0ef;color:#b8241c;border:1px dashed #e3121b;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600;cursor:pointer;margin:0 0 4px 4px}
+.lkline{display:flex;gap:8px;align-items:center;font-size:14px;color:#b8241c;cursor:pointer;margin-top:4px}
+.lkline .bl2{filter:blur(4px);color:#596273;user-select:none}
+</style>
+<dialog class="dd" id="dd"><div class="hd"><button class="x" type="button" aria-label="إغلاق" onclick="this.closest('dialog').close()">✕</button><div class="tg2" id="ddt"></div><h3 id="ddh"></h3></div><div class="bd" id="ddb"></div></dialog>
+
+<style>
 .foot{background:#0a1438;color:#c9d5ff;font-size:14.5px}
-.foot .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+.foot .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
 .foot b{color:#fff;display:block;margin-bottom:10px;font-family:Cairo,sans-serif;font-size:16px}
 .foot a{display:block;text-decoration:none;padding:3px 0}
 .foot a:hover{color:#fff}
@@ -637,8 +676,7 @@ button,select,input{font:inherit;font-size:16px}
     <div><img src="logo.png" alt="شعار Egypt Industrial Hub" style="width:150px;height:auto;background:#fff;border-radius:16px;padding:10px;display:block;margin-bottom:14px">البوابة الصناعية المصرية: دليل المصانع والمناطق الصناعية والمناقصات وفرص الاستثمار وخدمات المصانع.</div>
     <div><b>البوابة</b><a href="#dir">دليل المصانع</a><a href="#zones">المناطق الصناعية</a><a href="#tenders">المناقصات</a><a href="#rfq">الطلبيات</a><a href="#market">البورصة الصناعية</a><a href="#events">المعارض والأخبار</a></div>
     <div><b>للمصانع</b><a href="#projects">مشروعات محتاجة توريد</a><a href="#export">مناقصات التصدير</a><a href="#invest">الاستثمار والأراضي</a><a href="#services">الخدمات</a><a href="#plans">الباقات</a><a href="#buyers">باقات المشترين</a></div>
-    <div><b>منصات شقيقة</b><a href="https://madeinegyptgate.com/" target="_blank" rel="noopener">صنع في مصر</a><a href="https://egyptbusinessgate.com/" target="_blank" rel="noopener">منصة مصر للمناقصات</a></div>
-    <div class="cr">نسخة تجريبية على رابط مؤقت. الدليل والمناطق والمشروعات والمعارض والأخبار والبورصة من منصة صنع في مصر، والمناقصات من منصة مصر للمناقصات، كما هي يوم 29 ديسمبر 2026.</div>
+        <div class="cr">© 2026 Egypt Industrial Hub · البوابة الصناعية المصرية. نسخة أولى على رابط مؤقت.</div>
   </div>
 </footer>
 
@@ -664,9 +702,10 @@ const SV=[
  ["#7c3aed","التسويق والبروفايل","بروفايل مصنع احترافي بالصور والفيديو، وحملات توصل لمشترين في قطاعك.","M6 30V18l26-10v32L6 30zM32 16c6 1 8 4 8 8s-2 7-8 8M12 31l4 11h6l-3-10"],
  ["#be185d","الصيانة والمعدات","موردين خطوط إنتاج وقطع غيار، وشركات صيانة وتشغيل المعدات.","M30 6a10 10 0 0 0-12 13L6 31l11 11 12-12a10 10 0 0 0 13-12l-6 6-7-2-2-7z"],
  ["#4d7c0f","العمالة الفنية والتدريب","فنيين ومهندسين مدرّبين، وبرامج تدريب تطبيقي للعمالة الصناعية.","M24 6a7 7 0 1 0 0 14a7 7 0 1 0 0-14M8 42c2-10 9-15 16-15s14 5 16 15"]];
-$("#ig").innerHTML=INV.map(x=>`<a href="${x[2]}" target="_blank" rel="noopener"><svg viewBox="0 0 56 56" fill="none" stroke="var(--tintk)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="54" height="54" rx="14" fill="var(--tint)" stroke="none"/><path d="${x[3]}" transform="translate(4 4) scale(.86)"/></svg><h3>${x[0]}</h3><p>${x[1]}</p><span>افتح الموقع الرسمي ←</span></a>`).join("");
+$("#ig").innerHTML=INV.map((x,ii)=>`<a href="#invest" data-inv="${ii}"><svg viewBox="0 0 56 56" fill="none" stroke="var(--tintk)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="54" height="54" rx="14" fill="var(--tint)" stroke="none"/><path d="${x[3]}" transform="translate(4 4) scale(.86)"/></svg><h3>${x[0]}</h3><p>${x[1]}</p><span>اعرف أكتر ←</span></a>`).join("");
+$("#ig").addEventListener("click",e=>{const a=e.target.closest("[data-inv]");if(!a)return;e.preventDefault();const x=INV[+a.dataset.inv];dd(["الاستثمار والأراضي"],x[0],`<p>${esc(x[1])}</p><p>فريق البوابة يساعدك تختار الأرض أو المنطقة المناسبة، ويجهّزلك ملف التقديم، ويتابع معاك الطرح الجديد أول بأول.</p>`+lockBox("للمشتركين",["الأراضي المطروحة حاليًا وأسعار المتر","شروط التخصيص والمستندات","مواعيد الطرح الجاي"]),x[0])});
 $("#sv").innerHTML=SV.map(x=>`<div style="background:${x[0]}"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${x[3]}"/></svg><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("");
-$("#jb").onclick=()=>openSignup("","factory");
+$("#jb").onclick=()=>openSignup("","factory");$("#hjb").onclick=()=>openSignup("","factory");
 $("#af").addEventListener("submit",async e=>{e.preventDefault();const o=$("#ao");o.hidden=false;if(!$("#as").value){o.textContent="اختار قطاعك الأول";return}if(!$("#am").value.trim()&&!$("#ae").value.trim()){o.textContent="اكتب رقم الواتساب أو الإيميل";return}const r=await post({type:"alert",sector:$("#as").value,phone:$("#am").value,email:$("#ae").value});o.textContent=r.ok?"تمام، اتسجّلت في تنبيهات «"+$("#as").value+"». هتوصلك أول ما الخدمة تبدأ.":r.demo?DEMO:(r.error||"حصلت مشكلة، جرّب تاني");if(r.ok)$("#af").reset()});
 
 const LIVE=/(^|\.)hub\.elhousenigroup\.com$/.test(location.hostname)||location.hostname==="localhost";
@@ -682,6 +721,44 @@ $("#sgf").addEventListener("submit",async e=>{e.preventDefault();const o=$("#sgo
   if(!$("#sgm").value.trim()&&!$("#sge").value.trim()){o.hidden=false;o.className="er";o.textContent="اكتب الموبايل أو الإيميل علشان نوصلك";return}
   $("#sgb").disabled=true;const r=await post({type:"signup",kind:SG.kind||"factory",plan:SG.plan||"",period:PER_,company:$("#sgc").value,name:$("#sgn").value,sector:$("#sgsec").value,phone:$("#sgm").value,email:$("#sge").value,notes:$("#sgx").value,website:$("#sgw").value});
   o.hidden=false;if(r.ok){o.className="ok";o.textContent="وصلنا طلبك. فريق البوابة هيكلمك قريب.";setTimeout(()=>$("#sgd").close(),2600);$("#sgf").reset()}else{o.className=r.demo?"ok":"er";o.textContent=r.demo?DEMO:(r.error||"حصلت مشكلة، جرّب تاني");$("#sgb").disabled=false}});
+
+const HSL=[["hero/h0", "محطة الضبعة النووية · تحت الإنشاء", "الضبعة · مطروح", "Управление пресс-службы и информации Президента России", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Al-Dabaa_Reactor_5.jpg"], ["hero/h1", "مصنع القومية للأسمنت", "بني سويف", "National Company For Cement in Beni Suef", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Nccproductionplant17.png"], ["hero/h2", "المنطقة الصناعية بالعين السخنة", "المنطقة الاقتصادية لقناة السويس", "Abdelrhman 1990", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ain_Sokhna_Industrial_Zone.jpg"], ["hero/h3", "ميناء الإسكندرية", "الإسكندرية", "Abdelrhman 1990", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Alexandria_Port.jpg"], ["hero/h4", "مزارع الرياح بالزعفرانة", "البحر الأحمر", "Hatem Moushir", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Wind_turbine_at_Zaafarana_by_Hatem_Moushir_11.JPG"], ["hero/h5", "محطة كهرباء العاصمة الإدارية", "العاصمة الإدارية الجديدة", "Ojan", "CC0", "https://commons.wikimedia.org/wiki/File:New_Administrative_Capital_Power_Plant.jpg"]],XIMG=[["hero/x0", "حديد عز · مدينة السادات", "Faris knight", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ezz_Steel-Sadat_City.jpg"], ["hero/x1", "دمياط", "Tutku Çetinel", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Damietta_-_Egypt_-_panoramio.jpg"], ["hero/x2", "ترسانة بور توفيق", "TheEgyptian", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Port_Tawfik_shipyard.jpg"]];
+const MOB=matchMedia("(max-width:700px)").matches;
+const img=i=>HSL[i][0]+(MOB?"-m":"")+".jpg";
+let HI=0,HT=null;
+$("#sls").innerHTML=HSL.map((s,i)=>`<div class="sl${i===0?" on":""}" data-i="${i}" ${i===0?`style="background-image:url(${img(0)})"`:""}></div>`).join("");
+$("#dots").innerHTML=HSL.map((s,i)=>`<button type="button" aria-label="${esc(s[1])}" class="${i===0?"on":""}"><i></i></button>`).join("");
+function showSlide(i){const sl=document.querySelectorAll("#sls .sl"),d=document.querySelectorAll("#dots button");HI=(i+HSL.length)%HSL.length;
+  const el=sl[HI];if(!el.style.backgroundImage)el.style.backgroundImage=`url(${img(HI)})`;
+  sl.forEach((x,k)=>x.classList.toggle("on",k===HI));d.forEach((x,k)=>{x.classList.remove("on");void x.offsetWidth;x.classList.toggle("on",k===HI)});
+  const s=HSL[HI];$("#cap").innerHTML=`<b>${esc(s[1])}</b>${esc(s[2])} · <a href="${esc(s[5])}" target="_blank" rel="noopener">صورة: ${esc(s[3])} · ${esc(s[4])}</a>`;
+  const n=new Image();n.src=img((HI+1)%HSL.length);
+  clearTimeout(HT);HT=setTimeout(()=>showSlide(HI+1),7000)}
+$("#dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showSlide([...$("#dots").children].indexOf(b))});
+showSlide(0);
+$("#top").addEventListener("mousemove",e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;document.querySelectorAll("#sls .sl").forEach(s=>{s.style.setProperty("--px",(-x*18)+"px");s.style.setProperty("--py",(-y*12)+"px")})});
+const RW=["المصانع","المناقصات","الطلبيات","المشروعات","فرص التصدير"];let RI=0;
+setInterval(()=>{const r=$("#rw");r.classList.add("out");setTimeout(()=>{RI=(RI+1)%RW.length;r.textContent=RW[RI];r.classList.remove("out")},350)},2600);
+let SW="dir";
+document.querySelector(".st").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;SW=b.dataset.w;document.querySelectorAll(".st button").forEach(x=>x.classList.toggle("on",x===b));
+  $("#hq").placeholder=SW==="ten"?"اسم المناقصة أو الجهة الطارحة…":SW==="rfq"?"إنت محتاج إيه؟ مثلاً: 500 متر كابلات جهد متوسط":"منتج، مصنع، أو قطاع…";$("#hsb").textContent=SW==="rfq"?"اطلب عروض":"ابحث";$("#hq").focus()});
+function go(k){if(location.hash==="#"+k)route();else location.hash=k}
+function liveCard(){const L=TT.slice(0,10);if(!L.length)return;let i=0;const f=()=>{const t=L[i%L.length],k=days(t[4]);$("#lvt").style.opacity=0;setTimeout(()=>{$("#lv").dataset.ref=t[6];$("#lvt").textContent=t[0].length>110?t[0].slice(0,110)+"…":t[0];$("#lve").textContent=t[1];$("#lvd").textContent=left(k);$("#lvt").style.opacity=1},300);i++};f();setInterval(f,4500)}
+function countUp(){document.querySelectorAll(".figs b").forEach(b=>{const n=+String(b.textContent).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g,"");if(!n)return;const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=fmt(Math.round(n*e));if(k<1)requestAnimationFrame(st)})(t0)})}
+const PIMG={dir:"hero/x0.jpg",zones:"hero/h2"+(MOB?"-m":"")+".jpg",tenders:"hero/h5"+(MOB?"-m":"")+".jpg",rfq:"hero/h1"+(MOB?"-m":"")+".jpg",projects:"hero/h0"+(MOB?"-m":"")+".jpg",export:"hero/h3"+(MOB?"-m":"")+".jpg",market:"hero/x1.jpg",events:"hero/x2.jpg",invest:"hero/h4"+(MOB?"-m":"")+".jpg",services:"hero/h3"+(MOB?"-m":"")+".jpg",plans:"hero/h1"+(MOB?"-m":"")+".jpg"};
+const NAV={buyers:"plans"};
+function route(){let k=location.hash.slice(1)||"home";const anchor=k;if(k==="top")k="home";if(NAV[k])k=NAV[k];
+  if(k==="join"){history.replaceState(null,"",location.pathname);k="home";openSignup("","factory")}
+  if(k!=="home"&&!document.querySelector(`section[data-page="${k}"]`))k="home";
+  document.querySelectorAll("section[data-page]").forEach(s=>{s.hidden=!(s.dataset.page===k||s.dataset.page==="all");s.classList.remove("hidehead")});
+  document.body.classList.toggle("sub-on",k!=="home");
+  const pb=$("#pbn");if(k==="home"){pb.hidden=true;clearTimeout(HT);HT=setTimeout(()=>showSlide(HI+1),7000)}else{clearTimeout(HT);const sec=document.querySelector(`section[data-page="${k}"]`);sec.classList.add("hidehead");const h2=sec.querySelector("h2"),ld=sec.querySelector(".lead");$("#pbt").textContent=h2?h2.textContent:"";$("#pbl").textContent=ld?ld.textContent:"";const nv=document.querySelector(`.nav a[href="#${k}"]`);$("#pbc").textContent=nv?nv.textContent:(h2?h2.textContent:"");pb.style.backgroundImage=`url(${PIMG[k]||"hero/x0.jpg"})`;pb.hidden=false}
+  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+k));
+  document.title=k==="home"?"Egypt Industrial Hub · البوابة الصناعية المصرية":($("#pbt").textContent+" · Egypt Industrial Hub");
+  if(anchor==="buyers")setTimeout(()=>$("#buyers").scrollIntoView(),50);else window.scrollTo(0,0);
+  if(k==="zones")renderMap();}
+addEventListener("hashchange",route);
+route();
 
 function today(){const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()]}
 function days(s){const [y,m,d]=s.split("-").map(Number),[a,b,c]=today();return Math.round((Date.UTC(y,m-1,d)-Date.UTC(a,b-1,c))/864e5)}
@@ -700,7 +777,7 @@ function renderDir(){
 }
 ["#dq","#ds","#dg","#dt"].forEach(s=>$(s).addEventListener("input",()=>{PG=0;renderDir()}));
 $("#sg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#ds").value=b.dataset.s===$("#ds").value?"":b.dataset.s;PG=0;renderDir()});
-$("#hs").addEventListener("submit",e=>{e.preventDefault();const q=$("#hq").value;if($("#hw").value==="ten"){$("#tq").value=q;TP=0;renderTenders();$("#tenders").scrollIntoView()}else{$("#dq").value=q;PG=0;renderDir();$("#dir").scrollIntoView()}});
+$("#hs").addEventListener("submit",e=>{e.preventDefault();const q=$("#hq").value.trim();if(SW==="ten"){$("#tq").value=q;TP=0;renderTenders();go("tenders")}else if(SW==="rfq"){$("#rqp").value=q;go("rfq");setTimeout(()=>$("#rqs").focus(),100)}else{$("#dq").value=q;PG=0;renderDir();go("dir")}});
 
 /* Egypt outline (approximate, from coast and border coordinates), lon/lat */
 const EG=[[25.15,31.67],[25.6,31.55],[26.5,31.45],[27.24,31.38],[28,31.1],[28.95,30.88],[29.6,31.05],[29.92,31.25],[30.3,31.45],[30.6,31.5],[31,31.6],[31.5,31.55],[31.85,31.53],[32.3,31.28],[32.7,31.08],[33.2,31.12],[33.8,31.15],[34.22,31.32],[34.9,29.5],[34.7,29.05],[34.6,28.6],[34.45,28.1],[34.25,27.73],[33.95,27.95],[33.62,28.24],[33.2,28.85],[32.85,29.4],[32.57,29.95],[32.35,29.6],[32.6,29],[32.9,28.6],[33.5,27.75],[33.81,27.26],[33.93,26.74],[34.28,26.1],[34.9,25.1],[35.47,23.95],[35.65,23.4],[36.3,22.6],[36.88,22],[31.4,22],[25,22],[25,29.4],[24.9,30.1],[25.15,31.67]];
@@ -739,7 +816,7 @@ function govCard(g,title,sub){
   const nf=GF[g]||0,np=GP[g]||0,nt=GT[g]||0,nz=ZZ.filter(z=>z[2]===g).length;
   $("#mcard").innerHTML=`<b>${esc(title)}</b><span>${esc(sub)}</span><div class="k"><div><i>${fmt(nf)}</i><small>مصنع وشركة</small></div><div><i>${fmt(nz)}</i><small>منطقة صناعية</small></div><div><i>${fmt(np)}</i><small>مشروع</small></div><div><i>${fmt(nt)}</i><small>مناقصة سارية</small></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-gov="${g}">شوف مصانع ${esc(G[g]||"المحافظة")}</button>${nt?`<button class="btn" type="button" data-tgov="${g}" style="background:#0a1438">مناقصات ${esc(G[g]||"")}</button>`:""}</div>`;
 }
-$("#mcard").addEventListener("click",e=>{const t=e.target.closest("[data-tgov]");if(t){$("#tg").value=t.dataset.tgov;TP=0;renderTenders();$("#tenders").scrollIntoView();return}const b=e.target.closest("[data-gov]");if(!b)return;$("#dg").value=b.dataset.gov;PG=0;renderDir();$("#dir").scrollIntoView()});
+$("#mcard").addEventListener("click",e=>{const t=e.target.closest("[data-tgov]");if(t){$("#tg").value=t.dataset.tgov;TP=0;renderTenders();go("tenders");return}const b=e.target.closest("[data-gov]");if(!b)return;$("#dg").value=b.dataset.gov;PG=0;renderDir();go("dir")});
 function pickZone(i,fly){ZSEL=i;const z=ZZ[i];govCard(z[2],z[0],[ZT1[z[1]]||"",z[4],G[z[2]],z[3]?fmt(z[3])+" كم²":""].filter(Boolean).join(" · "));
   if(fly&&z[5]){const p=PX([z[6],z[5]]),w=Math.min(VB[2],160);setVB([p[0]-w/2,p[1]-w*560/600/2,w,w*560/600],true)}else renderMap();}
 const ZT1={industrial_city:"مدينة صناعية",industrial_area:"منطقة صناعية",free_zone:"منطقة حرة",tech_park:"منطقة تكنولوجية",port_zone:"منطقة ميناء",investment_zone:"منطقة استثمارية"};
@@ -778,13 +855,14 @@ function renderTenders(T){
     const c={};TT.forEach(t=>{if(t[3])c[t[3]]=(c[t[3]]||0)+1});const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]),mx=c[ks[0]]||1;
     $("#tsct").innerHTML+=ks.map(s=>`<option value="${esc(s)}">${esc(s)} (${fmt(c[s])})</option>`).join("");
     $("#tsb").innerHTML=ks.slice(0,8).map(s=>`<div><span>${esc(s)}</span><b>${fmt(c[s])}</b><i style="width:${c[s]/mx*100}%"></i></div>`).join("");
-    $("#tk").innerHTML=TT.slice(0,12).map(t=>`<a href="#tenders">${esc(t[0].length>70?t[0].slice(0,70)+"…":t[0])}<span>${left(days(t[4]))}</span></a>`).join("");}
+    $("#tk").innerHTML=TT.slice(0,12).map(t=>`<a href="#tenders" data-ref="${esc(t[6])}">${esc(t[0].length>70?t[0].slice(0,70)+"…":t[0])}<span>${left(days(t[4]))}</span></a>`).join("");}
   const q=$("#tq").value.trim(),sc=$("#tsct").value,tg=$("#tg").value,O=TT.filter(t=>(!sc||t[3]===sc)&&(!tg||t[2]===tg)&&(!q||t[0].includes(q)||t[1].includes(q))),n=Math.max(1,Math.ceil(O.length/15));TP=Math.min(TP,n-1);
   $("#tc").textContent=fmt(O.length)+" مناقصة سارية";
-  $("#tl").innerHTML=O.slice(TP*15,TP*15+15).map(t=>{const k=days(t[4]),[y,m,d]=t[4].split("-");const ttl=t[6]?`<a href="https://egyptbusinessgate.com/tender?ref=${encodeURIComponent(t[6])}" target="_blank" rel="noopener">${esc(t[0])}</a>`:esc(t[0]);return `<div class="tr"><div class="d">${left(k)}<small>${d}/${m}/${y}</small></div><div><h3>${ttl}</h3><p>${esc(t[1])}${G[t[2]]?" · "+esc(G[t[2]]):""}</p>${t[3]?`<span class="tag">${esc(t[3])}</span>`:""}${t[5]?`<span class="tag r">${esc(t[5])}</span>`:""}</div></div>`}).join("")||'<p class="cnt">مفيش مناقصات بالاختيار ده.</p>';
+  $("#tl").innerHTML=O.slice(TP*15,TP*15+15).map(t=>{const k=days(t[4]),[y,m,d]=t[4].split("-");const ttl=t[6]?`<a href="#tenders" data-ref="${esc(t[6])}">${esc(t[0])}</a>`:esc(t[0]);return `<div class="tr"><div class="d">${left(k)}<small>${d}/${m}/${y}</small></div><div><h3>${ttl}</h3><p>${esc(t[1])}${G[t[2]]?" · "+esc(G[t[2]]):""}</p>${t[3]?`<span class="tag">${esc(t[3])}</span>`:""}${t[5]?`<span class="tag r">${esc(t[5])}</span>`:""}</div></div>`}).join("")||'<p class="cnt">مفيش مناقصات بالاختيار ده.</p>';
   $("#tp").innerHTML=n>1?`<button id="tpp" aria-label="السابق">›</button><span>${fmt(TP+1)} من ${fmt(n)}</span><button id="tpn" aria-label="التالي">‹</button>`:"";
   if(n>1){$("#tpp").onclick=()=>{if(TP>0){TP--;renderTenders();$("#tenders").scrollIntoView()}};$("#tpn").onclick=()=>{if(TP<n-1){TP++;renderTenders();$("#tenders").scrollIntoView()}}}
 }
+document.addEventListener("click",e=>{const a=e.target.closest("[data-ref]");if(a){e.preventDefault();openTender(a.dataset.ref)}});
 ["#tq","#tsct","#tg"].forEach(s=>$(s).addEventListener("input",()=>{TP=0;renderTenders()}));
 
 const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
@@ -810,18 +888,19 @@ function renderProjects(){
   const L=PJ.filter(p=>!PJS||p[2]===PJS),n=Math.max(1,Math.ceil(L.length/9));PJP=Math.min(PJP,n-1);
   $("#pjc").textContent=fmt(L.length)+" مشروع";
   const SI=["التخطيط","التصميم","طرح العقود","الترسية","التنفيذ","التشطيبات"];
-  $("#pjl").innerHTML=L.slice(PJP*9,PJP*9+9).map(p=>{const s=SI.indexOf(p[3]);const ct=p[5]&&p[5]!=="لم يُعلن"?p[5]:"";return `<article><div class="st" aria-label="المرحلة: ${esc(p[3])}">${SI.map((x,i)=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div><div class="m"><b>${esc(p[3])}</b> · ${esc(p[1])} · ${esc(p[2])}</div><h3>${esc(p[0])}</h3>${p[4]?`<div class="m">المالك: <b>${esc(p[4])}</b></div>`:""}${ct?`<div class="m">المقاول: <b>${esc(ct)}</b></div>`:""}${p[6].length?`<div class="need"><small>محتاج توريد</small>${p[6].map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`:""}${p[7]?`<div class="m" style="font-size:13px">آخر تحديث ${dAr(p[7])}</div>`:""}</article>`}).join("");
+  $("#pjl").innerHTML=L.slice(PJP*9,PJP*9+9).map(p=>{const s=SI.indexOf(p[3]);const ct=p[5]&&p[5]!=="لم يُعلن"?p[5]:"";return `<article><div class="st" aria-label="المرحلة: ${esc(p[3])}">${SI.map((x,i)=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div><div class="m"><b>${esc(p[3])}</b> · ${esc(p[1])} · ${esc(p[2])}</div><h3>${esc(p[0])}</h3>${p[4]?`<div class="m">المالك: <b>${esc(p[4])}</b></div>`:""}${ct?`<div class="m">المقاول: <b>${esc(ct)}</b></div>`:""}${p[6].length?`<div class="need"><small>محتاج توريد</small>${p[6].slice(0,2).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}${p[6].length>2?`<span class="lki" data-go2="plans">🔒 +${fmt(p[6].length-2)} بنود للمشتركين</span>`:""}</div>`:""}<div class="lkline" data-go2="plans">🔒 <span>بيانات التواصل مع المالك والمقاول</span> <span class="bl2">██████ ████</span></div>${p[7]?`<div class="m" style="font-size:13px">آخر تحديث ${dAr(p[7])}</div>`:""}</article>`}).join("");
   $("#pjp").innerHTML=n>1?`<button id="jpp" aria-label="السابق">›</button><span>${fmt(PJP+1)} من ${fmt(n)}</span><button id="jpn" aria-label="التالي">‹</button>`:"";
   if(n>1){$("#jpp").onclick=()=>{if(PJP>0){PJP--;renderProjects();$("#projects").scrollIntoView()}};$("#jpn").onclick=()=>{if(PJP<n-1){PJP++;renderProjects();$("#projects").scrollIntoView()}}}
   [...$("#pjs").children].forEach(b=>b.classList.toggle("on",b.dataset.s===PJS));
 }
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go2]");if(g)go(g.dataset.go2)});
 $("#pjs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){PJS=b.dataset.s;PJP=0;renderProjects()}});
 let XX=[],XS="",XN=12;
 function renderExport(){
   [...$("#xs").children].forEach(b=>b.classList.toggle("on",b.dataset.s===XS));
-  const XL=XX.filter(x=>!XS||x[1]===XS);$("#xm").hidden=XL.length<=XN;$("#xm").textContent="اعرض "+fmt(XL.length-XN)+" مناقصة كمان";$("#xl").innerHTML=XL.slice(0,XN).map(x=>`<div><b>${esc(x[1])} · ${left(days(x[4]))}</b><p>${esc(x[0])}</p><small>${esc([x[2],x[3]].filter(Boolean).join(" · "))} · آخر موعد ${dAr(x[4])}</small></div>`).join("");
+  const XL=XX.filter(x=>!XS||x[1]===XS);$("#xm").hidden=XL.length<=XN;$("#xm").textContent="اعرض "+fmt(XL.length-XN)+" مناقصة كمان";$("#xl").innerHTML=XL.slice(0,XN).map(x=>`<div data-xi="${XX.indexOf(x)}" style="cursor:pointer"><b>${esc(x[1])} · ${left(days(x[4]))}</b><p>${esc(x[0])}</p><small>${esc([x[2],x[3]].filter(Boolean).join(" · "))} · آخر موعد ${dAr(x[4])}</small></div>`).join("");
 }
-$("#xs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){XS=b.dataset.s;XN=12;renderExport()}});$("#xm").onclick=()=>{XN+=24;renderExport()};
+$("#xs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){XS=b.dataset.s;XN=12;renderExport()}});$("#xl").addEventListener("click",e=>{const d=e.target.closest("[data-xi]");if(d)openExport(+d.dataset.xi)});$("#xm").onclick=()=>{XN+=24;renderExport()};
 function rfqHit(){const s=$("#rqs").value,g=$("#rqg").value;if(!s){$("#rqh").textContent="اختار القطاع وهنقولك طلبيتك هتوصل لكام مصنع وشركة.";return}
   const all=D.filter(r=>r[1]===s).length,loc=g?D.filter(r=>r[1]===s&&r[2]===g).length:all;
   $("#rqh").innerHTML=`<b>${fmt(all)}</b>مصنع وشركة في قطاع «${esc(s)}» في الدليل${g?`، منهم ${fmt(loc)} في ${esc(G[g]||"")}`:""}. طلبيتك هتوصلهم كلهم.`}
@@ -832,6 +911,25 @@ $("#rqf").addEventListener("submit",async e=>{e.preventDefault();const o=$("#rqo
   const r=await post({type:"rfq",product:$("#rqp").value,sector:s,qty:$("#rqq").value,gov:g,details:$("#rqd").value,name:$("#rqn").value,company:$("#rqc").value,phone:$("#rqm").value,email:$("#rqe").value,reach,website:$("#rqw").value});
   if(r.ok){o.textContent="وصلتنا طلبيتك رقم "+fmt(r.id)+". فريق البوابة هيراجعها ويبعتها للمصانع المناسبة، والعروض هتوصلك.";$("#rqf").reset();rfqHit()}else{o.style.background=r.demo?"":"#fff0ef";o.textContent=r.demo?DEMO:(r.error||"حصلت مشكلة، جرّب تاني")}});
 
+const FAKE="████ ███████ ██ ████ ██████ ███ ███████ ████ ██";
+function lockBox(title,items){return `<div class="lk"><h4>🔒 ${esc(title)}</h4><div style="line-height:2.1;font-size:14.5px">${items.map(i=>`${esc(i)}: <span class="bl" style="display:inline">${FAKE.slice(0,14+((i.length*7)%20))}</span>`).join("<br>")}</div><div class="ov"><button class="btn" type="button" data-go="plans">اشترك واعرض البيانات</button><button class="btn" type="button" data-help="1" style="background:#0a1438">اطلب مساعدة من فريق البوابة</button></div><p style="font-size:13px;color:#596273;margin-top:8px">البيانات دي متاحة للمشتركين في باقة «نمو» وأعلى.</p></div>`}
+function dd(tags,title,body,help){$("#ddt").innerHTML=tags.filter(Boolean).map(t=>Array.isArray(t)?`<span class="${t[1]}">${esc(t[0])}</span>`:`<span>${esc(t)}</span>`).join("");$("#ddh").textContent=title;$("#ddb").innerHTML=body;$("#dd").dataset.help=help||"";$("#dd").showModal();$("#dd").scrollTop=0}
+$("#dd").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){$("#dd").close();go(g.dataset.go);return}if(e.target.closest("[data-help]")){$("#dd").close();openSignup("مساعدة: "+$("#dd").dataset.help,"factory")}if(e.target===$("#dd"))$("#dd").close()});
+const kv=a=>`<div class="kv">${a.filter(x=>x&&x[1]).map(x=>`<div><small>${esc(x[0])}</small><b>${esc(x[1])}</b></div>`).join("")}</div>`;
+async function openTender(ref){const t=TT.find(x=>x[6]===ref);if(!t)return;const k=days(t[4]);
+  dd([[left(k),"r"],t[3],G[t[2]],t[5]],t[0],`<p style="color:#596273">جاري تحميل التفاصيل…</p>`,t[0]);
+  let x=null;if(LIVE){try{const r=await fetch("tender.php?ref="+encodeURIComponent(ref));if(r.ok)x=await r.json()}catch(e){}}
+  const w=(x&&x.w)||[],has=(x&&x.has)||{ct:true,no:true,val:false},items=[];if(has.ct)items.push("بيانات التواصل مع الجهة الطارحة","الإيميل والتليفون");if(has.no)items.push("رقم المناقصة");if(has.val)items.push("القيمة التقديرية");items.push("الكراسة والمستندات المطلوبة");
+  $("#ddb").innerHTML=kv([["الجهة الطارحة",t[1]],["المحافظة",G[t[2]]||""],["نوع الطرح",(x&&x.k)||t[5]],["تاريخ النشر",x&&x.p?dAr(x.p):""],["آخر موعد",dAr(t[4])],["متبقي",left(k)]])
+   +(x&&x.d?`<div><b>عن المناقصة</b><p>${esc(x.d)}</p></div>`:"")
+   +(w.length?`<div><b>تفاصيل الأعمال</b><ul>${w.slice(0,2).map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${w.length>2?`<div class="lkline" data-go="plans">🔒 <span>${fmt(w.length-2)} بند تفاصيل كمان للمشتركين</span></div>`:""}</div>`:"")
+   +lockBox("بيانات للمشتركين",items)}
+function openExport(i){const x=XX[i];if(!x)return;dd([[left(days(x[4])),"r"],x[1],x[3]],x[0],kv([["الدولة",x[1]],["الجهة",x[2]],["القطاع",x[3]],["آخر موعد",dAr(x[4])]])+lockBox("بيانات للمشتركين",["بيانات التواصل مع الجهة","رابط التقديم والمستندات","شروط التأهيل للموردين الأجانب"]),x[0])}
+
+let EV=[],NW=[];
+document.addEventListener("click",e=>{const a=e.target.closest("[data-ev],[data-nw]");if(!a)return;e.preventDefault();
+  if(a.dataset.ev!=null){const v=EV[+a.dataset.ev];dd([v[4]],v[0],kv([["البداية",dAr(v[1])],["النهاية",dAr(v[2])],["المكان",v[3]],["المنظّم",v[7]]])+(v[6]?`<p>${esc(v[6])}</p>`:"")+`<div class="ov"><button class="btn" type="button" data-help="1">احجز مقابلات مع مشترين في المعرض</button></div>`,v[0])}
+  else{const n=NW[+a.dataset.nw];dd([n[4],dAr(n[1])],n[0],(n[5]?`<p>${esc(n[5])}</p>`:"")+(n[2]?`<p style="font-size:13px;color:#596273">المصدر: ${esc(n[2])}</p>`:""),"")}});
 function renderExtra(J){
   $("#rqs").innerHTML+=$("#ds").innerHTML.replace(/<option value="">[^<]*<\/option>/,"");$("#rqg").innerHTML+=J.G.map(g=>`<option value="${g[0]}">${esc(g[1])}</option>`).join("");
   $("#rql").innerHTML=(J.R||[]).map(r=>`<div>${esc(r[0])}<small>${esc(r[2])} · ${dAr(r[1])}</small></div>`).join("");
@@ -846,8 +944,8 @@ function renderExtra(J){
   renderExport();
   $("#awl").innerHTML=J.A.slice(0,9).map(a=>`<div><b>${esc(a[1])}</b><p>${esc(a[0].length>140?a[0].slice(0,140)+"…":a[0])}</p><small>${esc(a[2])} · ${dAr(a[3])}${a[4]?" · "+fmt(a[4])+" مليون ج.م":""}</small></div>`).join("");
   $("#mk").innerHTML=J.M.map(m=>{const up=m[3]>=0;return `<div><span>${esc(m[1])}</span><b>${new Intl.NumberFormat("ar-EG",{maximumFractionDigits:2}).format(m[2])}</b><i class="${up?"up":"dn"}">${up?"▲":"▼"} ${new Intl.NumberFormat("ar-EG",{maximumFractionDigits:2}).format(Math.abs(m[3]))}٪</i><span style="font-size:12.5px">${esc(m[0])} · إغلاق ${dAr(m[4])}</span></div>`}).join("");
-  $("#evl").innerHTML=E.slice(0,7).map(e=>{const [y,m,d]=e[1].split("-").map(Number);const t=e[5]?`<a href="${esc(e[5])}" target="_blank" rel="noopener">${esc(e[0])}</a>`:esc(e[0]);return `<div class="ev"><div class="dt">${fmt(d)}<small>${MON[m-1]}</small></div><div><h3>${t}</h3><p>${esc([e[3],e[4]].filter(Boolean).join(" · "))}${e[2]&&e[2]!==e[1]?" · لحد "+dAr(e[2]):""}</p></div></div>`}).join("");
-  $("#nwl").innerHTML=J.N.slice(0,7).map(n=>`<div class="nw"><h3>${n[3]?`<a href="${esc(n[3])}" target="_blank" rel="noopener">${esc(n[0])}</a>`:esc(n[0])}</h3><p>${dAr(n[1])}${n[2]?" · "+esc(n[2]):""}</p></div>`).join("");
+  EV=E;$("#evl").innerHTML=E.slice(0,7).map((e,ei)=>{const [y,m,d]=e[1].split("-").map(Number);const t=`<a href="#events" data-ev="${ei}">${esc(e[0])}</a>`;return `<div class="ev"><div class="dt">${fmt(d)}<small>${MON[m-1]}</small></div><div><h3>${t}</h3><p>${esc([e[3],e[4]].filter(Boolean).join(" · "))}${e[2]&&e[2]!==e[1]?" · لحد "+dAr(e[2]):""}</p></div></div>`}).join("");
+  NW=J.N;$("#nwl").innerHTML=J.N.slice(0,7).map((n,ni)=>`<div class="nw"><h3><a href="#events" data-nw="${ni}">${esc(n[0])}</a></h3><p>${dAr(n[1])}${n[2]?" · "+esc(n[2]):""}</p></div>`).join("");
 }
 
 fetch("data.json").then(r=>r.json()).then(J=>{
@@ -861,6 +959,12 @@ fetch("data.json").then(r=>r.json()).then(J=>{
   $("#sg").innerHTML=ss.slice(0,12).map(s=>`<button type="button" data-s="${esc(s)}"><span>${esc(s)}</span><b>${fmt(cnt[s])}</b></button>`).join("");
   D.forEach(r=>{if(r[2])GF[r[2]]=(GF[r[2]]||0)+1});const GN={};J.G.forEach(g=>GN[g[1]]=g[0]);J.P.forEach(p=>{const k=GN[p[1]]||GN[p[1].replace(/^ال/,'')];if(k)GP[k]=(GP[k]||0)+1});
   renderDir();renderZones();renderTenders(J.T);renderExtra(J);
+  $("#qc").innerHTML=ss.slice(0,6).map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join("");
+  $("#qc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#ds").value=b.dataset.s;$("#dq").value="";PG=0;renderDir();go("dir")});
+  $("#hey").textContent="بيانات محدّثة النهارده · "+fmt(TT.length)+" مناقصة سارية";
+  const XC=[["dir",XIMG[0][0]+".jpg",fmt(D.length),"دليل المصانع","مصانع وشركات بالقطاع والمحافظة"],["zones",img(2),fmt(ZZ.length),"المناطق الصناعية","خريطة تفاعلية للمناطق والمصانع"],["tenders",img(5),fmt(TT.length),"المناقصات","سارية الآن من كل الجهات"],["rfq",img(1),"مجاناً","الطلبيات","اطلب عروض أسعار من المصانع"],["projects",img(0),fmt(PJ.length),"المشروعات","مشروعات محتاجة توريد"],["export",img(3),fmt(XX.length),"التصدير","مناقصات بره مصر للمصدّرين"],["market",XIMG[1][0]+".jpg",fmt(J.M.length),"البورصة الصناعية","أسعار إغلاق أسهم الصناعة"],["events",XIMG[2][0]+".jpg",fmt(J.E.filter(e=>days(e[2]||e[1])>=0).length),"المعارض والأخبار","معارض جاية وأخبار القطاع"],["plans",img(4),"من "+fmt(2000),"الباقات","ج.م في الشهر · وفّر شهرين سنوي"]];
+  $("#xp").innerHTML=XC.map(c=>`<a href="#${c[0]}" style="background-image:url(${c[1]})"><span class="bg"></span><em>افتح ←</em><b>${c[2]}</b><h3>${esc(c[3])}</h3><span>${esc(c[4])}</span></a>`).join("");
+  liveCard();route();countUp();
 }).catch(()=>{$("#dc").textContent="تعذّر تحميل البيانات، افتح الصفحة تاني."});
 }
 </script>
