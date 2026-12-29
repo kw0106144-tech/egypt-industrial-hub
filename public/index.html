@@ -63,9 +63,10 @@ section[hidden]{display:none!important}
 
 <style>
 .hero{padding-inline:max(5vw,16px);position:relative;color:#fff;overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:center;background:#0a1438;isolation:isolate}
+.hero .sl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .sl{position:absolute;inset:-3%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease;z-index:-2;will-change:transform,opacity}
 .hero .sl.on{opacity:1;animation:kb 9s ease-out forwards}
-@keyframes kb{from{transform:scale(1.02) translate(var(--px,0),var(--py,0))}to{transform:scale(1.14) translate(var(--px,0),var(--py,0))}}
+@keyframes kb{from{transform:scale(1.02) translate(var(--px,0),var(--py,0))}to{transform:scale(1.08) translate(var(--px,0),var(--py,0))}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to left,rgba(10,20,56,.93) 0%,rgba(10,20,56,.78) 38%,rgba(10,20,56,.25) 72%,rgba(10,20,56,.1) 100%),linear-gradient(to top,rgba(10,20,56,.85),rgba(10,20,56,0) 40%)}
 .hero>.in{width:100%}
 .hero .ey{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:99px;padding:6px 14px;font-size:14px;margin-bottom:18px}
@@ -95,10 +96,10 @@ section[hidden]{display:none!important}
 .dots{display:flex;gap:6px}
 .dots button{width:42px;height:6px;border-radius:3px;border:0;background:rgba(255,255,255,.3);cursor:pointer;padding:0;overflow:hidden;position:relative}
 .dots button i{position:absolute;inset:0;background:#fff;transform-origin:right;transform:scaleX(0)}
-.dots button.on i{animation:prog 7s linear forwards}
+.dots button.on i{animation:prog 7.8s linear forwards}
 @keyframes prog{to{transform:scaleX(1)}}
 @media(max-width:1000px){.lv{display:none}}
-@media(max-width:600px){.hero{min-height:auto}.hero::after{background:linear-gradient(to top,rgba(10,20,56,.95) 10%,rgba(10,20,56,.6) 60%,rgba(10,20,56,.45))}.srch{flex-wrap:wrap;border-radius:0 16px 16px 16px}.srch input{flex:1 1 100%}.srch .btn{flex:1}.dots button{width:26px}.cap{bottom:14px}}
+@media(max-width:600px){.hero{min-height:auto}.hero::after{background:linear-gradient(to top,rgba(10,20,56,.95) 10%,rgba(10,20,56,.6) 60%,rgba(10,20,56,.45))}.srch{flex-wrap:wrap;border-radius:0 16px 16px 16px}.srch input{flex:1 1 100%}.srch .btn{flex:1}.dots button{width:26px}.cap{bottom:14px}.cap .pl{display:none}}
 .figs{background:var(--lapd);color:#fff}
 .figs .in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .figs a{padding:22px 0;border-inline-start:1px solid rgba(255,255,255,.16);padding-inline-start:18px;text-decoration:none;transition:background .2s}
@@ -108,7 +109,7 @@ section[hidden]{display:none!important}
 .figs span{color:#c9d5ff;font-size:15px}
 @media(max-width:900px){.figs .in{grid-template-columns:repeat(3,minmax(0,1fr))}.figs a:nth-child(4){border:0;padding-inline-start:0}}@media(max-width:560px){.figs .in{grid-template-columns:repeat(2,minmax(0,1fr))}.figs a:nth-child(odd){border:0;padding-inline-start:0}.figs a:nth-child(4){border-inline-start:1px solid rgba(255,255,255,.16);padding-inline-start:18px}}
 </style>
-<section class="hero" id="top" data-page="home" aria-label="صور من الصناعة المصرية">
+<section class="hero" id="top" data-page="home" aria-label="فيديوهات من الصناعة">
   <div id="sls"></div>
   <div class="in" style="padding:clamp(40px,7vw,90px) 0 clamp(120px,12vw,160px)">
       <div class="ey"><i></i><span id="hey">بيانات محدّثة النهارده</span></div>
@@ -676,7 +677,7 @@ section[hidden]{display:none!important}
     <div><img src="logo.png" alt="شعار Egypt Industrial Hub" style="width:150px;height:auto;background:#fff;border-radius:16px;padding:10px;display:block;margin-bottom:14px">البوابة الصناعية المصرية: دليل المصانع والمناطق الصناعية والمناقصات وفرص الاستثمار وخدمات المصانع.</div>
     <div><b>البوابة</b><a href="#dir">دليل المصانع</a><a href="#zones">المناطق الصناعية</a><a href="#tenders">المناقصات</a><a href="#rfq">الطلبيات</a><a href="#market">البورصة الصناعية</a><a href="#events">المعارض والأخبار</a></div>
     <div><b>للمصانع</b><a href="#projects">مشروعات محتاجة توريد</a><a href="#export">مناقصات التصدير</a><a href="#invest">الاستثمار والأراضي</a><a href="#services">الخدمات</a><a href="#plans">الباقات</a><a href="#buyers">باقات المشترين</a></div>
-        <div class="cr">© 2026 Egypt Industrial Hub · البوابة الصناعية المصرية. نسخة أولى على رابط مؤقت. · <a href="#" id="pcr" style="display:inline;text-decoration:underline">حقوق الصور</a></div>
+        <div class="cr">© 2026 Egypt Industrial Hub · البوابة الصناعية المصرية. نسخة أولى على رابط مؤقت.</div>
   </div>
 </footer>
 
@@ -722,18 +723,20 @@ $("#sgf").addEventListener("submit",async e=>{e.preventDefault();const o=$("#sgo
   $("#sgb").disabled=true;const r=await post({type:"signup",kind:SG.kind||"factory",plan:SG.plan||"",period:PER_,company:$("#sgc").value,name:$("#sgn").value,sector:$("#sgsec").value,phone:$("#sgm").value,email:$("#sge").value,notes:$("#sgx").value,website:$("#sgw").value});
   o.hidden=false;if(r.ok){o.className="ok";o.textContent="وصلنا طلبك. فريق البوابة هيكلمك قريب.";setTimeout(()=>$("#sgd").close(),2600);$("#sgf").reset()}else{o.className=r.demo?"ok":"er";o.textContent=r.demo?DEMO:(r.error||"حصلت مشكلة، جرّب تاني");$("#sgb").disabled=false}});
 
-const HSL=[["hero/h0", "محطة الضبعة النووية · تحت الإنشاء", "الضبعة · مطروح", "Управление пресс-службы и информации Президента России", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Al-Dabaa_Reactor_5.jpg"], ["hero/h1", "مصنع القومية للأسمنت", "بني سويف", "National Company For Cement in Beni Suef", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Nccproductionplant17.png"], ["hero/h2", "المنطقة الصناعية بالعين السخنة", "المنطقة الاقتصادية لقناة السويس", "Abdelrhman 1990", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ain_Sokhna_Industrial_Zone.jpg"], ["hero/h3", "ميناء الإسكندرية", "الإسكندرية", "Abdelrhman 1990", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Alexandria_Port.jpg"], ["hero/h4", "مزارع الرياح بالزعفرانة", "البحر الأحمر", "Hatem Moushir", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Wind_turbine_at_Zaafarana_by_Hatem_Moushir_11.JPG"], ["hero/h5", "محطة كهرباء العاصمة الإدارية", "العاصمة الإدارية الجديدة", "Ojan", "CC0", "https://commons.wikimedia.org/wiki/File:New_Administrative_Capital_Power_Plant.jpg"]],XIMG=[["hero/x0", "حديد عز · مدينة السادات", "Faris knight", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ezz_Steel-Sadat_City.jpg"], ["hero/x1", "دمياط", "Tutku Çetinel", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Damietta_-_Egypt_-_panoramio.jpg"], ["hero/x2", "ترسانة بور توفيق", "TheEgyptian", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Port_Tawfik_shipyard.jpg"]];
+const HSL=[["hv/v0", "صناعات البترول والبتروكيماويات", "طاقة وصناعات تحويلية"], ["hv/v1", "التشغيل والصناعات المعدنية", "مصانع ومخارط وخطوط إنتاج"], ["hv/v2", "الموانئ والتصدير", "حاويات وشحن بحري"], ["hv/v3", "اللحام والإنشاءات المعدنية", "هياكل ومشروعات"], ["hv/v4", "المحاجر والتعدين والمقاولات", "معدات ثقيلة ونقل"], ["hv/v5", "النقل البحري والحاويات", "سلاسل الإمداد"]];
 const MOB=matchMedia("(max-width:700px)").matches;
-const img=i=>HSL[i][0]+(MOB?"-m":"")+".jpg";
+const img=i=>HSL[i][0]+".jpg";
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const vsrc=i=>HSL[i][0]+(MOB?"-m":"")+".mp4";
 let HI=0,HT=null;
-$("#sls").innerHTML=HSL.map((s,i)=>`<div class="sl${i===0?" on":""}" data-i="${i}" ${i===0?`style="background-image:url(${img(0)})"`:""}></div>`).join("");
+$("#sls").innerHTML=HSL.map((s,i)=>`<div class="sl${i===0?" on":""}" data-i="${i}" style="background-image:url(${s[0]}.jpg)"><video muted playsinline preload="${i===0?"auto":"none"}" poster="${s[0]}.jpg" ${i===0?`src="${vsrc(0)}" autoplay loop`:"loop"}></video></div>`).join("");
 $("#dots").innerHTML=HSL.map((s,i)=>`<button type="button" aria-label="${esc(s[1])}" class="${i===0?"on":""}"><i></i></button>`).join("");
 function showSlide(i){const sl=document.querySelectorAll("#sls .sl"),d=document.querySelectorAll("#dots button");HI=(i+HSL.length)%HSL.length;
-  const el=sl[HI];if(!el.style.backgroundImage)el.style.backgroundImage=`url(${img(HI)})`;
-  sl.forEach((x,k)=>x.classList.toggle("on",k===HI));d.forEach((x,k)=>{x.classList.remove("on");void x.offsetWidth;x.classList.toggle("on",k===HI)});
+  const el=sl[HI],v=el.querySelector("video");if(v&&!RM){if(!v.getAttribute("src"))v.src=vsrc(HI);v.currentTime=0;const pp=v.play();if(pp)pp.catch(()=>{})}
+  sl.forEach((x,k)=>{x.classList.toggle("on",k===HI);const vv=x.querySelector("video");if(vv&&k!==HI)setTimeout(()=>vv.pause(),1400)});d.forEach((x,k)=>{x.classList.remove("on");void x.offsetWidth;x.classList.toggle("on",k===HI)});
   const s=HSL[HI];$("#cap").innerHTML=`<b>${esc(s[1])}</b>${esc(s[2])}`;
-  const n=new Image();n.src=img((HI+1)%HSL.length);
-  clearTimeout(HT);HT=setTimeout(()=>showSlide(HI+1),7000)}
+  const nx=sl[(HI+1)%HSL.length].querySelector("video");if(nx&&!RM&&!nx.getAttribute("src")){nx.preload="auto";nx.src=vsrc((HI+1)%HSL.length)}
+  clearTimeout(HT);HT=setTimeout(()=>showSlide(HI+1),7800)}
 $("#dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showSlide([...$("#dots").children].indexOf(b))});
 showSlide(0);
 $("#top").addEventListener("mousemove",e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;document.querySelectorAll("#sls .sl").forEach(s=>{s.style.setProperty("--px",(-x*18)+"px");s.style.setProperty("--py",(-y*12)+"px")})});
@@ -745,14 +748,14 @@ document.querySelector(".st").addEventListener("click",e=>{const b=e.target.clos
 function go(k){if(location.hash==="#"+k)route();else location.hash=k}
 function liveCard(){const L=TT.slice(0,10);if(!L.length)return;let i=0;const f=()=>{const t=L[i%L.length],k=days(t[4]);$("#lvt").style.opacity=0;setTimeout(()=>{$("#lv").dataset.ref=t[6];$("#lvt").textContent=t[0].length>110?t[0].slice(0,110)+"…":t[0];$("#lve").textContent=t[1];$("#lvd").textContent=left(k);$("#lvt").style.opacity=1},300);i++};f();setInterval(f,4500)}
 function countUp(){document.querySelectorAll(".figs b").forEach(b=>{const n=+String(b.textContent).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g,"");if(!n)return;const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=fmt(Math.round(n*e));if(k<1)requestAnimationFrame(st)})(t0)})}
-const PIMG={dir:"hero/x0.jpg",zones:"hero/h2"+(MOB?"-m":"")+".jpg",tenders:"hero/h5"+(MOB?"-m":"")+".jpg",rfq:"hero/h1"+(MOB?"-m":"")+".jpg",projects:"hero/h0"+(MOB?"-m":"")+".jpg",export:"hero/h3"+(MOB?"-m":"")+".jpg",market:"hero/x1.jpg",events:"hero/x2.jpg",invest:"hero/h4"+(MOB?"-m":"")+".jpg",services:"hero/h3"+(MOB?"-m":"")+".jpg",plans:"hero/h1"+(MOB?"-m":"")+".jpg"};
+const PIMG={dir:"pv/p2252.jpg",zones:"pv/p1947.jpg",tenders:"pv/p4319.jpg",rfq:"pv/p2233.jpg",projects:"pv/p4010.jpg",export:"pv/p4450.jpg",market:"pv/p1675.jpg",events:"pv/p4011.jpg",invest:"pv/p4069.jpg",services:"pv/p4125.jpg",plans:"pv/p2237.jpg"};
 const NAV={buyers:"plans"};
 function route(){let k=location.hash.slice(1)||"home";const anchor=k;if(k==="top")k="home";if(NAV[k])k=NAV[k];
   if(k==="join"){history.replaceState(null,"",location.pathname);k="home";openSignup("","factory")}
   if(k!=="home"&&!document.querySelector(`section[data-page="${k}"]`))k="home";
   document.querySelectorAll("section[data-page]").forEach(s=>{s.hidden=!(s.dataset.page===k||s.dataset.page==="all");s.classList.remove("hidehead")});
   document.body.classList.toggle("sub-on",k!=="home");
-  const pb=$("#pbn");if(k==="home"){pb.hidden=true;clearTimeout(HT);HT=setTimeout(()=>showSlide(HI+1),7000)}else{clearTimeout(HT);const sec=document.querySelector(`section[data-page="${k}"]`);sec.classList.add("hidehead");const h2=sec.querySelector("h2"),ld=sec.querySelector(".lead");$("#pbt").textContent=h2?h2.textContent:"";$("#pbl").textContent=ld?ld.textContent:"";const nv=document.querySelector(`.nav a[href="#${k}"]`);$("#pbc").textContent=nv?nv.textContent:(h2?h2.textContent:"");pb.style.backgroundImage=`url(${PIMG[k]||"hero/x0.jpg"})`;pb.hidden=false}
+  const pb=$("#pbn");if(k==="home"){pb.hidden=true;clearTimeout(HT);HT=setTimeout(()=>showSlide(HI+1),7000)}else{clearTimeout(HT);const sec=document.querySelector(`section[data-page="${k}"]`);sec.classList.add("hidehead");const h2=sec.querySelector("h2"),ld=sec.querySelector(".lead");$("#pbt").textContent=h2?h2.textContent:"";$("#pbl").textContent=ld?ld.textContent:"";const nv=document.querySelector(`.nav a[href="#${k}"]`);$("#pbc").textContent=nv?nv.textContent:(h2?h2.textContent:"");pb.style.backgroundImage=`url(${PIMG[k]||"pv/p2252.jpg"})`;pb.hidden=false}
   document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+k));
   document.title=k==="home"?"Egypt Industrial Hub · البوابة الصناعية المصرية":($("#pbt").textContent+" · Egypt Industrial Hub");
   if(anchor==="buyers")setTimeout(()=>$("#buyers").scrollIntoView(),50);else window.scrollTo(0,0);
@@ -930,7 +933,6 @@ let EV=[],NW=[];
 document.addEventListener("click",e=>{const a=e.target.closest("[data-ev],[data-nw]");if(!a)return;e.preventDefault();
   if(a.dataset.ev!=null){const v=EV[+a.dataset.ev];dd([v[4]],v[0],kv([["البداية",dAr(v[1])],["النهاية",dAr(v[2])],["المكان",v[3]],["المنظّم",v[7]]])+(v[6]?`<p>${esc(v[6])}</p>`:"")+`<div class="ov"><button class="btn" type="button" data-help="1">احجز مقابلات مع مشترين في المعرض</button></div>`,v[0])}
   else{const n=NW[+a.dataset.nw];dd([n[4],dAr(n[1])],n[0],(n[5]?`<p>${esc(n[5])}</p>`:"")+(n[2]?`<p style="font-size:13px;color:#596273">المصدر: ${esc(n[2])}</p>`:""),"")}});
-$("#pcr").addEventListener("click",e=>{e.preventDefault();dd(["حقوق الصور"],"حقوق الصور المستخدمة في البوابة",`<p>الصور من ويكيميديا كومنز، ومستخدمة حسب رخصة كل صورة.</p><ul>${HSL.map(s=>[s[1],s[3],s[4],s[5]]).concat(XIMG.map(s=>[s[1],s[2],s[3],s[4]])).map(c=>`<li><b>${esc(c[0])}</b> · ${esc(c[1])} · ${esc(c[2])}<br><small style="color:#596273;direction:ltr;unicode-bidi:plaintext">${esc(c[3])}</small></li>`).join("")}</ul>`,"")});
 function renderExtra(J){
   $("#rqs").innerHTML+=$("#ds").innerHTML.replace(/<option value="">[^<]*<\/option>/,"");$("#rqg").innerHTML+=J.G.map(g=>`<option value="${g[0]}">${esc(g[1])}</option>`).join("");
   $("#rql").innerHTML=(J.R||[]).map(r=>`<div>${esc(r[0])}<small>${esc(r[2])} · ${dAr(r[1])}</small></div>`).join("");
@@ -963,7 +965,7 @@ fetch("data.json").then(r=>r.json()).then(J=>{
   $("#qc").innerHTML=ss.slice(0,6).map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join("");
   $("#qc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#ds").value=b.dataset.s;$("#dq").value="";PG=0;renderDir();go("dir")});
   $("#hey").textContent="بيانات محدّثة النهارده · "+fmt(TT.length)+" مناقصة سارية";
-  const XC=[["dir",XIMG[0][0]+".jpg",fmt(D.length),"دليل المصانع","مصانع وشركات بالقطاع والمحافظة"],["zones",img(2),fmt(ZZ.length),"المناطق الصناعية","خريطة تفاعلية للمناطق والمصانع"],["tenders",img(5),fmt(TT.length),"المناقصات","سارية الآن من كل الجهات"],["rfq",img(1),"مجاناً","الطلبيات","اطلب عروض أسعار من المصانع"],["projects",img(0),fmt(PJ.length),"المشروعات","مشروعات محتاجة توريد"],["export",img(3),fmt(XX.length),"التصدير","مناقصات بره مصر للمصدّرين"],["market",XIMG[1][0]+".jpg",fmt(J.M.length),"البورصة الصناعية","أسعار إغلاق أسهم الصناعة"],["events",XIMG[2][0]+".jpg",fmt(J.E.filter(e=>days(e[2]||e[1])>=0).length),"المعارض والأخبار","معارض جاية وأخبار القطاع"],["plans",img(4),"من "+fmt(2000),"الباقات","ج.م في الشهر · وفّر شهرين سنوي"]];
+  const XC=[["dir","pv/p2252.jpg",fmt(D.length),"دليل المصانع","مصانع وشركات بالقطاع والمحافظة"],["zones","pv/p1947.jpg",fmt(ZZ.length),"المناطق الصناعية","خريطة تفاعلية للمناطق والمصانع"],["tenders","pv/p4319.jpg",fmt(TT.length),"المناقصات","سارية الآن من كل الجهات"],["rfq","pv/p2233.jpg","مجاناً","الطلبيات","اطلب عروض أسعار من المصانع"],["projects","pv/p4010.jpg",fmt(PJ.length),"المشروعات","مشروعات محتاجة توريد"],["export","pv/p4450.jpg",fmt(XX.length),"التصدير","مناقصات بره مصر للمصدّرين"],["market","pv/p1675.jpg",fmt(J.M.length),"البورصة الصناعية","أسعار إغلاق أسهم الصناعة"],["events","pv/p4011.jpg",fmt(J.E.filter(e=>days(e[2]||e[1])>=0).length),"المعارض والأخبار","معارض جاية وأخبار القطاع"],["plans","pv/p2237.jpg","من "+fmt(2000),"الباقات","ج.م في الشهر · وفّر شهرين سنوي"]];
   $("#xp").innerHTML=XC.map(c=>`<a href="#${c[0]}" style="background-image:url(${c[1]})"><span class="bg"></span><em>افتح ←</em><b>${c[2]}</b><h3>${esc(c[3])}</h3><span>${esc(c[4])}</span></a>`).join("");
   liveCard();route();countUp();
 }).catch(()=>{$("#dc").textContent="تعذّر تحميل البيانات، افتح الصفحة تاني."});
