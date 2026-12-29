@@ -676,7 +676,7 @@ section[hidden]{display:none!important}
     <div><img src="logo.png" alt="شعار Egypt Industrial Hub" style="width:150px;height:auto;background:#fff;border-radius:16px;padding:10px;display:block;margin-bottom:14px">البوابة الصناعية المصرية: دليل المصانع والمناطق الصناعية والمناقصات وفرص الاستثمار وخدمات المصانع.</div>
     <div><b>البوابة</b><a href="#dir">دليل المصانع</a><a href="#zones">المناطق الصناعية</a><a href="#tenders">المناقصات</a><a href="#rfq">الطلبيات</a><a href="#market">البورصة الصناعية</a><a href="#events">المعارض والأخبار</a></div>
     <div><b>للمصانع</b><a href="#projects">مشروعات محتاجة توريد</a><a href="#export">مناقصات التصدير</a><a href="#invest">الاستثمار والأراضي</a><a href="#services">الخدمات</a><a href="#plans">الباقات</a><a href="#buyers">باقات المشترين</a></div>
-        <div class="cr">© 2026 Egypt Industrial Hub · البوابة الصناعية المصرية. نسخة أولى على رابط مؤقت.</div>
+        <div class="cr">© 2026 Egypt Industrial Hub · البوابة الصناعية المصرية. نسخة أولى على رابط مؤقت. · <a href="#" id="pcr" style="display:inline;text-decoration:underline">حقوق الصور</a></div>
   </div>
 </footer>
 
@@ -731,7 +731,7 @@ $("#dots").innerHTML=HSL.map((s,i)=>`<button type="button" aria-label="${esc(s[1
 function showSlide(i){const sl=document.querySelectorAll("#sls .sl"),d=document.querySelectorAll("#dots button");HI=(i+HSL.length)%HSL.length;
   const el=sl[HI];if(!el.style.backgroundImage)el.style.backgroundImage=`url(${img(HI)})`;
   sl.forEach((x,k)=>x.classList.toggle("on",k===HI));d.forEach((x,k)=>{x.classList.remove("on");void x.offsetWidth;x.classList.toggle("on",k===HI)});
-  const s=HSL[HI];$("#cap").innerHTML=`<b>${esc(s[1])}</b>${esc(s[2])} · <a href="${esc(s[5])}" target="_blank" rel="noopener">صورة: ${esc(s[3])} · ${esc(s[4])}</a>`;
+  const s=HSL[HI];$("#cap").innerHTML=`<b>${esc(s[1])}</b>${esc(s[2])}`;
   const n=new Image();n.src=img((HI+1)%HSL.length);
   clearTimeout(HT);HT=setTimeout(()=>showSlide(HI+1),7000)}
 $("#dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showSlide([...$("#dots").children].indexOf(b))});
@@ -930,6 +930,7 @@ let EV=[],NW=[];
 document.addEventListener("click",e=>{const a=e.target.closest("[data-ev],[data-nw]");if(!a)return;e.preventDefault();
   if(a.dataset.ev!=null){const v=EV[+a.dataset.ev];dd([v[4]],v[0],kv([["البداية",dAr(v[1])],["النهاية",dAr(v[2])],["المكان",v[3]],["المنظّم",v[7]]])+(v[6]?`<p>${esc(v[6])}</p>`:"")+`<div class="ov"><button class="btn" type="button" data-help="1">احجز مقابلات مع مشترين في المعرض</button></div>`,v[0])}
   else{const n=NW[+a.dataset.nw];dd([n[4],dAr(n[1])],n[0],(n[5]?`<p>${esc(n[5])}</p>`:"")+(n[2]?`<p style="font-size:13px;color:#596273">المصدر: ${esc(n[2])}</p>`:""),"")}});
+$("#pcr").addEventListener("click",e=>{e.preventDefault();dd(["حقوق الصور"],"حقوق الصور المستخدمة في البوابة",`<p>الصور من ويكيميديا كومنز، ومستخدمة حسب رخصة كل صورة.</p><ul>${HSL.map(s=>[s[1],s[3],s[4],s[5]]).concat(XIMG.map(s=>[s[1],s[2],s[3],s[4]])).map(c=>`<li><b>${esc(c[0])}</b> · ${esc(c[1])} · ${esc(c[2])}<br><small style="color:#596273;direction:ltr;unicode-bidi:plaintext">${esc(c[3])}</small></li>`).join("")}</ul>`,"")});
 function renderExtra(J){
   $("#rqs").innerHTML+=$("#ds").innerHTML.replace(/<option value="">[^<]*<\/option>/,"");$("#rqg").innerHTML+=J.G.map(g=>`<option value="${g[0]}">${esc(g[1])}</option>`).join("");
   $("#rql").innerHTML=(J.R||[]).map(r=>`<div>${esc(r[0])}<small>${esc(r[2])} · ${dAr(r[1])}</small></div>`).join("");
