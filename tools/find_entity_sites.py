@@ -14,7 +14,7 @@ BAN = re.compile(r"عسكر|دفاع|الجيش|القوات|شرطة|الداخ
 BADDOM = re.compile(r"(etimad|tender|monaqasat|bayt|linkedin|facebook|twitter|x\.com|instagram|youtube|wikipedia|google|maps|tiktok|zawya|argaam|"
                     r"gulfbusiness|yellowpages|dalil|daleeli|saudiyellow|bidding|biddetail|scribd|pdf|blogspot|wordpress|news|sabq|okaz|alriyadh\.com|spa\.gov)", re.I)
 OKDOM = re.compile(r"\.(gov|edu|org|com|net|med)\.(sa|om|kw|bh|ae|qa|eg)$|\.(sa|om|kw|bh|ae|qa|eg)$|\.(gov|edu)$|\.com$|\.org$|\.net$", re.I)
-STOP = set("و ال في من على عن الى إلى لل بال وزارة هيئة الهيئة العامة العام شركة مؤسسة المؤسسة جامعة مكتب الديوان".split())
+STOP = set(norm(w) for w in "و ال في من على عن الى إلى لل بال وزارة هيئة الهيئة العامة العام شركة مؤسسة المؤسسة جامعة مكتب الديوان السعودية سلطنة دولة مملكة".split())
 def words(s):
     return [w for w in re.findall(r"[\u0600-\u06FFa-zA-Z]{3,}", norm(s)) if w not in STOP]
 def missing():
@@ -56,7 +56,7 @@ def pick(name, res):
         if not host or BADDOM.search(host) or not OKDOM.search(host): continue
         tw = set(words(title)); hit = sum(1 for w in need if w in tw)
         if hit / len(need) >= 0.6 or (bonus and hit / len(need) >= 0.4):
-            return host, need[0]
+            return host, max(need, key=len)
     return None
 def main():
     try: key = open("/root/.eih-serper-key").read().strip()
