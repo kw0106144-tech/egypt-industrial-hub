@@ -88,6 +88,56 @@ def wb():
             if not L or old == len(L): break
             time.sleep(0.6)
     save("wb.json", list(out.values())); return len(out)
-for name, fn in (("ted", ted), ("wb", wb)):
+
+import csv, io
+def canada():
+    raw = urllib.request.urlopen(urllib.request.Request("https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv",
+                                 headers={"User-Agent": UA["User-Agent"]}), timeout=120).read().decode("utf-8-sig")
+    out = {}
+    for x in csv.DictReader(io.StringIO(raw)):
+        g = lambda pre: next((v for k, v in x.items() if k and k.startswith(pre) and v), "").strip()
+        dl = g("tenderClosingDate")[:10]; em, tel = g("contactInfoEmail"), g("contactInfoPhone")
+        if dl < T or not (em or tel): continue
+        ref = "ca-" + (g("referenceNumber") or g("solicitationNumber")); cat = g("procurementCategory")
+        ct = [c for c in (["name", g("contactInfoName")], ["email", em], ["phone", tel]) if c[1]]
+        ent = g("contractingEntityName-nomEntitContractante-en") or g("contractingEntityName")
+        out[ref] = [ref, "ca", {"*CNST": "construction", "*GD": "trade", "*SRV": "services", "*SRVTGD": "services"}.get(cat.split(",")[0].strip(), "services"),
+                    "", "", g("title-titre-eng"), g("tenderDescription-descriptionAppelOffres-eng")[:1500], "", "", ent,
+                    g("publicationDate")[:10], dl, "", {"no": g("solicitationNumber"), "ct": ct, "email": em}]
+    save("ca.json", list(out.values())); return len(out)
+def ocds(base, name, cc, since_param):
+    out, seen = {}, set()
+    url = base + ("&%s=%s" % (since_param, (today - datetime.timedelta(days=150)).isoformat() + "T00:00:00"))
+    for n in range(400):
+        d = req(url)
+        for r in d.get("releases", []):
+            t = r.get("tender") or {}
+            dl = str((t.get("tenderPeriod") or {}).get("endDate") or "")[:10]
+            if dl < T or (t.get("status") not in (None, "active", "planned")): continue
+            buyer = next((p for p in r.get("parties", []) if "buyer" in (p.get("roles") or [])), {})
+            cp = buyer.get("contactPoint") or {}
+            em, tel = (cp.get("email") or "").strip(), (cp.get("telephone") or "").strip()
+            title = (t.get("title") or "").strip()
+            if not (em or tel) or not title: continue
+            key = (title.lower(), dl, (buyer.get("name") or "").lower())
+            if key in seen: continue
+            seen.add(key)
+            cpv = str(((t.get("classification") or {}).get("id")) or ((((t.get("items") or [{}])[0]).get("classification") or {}).get("id")) or "")
+            sec = CPV.get(cpv[:2]) or {"works": "construction", "goods": "trade", "services": "services"}.get(t.get("mainProcurementCategory"), "services")
+            if cpv[:2] == "35": continue
+            city = ((buyer.get("address") or {}).get("locality") or "")
+            ct = [c for c in (["name", cp.get("name") or ""], ["email", em], ["phone", tel]) if c[1]]
+            ref = name + "-" + str(r.get("ocid") or r.get("id"))[-40:]
+            val = (t.get("value") or {})
+            out[ref] = [ref, cc, sec, "", "", title, (t.get("description") or "")[:1500], "", "", ", ".join(p for p in (buyer.get("name") or "", city) if p),
+                        str(r.get("date") or "")[:10], dl, "", {"no": str(r.get("ocid") or ""), "val": ("%s %s" % (val.get("currency", ""), val.get("amount", ""))).strip() if val.get("amount") else "",
+                        "ct": ct, "email": em}]
+        nxt = (d.get("links") or {}).get("next")
+        if not nxt or not d.get("releases"): break
+        url = nxt; time.sleep(0.4)
+    save(name + ".json", list(out.values())); return len(out)
+def ukcf(): return ocds("https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search?stages=tender&limit=100", "ukcf", "gb", "publishedFrom")
+def ukfts(): return ocds("https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?stages=tender&limit=100", "ukfts", "gb", "updatedFrom")
+for name, fn in (("ted", ted), ("wb", wb), ("ca", canada), ("ukcf", ukcf), ("ukfts", ukfts)):
     try: print(name, fn())
     except Exception as e: print(name, "FAILED (previous file kept):", e, file=sys.stderr)
