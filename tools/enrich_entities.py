@@ -3,7 +3,7 @@
 Only e-mails on the entity's own domain, phones from the site's tel: links or numbers with the country code,
 and the site's own contact page. A site that cannot be read, or whose pages do not name the entity, adds nothing.
 Output: data/ent_contacts.json {key: {email, phone, contact, site, checked}}; sync_tenders.py uses it."""
-import json, re, os, ssl, urllib.request, urllib.parse, datetime, tempfile, time
+import json, re, os, sys, ssl, urllib.request, urllib.parse, datetime, tempfile, time
 OUT = "/var/www/eihub/data/ent_contacts.json"
 CC = {"sa": "966", "om": "968", "bh": "973", "kw": "965", "ae": "971", "qa": "974", "eg": "20"}
 # country | name as the platforms write it | official domain | words that must appear on the site
@@ -108,7 +108,13 @@ def phones(html, cc):
     out = []
     for t in tel:
         t = re.sub(r"[^\d+]", "", t)
-        if 7 <= len(re.sub(r"\D", "", t)) <= 15 and t not in out: out.append(t)
+        d = t[1:] if t.startswith("+") else (t[2:] if t.startswith("00") else None)
+        ok = False
+        if d is not None: ok = d.startswith(cc) and 7 <= len(d) - len(cc) <= 10
+        elif cc == "966": ok = bool(re.fullmatch(r"920\d{6}|9200\d{5}|800\d{7}|0\d{8,9}", t))
+        elif cc in ("968", "973", "965", "974"): ok = bool(re.fullmatch(r"[1-9]\d{7}", t))
+        elif cc == "971": ok = bool(re.fullmatch(r"0\d{8,9}|800\d{3,7}", t))
+        if ok and t not in out: out.append(t)
     return out[:2]
 def one(line):
         cc, name, dom, word = line.split("|")
@@ -120,15 +126,18 @@ def one(line):
         if not html or (word not in html and norm(word) not in norm(html)):
             return cc + "|" + norm(name), rec
         host = urllib.parse.urlparse(base).netloc
+        if not host.endswith(dom): return cc + "|" + norm(name), rec
         rec["site"] = "https://" + host + "/"
         pages = [html]
         links = []
         for m in CONTACT.finditer(html):
             u = urllib.parse.urljoin(base, m.group(1))
             if urllib.parse.urlparse(u).netloc.endswith(dom) and u not in links: links.append(u)
+        links = [u for u in links if not re.search(r"plugins|wp-content|wp-json|\.(js|css|png|jpg|pdf)(\?|$)|newsroom|press|media-contact", u, re.I)]
         for u in links[:2]:
             fu, h = get(u)
-            if h: pages.append(h); rec["contact"] = rec["contact"] or fu
+            if h and fu and urllib.parse.urlparse(fu).netloc.endswith(dom):
+                pages.append(h); rec["contact"] = rec["contact"] or fu
         alltxt = "\n".join(pages)
         ems = [e for e in re.findall(r"[\w.+-]+@([\w-]+\.)*" + re.escape(dom).replace("\\.", r"\.") + r"\b", alltxt)]
         full = [m.group(0) for m in re.finditer(r"[\w.+-]+@(?:[\w-]+\.)*" + re.escape(dom) + r"\b", alltxt)]
@@ -154,4 +163,5 @@ def run():
     ok = [k for k, v in res.items() if v["email"] or v["phone"] or v["contact"]]
     print("entities", len(res), "with contacts", len(ok), "email", sum(1 for v in res.values() if v["email"]),
           "phone", sum(1 for v in res.values() if v["phone"]), "contact page only", sum(1 for v in res.values() if v["contact"] and not (v["email"] or v["phone"])))
-if __name__ == "__main__": run(); os._exit(0)
+if __name__ == "__main__":
+    run(); sys.stdout.flush(); os._exit(0)
