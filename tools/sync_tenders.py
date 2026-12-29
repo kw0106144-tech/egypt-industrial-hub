@@ -1,18 +1,29 @@
 #!/usr/bin/env python3
-"""Hourly: copy Egypt tender details for the hub.
-Public part  -> data/td.json  (no contacts, no tender number, no value, no source)
-Members part -> data/tc.json  (contacts, number, value) - outside the web root, served only to subscribers later.
+"""Hourly: build the hub's tender library from our own platforms (all countries).
+Public  -> data/tall.json (list, no contacts), data/td.json (details, cleaned)
+Members -> data/tc.json (contacts, tender number, value) - never served publicly.
+Rules: open tenders only with the issuing entity's contacts; closed ones always kept and marked closed;
+military/security entities dropped; no source names or links.
 """
-import json, re, os, ast, tempfile
-SRC = "/var/www/tenders/eg/.private/tenders-full.json"
+import json, re, os, ast, tempfile, glob, datetime
 OUT = "/var/www/eihub/data"
+PLAT = {"bh": "bh", "ksa": "sa", "kw": "kw", "om": "om", "qa": "qa", "uae": "ae"}
+GULF = {"sa", "ae", "qa", "kw", "om", "bh"}
+AFRICA = set("dz ao bj bw bf bi cv cm cf td km cg cd ci dj er sz et ga gm gh gn gw ke ls lr ly mg mw ml mr mu ma mz na ne ng rw st sn sc sl so za ss sd tz tg tn ug zm zw gq eh".split())
+EUROPE = set("al ad at by be ba bg hr cy cz dk ee fi fr de gr hu is ie it xk lv li lt lu mt md mc me nl mk no pl pt ro ru sm rs sk si es se ch ua gb va".split())
+BAN = re.compile(r"عسكر|دفاع|الجيش|القوات المسلحة|شرطة|الداخلية|أمن الدولة|الحرس|military|defen[cs]e|army|police|armed forces|national guard", re.I)
+SEC = {"operations": "التشغيل والصيانة", "energy": "الطاقة والمرافق", "technology": "التكنولوجيا والاتصالات", "trade": "التجارة والتوريدات",
+       "health": "الصحة والمستلزمات الطبية", "construction": "المقاولات والإنشاءات", "education": "التعليم والتدريب", "logistics": "النقل واللوجستيات",
+       "realestate": "العقارات", "manufacturing": "الصناعة والتصنيع", "industry": "الصناعة والتصنيع", "tourism": "السياحة والضيافة", "sports": "الرياضة",
+       "finance": "المالية والتأمين", "media": "الإعلام والتسويق", "agriculture": "الزراعة والأغذية", "professional": "الخدمات الاستشارية والمهنية",
+       "securities": "الأمن والسلامة", "government": "الخدمات الحكومية", "services": "الخدمات العامة"}
 EM = re.compile(r"\S+@\S+")
-LBL = re.compile(r"((العنوان|عنوان|ثمن كراسة الشروط|ثمن الكراسة|سعر الكراسة|رسوم المستندات|رسوم الكراسة|قيمة الكراسة|التأمين الابتدائي|التأمين المؤقت|التأمين النهائي|القيمة التقديرية|Address|Tender documents|Document fee|Documents fee|Bid bond|Estimated value)\s*[:：]\s*)(?:(?!\.\s)[^؛\n])+")
 PH = re.compile(r"(\+?\d[\d\s\-()]{6,}\d)")
-URL = re.compile(r"(https?://\S+|www\.\S+|\b[\w-]+\.(com|org|net|gov|eg|io)(\.eg)?\b\S*)", re.I)
+URL = re.compile(r"(https?://\S+|www\.\S+|\b[\w-]+\.(com|org|net|gov|eg|io|sa|ae|qa|kw|om|bh)(\.\w\w)?\b\S*)", re.I)
 NUM = re.compile(r"(رقم\s*(المناقصة|الطرح|الممارسة|العملية|الطلب|المرجع)\s*[:：]?\s*)[^\s.،,؛]+")
+LBL = re.compile(r"((العنوان|عنوان|ثمن كراسة الشروط|ثمن الكراسة|سعر الكراسة|رسوم المستندات|رسوم الكراسة|قيمة الكراسة|التأمين الابتدائي|التأمين المؤقت|التأمين النهائي|القيمة التقديرية|Address|Tender documents|Document fee|Documents fee|Bid bond|Estimated value)\s*[:：]\s*)(?:(?!\.\s)[^؛\n])+")
 DATE = re.compile(r"^\s*\d{4}[-/]\d{1,2}[-/]\d{1,2}\s*$")
-MONEY = re.compile(r"((EGP|USD|US\$|\$|ج\.م\.?)\s*\d[\d,.]*(\s*(ألف|مليون|million|thousand))?|\d[\d,.]*(\s*(ألف|مليون|million|thousand))?\s*(جنيه(اً|ا)?(\s*مصري)?|ج\.م\.?|EGP|دولار|USD))", re.I)
+MONEY = re.compile(r"((EGP|USD|US\$|\$|SAR|AED|QAR|KWD|OMR|BHD|ج\.م\.?)\s*\d[\d,.]*(\s*(ألف|مليون|million|thousand))?|\d[\d,.]*(\s*(ألف|مليون|million|thousand))?\s*(جنيه(اً|ا)?(\s*مصري)?|ج\.م\.?|EGP|دولار|USD|ريال|درهم|دينار|SAR|AED|QAR|KWD|OMR|BHD))", re.I)
 def clean(s, no=""):
     s = str(s or "")
     if no: s = s.replace(str(no), "🔒")
@@ -28,22 +39,47 @@ def lst(v):
         x = ast.literal_eval(v) if isinstance(v, str) and v.strip().startswith("[") else []
         return x if isinstance(x, list) else []
     except Exception: return []
-def save(path, obj):
-    fd, tmp = tempfile.mkstemp(dir=OUT); 
+def region(cc):
+    if cc == "eg": return "eg"
+    if cc in GULF: return "gulf"
+    if cc in AFRICA: return "africa"
+    if cc in EUROPE: return "europe"
+    return "world"
+def save(name, obj):
+    fd, tmp = tempfile.mkstemp(dir=OUT)
     with os.fdopen(fd, "w", encoding="utf-8") as f: json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
-    os.chmod(tmp, 0o640); os.replace(tmp, path)
-d = json.load(open(SRC, encoding="utf-8")); R = d["records"] if isinstance(d, dict) else d
-pub, mem = {}, {}
-for r in R:
-    if len(r) < 12 or r[1] != "eg": continue
-    det = r[13] if len(r) > 13 and isinstance(r[13], dict) else {}
-    no = det.get("no") or ""
-    work = [clean(w, no) for w in lst(det.get("work"))][:12]
-    ct = [c for c in lst(det.get("ct")) if isinstance(c, (list, tuple)) and len(c) == 2 and str(c[0]).lower() not in ("website", "source", "url")]
-    pub[r[0]] = {"d": clean(r[6], no)[:900], "w": work, "p": r[10], "c": r[11], "k": det.get("comp") or "",
-                 "has": {"ct": bool(ct or det.get("email")), "no": bool(det.get("no")), "val": bool(det.get("val") or det.get("usd"))}}
-    mem[r[0]] = {"no": det.get("no") or "", "val": det.get("val") or "", "usd": det.get("usd") or "",
-                 "ct": [[str(a), str(b)] for a, b in ct], "email": det.get("email") or ""}
-save(OUT + "/td.json", pub); save(OUT + "/tc.json", mem)
-os.system("chown root:www-data %s/td.json %s/tc.json" % (OUT, OUT))
-print("tenders", len(pub))
+    os.chmod(tmp, 0o640); os.replace(tmp, OUT + "/" + name)
+    os.system("chown root:www-data %s/%s" % (OUT, name))
+today = datetime.date.today().isoformat()
+rows, det_pub, det_mem, stats = {}, {}, {}, {"skip_mil": 0, "skip_open_noct": 0}
+for f in sorted(glob.glob("/var/www/tenders/*/.private/tenders-full.json")):
+    site = f.split("/")[4]
+    d = json.load(open(f, encoding="utf-8")); R = d["records"] if isinstance(d, dict) else d
+    for r in R:
+        if len(r) < 12: continue
+        cc = r[1] if site == "eg" else PLAT.get(site, "")
+        if site == "eg" and cc == "xa": cc = "intl"
+        det = r[13] if len(r) > 13 and isinstance(r[13], dict) else {}
+        title = (r[4] or r[5] or "").strip(); ent = (r[8] or r[9] or "").strip()
+        if not title: continue
+        if BAN.search(title + " " + ent): stats["skip_mil"] += 1; continue
+        ct = [[str(a), str(b)] for a, b in [c for c in lst(det.get("ct")) if isinstance(c, (list, tuple)) and len(c) == 2]
+              if str(a).lower() not in ("website", "source", "url", "organization")]
+        email = det.get("email") or ""
+        has_ct = bool(email or [c for c in ct if c[0].lower() in ("phone", "email", "tel", "mobile", "fax", "contact")])
+        close = r[11] or ""; st = "o" if close >= today else "c"
+        if st == "o" and not has_ct: stats["skip_open_noct"] += 1; continue
+        ref = r[0]
+        if ref in rows and rows[ref][9] and not has_ct: continue
+        rows[ref] = [ref, title, ent, cc, region(cc), SEC.get(r[2], "خدمات متنوعة"), r[10] or "", close, st, has_ct]
+        no = det.get("no") or ""
+        det_pub[ref] = {"d": clean(r[6], no)[:900], "w": [clean(w, no) for w in lst(det.get("work"))][:12], "p": r[10], "c": close,
+                        "k": det.get("comp") or "", "has": {"ct": has_ct, "no": bool(no), "val": bool(det.get("val") or det.get("usd"))}}
+        det_mem[ref] = {"no": no, "val": det.get("val") or "", "usd": det.get("usd") or "", "ct": ct, "email": email}
+L = sorted(rows.values(), key=lambda x: (x[8] != "o", x[7] if x[8] == "o" else "", "" if x[8] == "o" else x[7]), reverse=False)
+op = [x for x in L if x[8] == "o"]; cl = sorted([x for x in L if x[8] == "c"], key=lambda x: x[7], reverse=True)
+op.sort(key=lambda x: x[7]); L = op + cl
+save("tall.json", {"updated": datetime.datetime.utcnow().isoformat() + "Z", "rows": [x[:9] for x in L]})
+save("td.json", det_pub); save("tc.json", det_mem)
+from collections import Counter
+print("total", len(L), "open", len(op), "closed", len(cl), stats, dict(Counter(x[4] for x in op)), dict(Counter(x[4] for x in cl)))

@@ -287,6 +287,8 @@ section[hidden]{display:none!important}
 </section>
 
 <style>
+.tst{display:inline-flex;background:var(--soft);border-radius:14px;padding:5px;margin-bottom:14px;gap:4px}.tst button{border:0;background:transparent;border-radius:10px;padding:9px 18px;font-weight:600;cursor:pointer;color:var(--ink)}.tst button.on{background:var(--navy);color:#fff}.tst b{font-weight:800;margin-inline-start:6px}
+.tr.cl .d{color:#596273}.tag.x{background:#eef0f3;color:#596273}
 .tw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,3vw,40px);align-items:start}
 .tr{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:16px;border-bottom:1px solid var(--line);padding:16px 0}
 .tr .d{font:900 23px/1 Cairo,sans-serif;color:var(--red)}
@@ -308,11 +310,11 @@ section[hidden]{display:none!important}
 </style>
 <section class="band" id="tenders" data-page="tenders">
   <div class="in">
-    <h2>مناقصات سارية في مصر</h2>
-    <p class="lead">من كل الجهات الحكومية والخاصة، مرتبة بأقرب موعد إغلاق. المناقصة سارية لحد آخر يوم في موعدها.</p>
+    <h2>مناقصات مصر والعالم</h2>
+    <p class="lead">مناقصات سارية ومنتهية من مصر والخليج وأفريقيا وأوروبا وباقي العالم. كل مناقصة سارية معاها بيانات التواصل مع الجهة الطارحة للمشتركين، والمنتهية متعلّم عليها إنها منتهية.</p>
     <div class="tw">
       <div>
-        <div class="bar"><input class="f" id="tq" type="search" placeholder="ابحث في المناقصات أو الجهات…" aria-label="بحث في المناقصات"><select class="f" id="tsct" aria-label="قطاع المناقصة"><option value="">كل القطاعات</option></select><select class="f" id="tg" aria-label="محافظة المناقصة"><option value="">كل المحافظات</option></select></div>
+        <div class="tst" id="tst" hidden><button type="button" data-s="o" class="on">سارية <b id="tso"></b></button><button type="button" data-s="c">منتهية <b id="tsc"></b></button><button type="button" data-s="all">الكل</button></div><div class="chips" id="trg" hidden></div><div class="bar"><input class="f" id="tq" type="search" placeholder="ابحث في المناقصات أو الجهات…" aria-label="بحث في المناقصات"><select class="f" id="tsct" aria-label="قطاع المناقصة"><option value="">كل القطاعات</option></select><select class="f" id="tg" aria-label="محافظة المناقصة"><option value="">كل المحافظات</option></select><select class="f" id="tcc" aria-label="الدولة" hidden><option value="">كل الدول</option></select></div>
         <p class="cnt" id="tc"></p>
         <div id="tl"></div>
         <div class="pg" id="tp"></div>
@@ -774,7 +776,7 @@ document.querySelector(".st").addEventListener("click",e=>{const b=e.target.clos
   $("#hq").placeholder=SW==="ten"?"اسم المناقصة أو الجهة الطارحة…":SW==="rfq"?"إنت محتاج إيه؟ مثلاً: 500 متر كابلات جهد متوسط":"منتج، مصنع، أو قطاع…";$("#hsb").textContent=SW==="rfq"?"اطلب عروض":"ابحث";$("#hq").focus()});
 function go(k){if(location.hash==="#"+k)route();else location.hash=k}
 function liveCard(){const L=TT.slice(0,10);if(!L.length)return;let i=0;const f=()=>{const t=L[i%L.length],k=days(t[4]);$("#lvt").style.opacity=0;setTimeout(()=>{$("#lv").dataset.ref=t[6];$("#lvt").textContent=t[0].length>110?t[0].slice(0,110)+"…":t[0];$("#lve").textContent=t[1];$("#lvd").textContent=left(k);$("#lvt").style.opacity=1},300);i++};f();setInterval(f,4500)}
-function countUp(){document.querySelectorAll(".figs b").forEach(b=>{const n=+String(b.textContent).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g,"");if(!n)return;const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=fmt(Math.round(n*e));if(k<1)requestAnimationFrame(st)})(t0)})}
+function countUp(){document.querySelectorAll(".figs b").forEach(b=>{if(LIVE&&b.id==="fT")return;const n=+String(b.textContent).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g,"");if(!n)return;const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=fmt(Math.round(n*e));if(k<1)requestAnimationFrame(st)})(t0)})}
 const PIMG={dir:"pv/p2252.jpg",zones:"pv/p1947.jpg",tenders:"pv/p4319.jpg",rfq:"pv/p2233.jpg",projects:"pv/p4010.jpg",export:"pv/p4450.jpg",market:"pv/p1675.jpg",events:"pv/p4011.jpg",invest:"pv/p4069.jpg",services:"pv/p4125.jpg",plans:"pv/p2237.jpg"};
 const NAV={buyers:"plans"};
 function route(){let k=location.hash.slice(1)||"home";const anchor=k;if(k==="top")k="home";if(NAV[k])k=NAV[k];
@@ -807,7 +809,7 @@ function renderDir(){
 }
 ["#dq","#ds","#dg","#dt"].forEach(s=>$(s).addEventListener("input",()=>{PG=0;renderDir()}));
 $("#sg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#ds").value=b.dataset.s===$("#ds").value?"":b.dataset.s;PG=0;renderDir()});
-$("#hs").addEventListener("submit",e=>{e.preventDefault();const q=$("#hq").value.trim();if(SW==="ten"){$("#tq").value=q;TP=0;renderTenders();go("tenders")}else if(SW==="rfq"){$("#rqp").value=q;go("rfq");setTimeout(()=>$("#rqs").focus(),100)}else{$("#dq").value=q;PG=0;renderDir();go("dir")}});
+$("#hs").addEventListener("submit",e=>{e.preventDefault();const q=$("#hq").value.trim();if(SW==="ten"){$("#tq").value=q;TP=0;if(LIVE)srvTenders(true);else renderTenders();go("tenders")}else if(SW==="rfq"){$("#rqp").value=q;go("rfq");setTimeout(()=>$("#rqs").focus(),100)}else{$("#dq").value=q;PG=0;renderDir();go("dir")}});
 
 /* Egypt outline (approximate, from coast and border coordinates), lon/lat */
 const EG=[[25.15,31.67],[25.6,31.55],[26.5,31.45],[27.24,31.38],[28,31.1],[28.95,30.88],[29.6,31.05],[29.92,31.25],[30.3,31.45],[30.6,31.5],[31,31.6],[31.5,31.55],[31.85,31.53],[32.3,31.28],[32.7,31.08],[33.2,31.12],[33.8,31.15],[34.22,31.32],[34.9,29.5],[34.7,29.05],[34.6,28.6],[34.45,28.1],[34.25,27.73],[33.95,27.95],[33.62,28.24],[33.2,28.85],[32.85,29.4],[32.57,29.95],[32.35,29.6],[32.6,29],[32.9,28.6],[33.5,27.75],[33.81,27.26],[33.93,26.74],[34.28,26.1],[34.9,25.1],[35.47,23.95],[35.65,23.4],[36.3,22.6],[36.88,22],[31.4,22],[25,22],[25,29.4],[24.9,30.1],[25.15,31.67]];
@@ -886,6 +888,7 @@ function renderTenders(T){
     $("#tsct").innerHTML+=ks.map(s=>`<option value="${esc(s)}">${esc(s)} (${fmt(c[s])})</option>`).join("");
     $("#tsb").innerHTML=ks.slice(0,8).map(s=>`<div><span>${esc(s)}</span><b>${fmt(c[s])}</b><i style="width:${c[s]/mx*100}%"></i></div>`).join("");
     $("#tk").innerHTML=TT.slice(0,12).map(t=>`<a href="#tenders" data-ref="${esc(t[6])}">${esc(t[0].length>70?t[0].slice(0,70)+"…":t[0])}<span>${left(days(t[4]))}</span></a>`).join("");}
+  if(LIVE){srvTenders();return}
   const q=$("#tq").value.trim(),sc=$("#tsct").value,tg=$("#tg").value,O=TT.filter(t=>(!sc||t[3]===sc)&&(!tg||t[2]===tg)&&(!q||t[0].includes(q)||t[1].includes(q))),n=Math.max(1,Math.ceil(O.length/15));TP=Math.min(TP,n-1);
   $("#tc").textContent=fmt(O.length)+" مناقصة سارية";
   $("#tl").innerHTML=O.slice(TP*15,TP*15+15).map(t=>{const k=days(t[4]),[y,m,d]=t[4].split("-");const ttl=t[6]?`<a href="#tenders" data-ref="${esc(t[6])}">${esc(t[0])}</a>`:esc(t[0]);return `<div class="tr"><div class="d">${left(k)}<small>${d}/${m}/${y}</small></div><div><h3>${ttl}</h3><p>${esc(t[1])}${G[t[2]]?" · "+esc(G[t[2]]):""}</p>${t[3]?`<span class="tag">${esc(t[3])}</span>`:""}${t[5]?`<span class="tag r">${esc(t[5])}</span>`:""}</div></div>`}).join("")||'<p class="cnt">مفيش مناقصات بالاختيار ده.</p>';
@@ -893,7 +896,7 @@ function renderTenders(T){
   if(n>1){$("#tpp").onclick=()=>{if(TP>0){TP--;renderTenders();$("#tenders").scrollIntoView()}};$("#tpn").onclick=()=>{if(TP<n-1){TP++;renderTenders();$("#tenders").scrollIntoView()}}}
 }
 document.addEventListener("click",e=>{const a=e.target.closest("[data-ref]");if(a){e.preventDefault();openTender(a.dataset.ref)}});
-["#tq","#tsct","#tg"].forEach(s=>$(s).addEventListener("input",()=>{TP=0;renderTenders()}));
+["#tq","#tsct","#tg"].forEach(s=>$(s).addEventListener("input",()=>{if(LIVE)return;TP=0;renderTenders()}));
 
 const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const dAr=s=>{if(!s)return"";const [y,m,d]=s.split("-").map(Number);return fmt(d)+" "+MON[m-1]+" "+fmt(y)};
@@ -961,6 +964,40 @@ let EV=[],NW=[];
 document.addEventListener("click",e=>{const a=e.target.closest("[data-ev],[data-nw]");if(!a)return;e.preventDefault();
   if(a.dataset.ev!=null){const v=EV[+a.dataset.ev];dd([v[4]],v[0],kv([["البداية",dAr(v[1])],["النهاية",dAr(v[2])],["المكان",v[3]],["المنظّم",v[7]]])+(v[6]?`<p>${esc(v[6])}</p>`:"")+`<div class="ov"><button class="btn" type="button" data-help="1">احجز مقابلات مع مشترين في المعرض</button></div>`,v[0])}
   else{const n=NW[+a.dataset.nw];dd([n[4],dAr(n[1])],n[0],(n[5]?`<p>${esc(n[5])}</p>`:"")+(n[2]?`<p style="font-size:13px;color:#596273">المصدر: ${esc(n[2])}</p>`:""),"")}});
+const CN={"eg": "مصر", "sa": "السعودية", "ae": "الإمارات", "qa": "قطر", "kw": "الكويت", "om": "عُمان", "bh": "البحرين", "gb": "المملكة المتحدة", "fr": "فرنسا", "dj": "جيبوتي", "et": "إثيوبيا", "tz": "تنزانيا", "cm": "الكاميرون", "tg": "توجو", "td": "تشاد", "cf": "أفريقيا الوسطى", "cg": "الكونغو", "zw": "زيمبابوي", "bj": "بنين", "cd": "الكونغو الديمقراطية", "ug": "أوغندا", "mg": "مدغشقر", "sy": "سوريا", "ye": "اليمن", "ps": "فلسطين", "ng": "نيجيريا", "sn": "السنغال", "gh": "غانا", "na": "ناميبيا", "sd": "السودان", "ma": "المغرب", "intl": "دولية متعددة", "so": "الصومال", "bw": "بوتسوانا", "rw": "رواندا", "ga": "الجابون", "gn": "غينيا", "sl": "سيراليون", "ml": "مالي", "mz": "موزمبيق", "gw": "غينيا بيساو", "bi": "بوروندي", "bf": "بوركينا فاسو", "tn": "تونس", "ss": "جنوب السودان", "ke": "كينيا", "ne": "النيجر", "km": "جزر القمر", "zm": "زامبيا", "lr": "ليبيريا", "sz": "إسواتيني", "mw": "مالاوي", "ao": "أنغولا", "ci": "كوت ديفوار", "za": "جنوب أفريقيا", "mu": "موريشيوس", "gm": "جامبيا", "ly": "ليبيا", "mr": "موريتانيا", "st": "ساو تومي", "gq": "غينيا الاستوائية", "ls": "ليسوتو", "sc": "سيشل", "dz": "الجزائر", "cv": "الرأس الأخضر", "nl": "هولندا", "fi": "فنلندا", "ie": "أيرلندا", "es": "إسبانيا", "lb": "لبنان", "er": "إريتريا", "lk": "سريلانكا", "iq": "العراق", "de": "ألمانيا", "it": "إيطاليا", "jo": "الأردن", "tr": "تركيا", "in": "الهند", "cn": "الصين", "pk": "باكستان", "uz": "أوزبكستان", "id": "إندونيسيا", "bd": "بنجلاديش"},RGN={"eg": "🇪🇬 مصر", "gulf": "🌴 الخليج", "africa": "🌍 أفريقيا", "europe": "🇪🇺 أوروبا", "world": "🌏 باقي العالم"};
+let TSV={st:"o",region:"",country:"",page:0},SVT=null,SITEMS=[];
+async function srvTenders(reset){if(reset)TSV.page=0;
+  const q=$("#tq").value.trim(),u=new URLSearchParams({st:TSV.st,region:TSV.region,country:$("#tcc").value,sector:$("#tsct").value,q,page:TSV.page,per:15});
+  let J=null;try{const r=await fetch("tenders.php?"+u);J=await r.json()}catch(e){}
+  if(!J||!J.ok){$("#tc").textContent="تعذّر تحميل المناقصات، جرّب تاني.";return}
+  if(!window._fT){window._fT=1;$("#fT").textContent=fmt(J.open);$("#hey").textContent="بيانات محدّثة النهارده · "+fmt(J.open)+" مناقصة سارية من مصر والعالم"}
+  $("#tso").textContent=fmt(J.open);$("#tsc").textContent=fmt(J.closed);
+  const rg=J.facets.region;$("#trg").innerHTML=`<button type="button" data-r="" class="${TSV.region?"":"on"}">كل المناطق</button>`+Object.keys(RGN).filter(k=>rg[k]||TSV.region===k).map(k=>`<button type="button" data-r="${k}" class="${TSV.region===k?"on":""}">${RGN[k]} ${fmt(rg[k]||0)}</button>`).join("");
+  const cv=$("#tcc").value;$("#tcc").innerHTML=`<option value="">كل الدول</option>`+Object.keys(J.facets.country).map(c=>`<option value="${c}" ${c===cv?"selected":""}>${esc(CN[c]||c)} (${fmt(J.facets.country[c])})</option>`).join("");
+  const sv=$("#tsct").value;$("#tsct").innerHTML=`<option value="">كل القطاعات</option>`+Object.keys(J.facets.sector).map(s=>`<option ${s===sv?"selected":""}>${esc(s)}</option>`).join("");
+  $("#tsb").innerHTML=(()=>{const ks=Object.keys(J.facets.sector).slice(0,8),mx=J.facets.sector[ks[0]]||1;return ks.map(s=>`<div><span>${esc(s)}</span><b>${fmt(J.facets.sector[s])}</b><i style="width:${J.facets.sector[s]/mx*100}%"></i></div>`).join("")})();
+  SITEMS=J.items;const n=Math.max(1,Math.ceil(J.total/15));
+  $("#tc").textContent=fmt(J.total)+(TSV.st==="o"?" مناقصة سارية":TSV.st==="c"?" مناقصة منتهية":" مناقصة");
+  $("#tl").innerHTML=J.items.map(t=>{const k=days(t[7]),[y,m,d]=(t[7]||"--").split("-"),cl=t[8]==="c";return `<div class="tr${cl?" cl":""}"><div class="d">${cl?"منتهية":left(k)}<small>${d}/${m}/${y}</small></div><div><h3><a href="#tenders" data-sref="${esc(t[0])}">${esc(t[1])}</a></h3><p>${esc(t[2])} · ${esc(CN[t[3]]||t[3])}</p><span class="tag">${esc(t[5])}</span><span class="tag ${cl?"x":"r"}">${cl?"منتهية":"سارية"}</span></div></div>`}).join("")||'<p class="cnt">مفيش مناقصات بالاختيار ده.</p>';
+  $("#tp").innerHTML=n>1?`<button id="tpp" aria-label="السابق">›</button><span>${fmt(TSV.page+1)} من ${fmt(n)}</span><button id="tpn" aria-label="التالي">‹</button>`:"";
+  if(n>1){$("#tpp").onclick=()=>{if(TSV.page>0){TSV.page--;srvTenders();$("#tenders").scrollIntoView()}};$("#tpn").onclick=()=>{if(TSV.page<n-1){TSV.page++;srvTenders();$("#tenders").scrollIntoView()}}}}
+async function openSTender(ref){const t=SITEMS.find(x=>x[0]===ref);if(!t)return;const cl=t[8]==="c",k=days(t[7]);
+  dd([[cl?"منتهية":left(k),"r"],t[5],CN[t[3]]||t[3]],t[1],`<p style="color:#596273">جاري تحميل التفاصيل…</p>`,t[1]);
+  let x=null;try{const r=await fetch("tender.php?ref="+encodeURIComponent(ref),{cache:"no-cache"});if(r.ok)x=await r.json()}catch(e){}
+  const w=(x&&x.w)||[],has=(x&&x.has)||{},items=[];if(has.ct)items.push("بيانات التواصل مع الجهة الطارحة","الإيميل والتليفون");if(has.no)items.push("رقم المناقصة");if(has.val)items.push("القيمة التقديرية");items.push("الكراسة والمستندات المطلوبة");
+  $("#ddb").innerHTML=(cl?`<div style="background:#fff0ef;color:#b8241c;border-radius:12px;padding:10px 14px;font-weight:600">المناقصة دي انتهى موعدها يوم ${dAr(t[7])}.</div>`:"")+kv([["الجهة الطارحة",t[2]],["الدولة",CN[t[3]]||t[3]],["القطاع",t[5]],["نوع الطرح",x&&x.k],["تاريخ النشر",t[6]?dAr(t[6]):""],["آخر موعد",dAr(t[7])],["الحالة",cl?"منتهية":"سارية · "+left(k)]])
+   +(x&&x.d?`<div><b>عن المناقصة</b><p>${esc(x.d)}</p></div>`:"")
+   +(w.length?`<div><b>تفاصيل الأعمال</b><ul>${w.slice(0,2).map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${w.length>2?`<div class="lkline" data-go="plans">🔒 <span>${fmt(w.length-2)} بند تفاصيل كمان للمشتركين</span></div>`:""}</div>`:"")
+   +lockBox("بيانات للمشتركين",items)}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-sref]");if(a){e.preventDefault();openSTender(a.dataset.sref)}});
+if(LIVE){
+  $("#tst").hidden=false;$("#trg").hidden=false;$("#tcc").hidden=false;$("#tg").hidden=true;
+  $("#tst").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;TSV.st=b.dataset.s;[...$("#tst").children].forEach(x=>x.classList.toggle("on",x===b));srvTenders(true)});
+  $("#trg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;TSV.region=b.dataset.r;$("#tcc").value="";srvTenders(true)});
+  ["#tcc","#tsct"].forEach(s=>$(s).addEventListener("change",()=>srvTenders(true)));
+  $("#tq").addEventListener("input",()=>{clearTimeout(SVT);SVT=setTimeout(()=>srvTenders(true),350)});
+}
+
 function renderExtra(J){
   $("#rqs").innerHTML+=$("#ds").innerHTML.replace(/<option value="">[^<]*<\/option>/,"");$("#rqg").innerHTML+=J.G.map(g=>`<option value="${g[0]}">${esc(g[1])}</option>`).join("");
   $("#rql").innerHTML=(J.R||[]).map(r=>`<div>${esc(r[0])}<small>${esc(r[2])} · ${dAr(r[1])}</small></div>`).join("");
