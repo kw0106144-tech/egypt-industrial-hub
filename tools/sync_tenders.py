@@ -9,10 +9,14 @@ OUT = "/var/www/eihub/data"
 EM = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
 PH = re.compile(r"(\+?\d[\d\s\-()]{6,}\d)")
 URL = re.compile(r"(https?://\S+|www\.\S+|\b[\w-]+\.(com|org|net|gov|eg|io)(\.eg)?\b\S*)", re.I)
-def clean(s):
+NUM = re.compile(r"(رقم\s*(المناقصة|الطرح|الممارسة|العملية|الطلب|المرجع)\s*[:：]?\s*)[^\s.،,؛]+")
+DATE = re.compile(r"^\s*\d{4}[-/]\d{1,2}[-/]\d{1,2}\s*$")
+def clean(s, no=""):
     s = str(s or "")
+    if no: s = s.replace(str(no), "🔒")
+    s = NUM.sub(lambda m: m.group(1) + "🔒", s)
     s = EM.sub("🔒", s); s = URL.sub("🔒", s)
-    s = PH.sub(lambda m: m.group(0) if len(re.sub(r"\D", "", m.group(0))) < 7 else "🔒", s)
+    s = PH.sub(lambda m: m.group(0) if (len(re.sub(r"\D", "", m.group(0))) < 7 or DATE.match(m.group(0))) else "🔒", s)
     return s.strip()
 def lst(v):
     if isinstance(v, list): return v
@@ -29,9 +33,10 @@ pub, mem = {}, {}
 for r in R:
     if len(r) < 12 or r[1] != "eg": continue
     det = r[13] if len(r) > 13 and isinstance(r[13], dict) else {}
-    work = [clean(w) for w in lst(det.get("work"))][:12]
+    no = det.get("no") or ""
+    work = [clean(w, no) for w in lst(det.get("work"))][:12]
     ct = [c for c in lst(det.get("ct")) if isinstance(c, (list, tuple)) and len(c) == 2 and str(c[0]).lower() not in ("website", "source", "url")]
-    pub[r[0]] = {"d": clean(r[6])[:900], "w": work, "p": r[10], "c": r[11], "k": det.get("comp") or "",
+    pub[r[0]] = {"d": clean(r[6], no)[:900], "w": work, "p": r[10], "c": r[11], "k": det.get("comp") or "",
                  "has": {"ct": bool(ct or det.get("email")), "no": bool(det.get("no")), "val": bool(det.get("val") or det.get("usd"))}}
     mem[r[0]] = {"no": det.get("no") or "", "val": det.get("val") or "", "usd": det.get("usd") or "",
                  "ct": [[str(a), str(b)] for a, b in ct], "email": det.get("email") or ""}
