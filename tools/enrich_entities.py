@@ -150,7 +150,12 @@ def run():
     socket.setdefaulttimeout(25)
     res = {}
     ex = cf.ThreadPoolExecutor(16)
-    futs = [ex.submit(one, l) for l in E.strip().splitlines()]
+    lines = E.strip().splitlines()
+    try:
+        for v in json.load(open("/var/www/eihub/data/ent_sites.json")).values():
+            lines.append("%s|%s|%s|%s" % (v["cc"], v["name"].replace("|", " "), v["domain"], v["word"]))
+    except Exception: pass
+    futs = [ex.submit(one, l) for l in lines]
     try:
         for f in cf.as_completed(futs, timeout=900):
             try: k, v = f.result(); res[k] = v
