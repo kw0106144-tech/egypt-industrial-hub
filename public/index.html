@@ -918,7 +918,7 @@ $("#dd").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g
 const kv=a=>`<div class="kv">${a.filter(x=>x&&x[1]).map(x=>`<div><small>${esc(x[0])}</small><b>${esc(x[1])}</b></div>`).join("")}</div>`;
 async function openTender(ref){const t=TT.find(x=>x[6]===ref);if(!t)return;const k=days(t[4]);
   dd([[left(k),"r"],t[3],G[t[2]],t[5]],t[0],`<p style="color:#596273">جاري تحميل التفاصيل…</p>`,t[0]);
-  let x=null;if(LIVE){try{const r=await fetch("tender.php?ref="+encodeURIComponent(ref));if(r.ok)x=await r.json()}catch(e){}}
+  let x=null;if(LIVE){try{const r=await fetch("tender.php?ref="+encodeURIComponent(ref),{cache:"no-cache"});if(r.ok)x=await r.json()}catch(e){}}
   const w=(x&&x.w)||[],has=(x&&x.has)||{ct:true,no:true,val:false},items=[];if(has.ct)items.push("بيانات التواصل مع الجهة الطارحة","الإيميل والتليفون");if(has.no)items.push("رقم المناقصة");if(has.val)items.push("القيمة التقديرية");items.push("الكراسة والمستندات المطلوبة");
   $("#ddb").innerHTML=kv([["الجهة الطارحة",t[1]],["المحافظة",G[t[2]]||""],["نوع الطرح",(x&&x.k)||t[5]],["تاريخ النشر",x&&x.p?dAr(x.p):""],["آخر موعد",dAr(t[4])],["متبقي",left(k)]])
    +(x&&x.d?`<div><b>عن المناقصة</b><p>${esc(x.d)}</p></div>`:"")
