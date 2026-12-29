@@ -5,7 +5,7 @@ Members -> data/tc.json (contacts, tender number, value) - never served publicly
 Rules: open tenders only with the issuing entity's contacts; closed ones always kept and marked closed;
 military/security entities dropped; no source names or links.
 """
-import json, re, os, ast, tempfile, glob, datetime
+import json, re, os, ast, tempfile, glob, datetime, hashlib
 OUT = "/var/www/eihub/data"
 PLAT = {"bh": "bh", "ksa": "sa", "kw": "kw", "om": "om", "qa": "qa", "uae": "ae"}
 GULF = {"sa", "ae", "qa", "kw", "om", "bh"}
@@ -17,7 +17,7 @@ SEC = {"operations": "التشغيل والصيانة", "energy": "الطاقة 
        "realestate": "العقارات", "manufacturing": "الصناعة والتصنيع", "industry": "الصناعة والتصنيع", "tourism": "السياحة والضيافة", "sports": "الرياضة",
        "finance": "المالية والتأمين", "media": "الإعلام والتسويق", "agriculture": "الزراعة والأغذية", "professional": "الخدمات الاستشارية والمهنية",
        "securities": "الأمن والسلامة", "government": "الخدمات الحكومية", "services": "الخدمات العامة"}
-EM = re.compile(r"\S+@\S+")
+EM = re.compile(r"\S*@\s?[\w.-]+")
 PH = re.compile(r"(\+?\d[\d\s\-()]{6,}\d)")
 URL = re.compile(r"(https?://\S+|www\.\S+|\b[\w-]+\.(com|org|net|gov|eg|io|sa|ae|qa|kw|om|bh)(\.\w\w)?\b\S*)", re.I)
 NUM = re.compile(r"(رقم\s*(المناقصة|الطرح|الممارسة|العملية|الطلب|المرجع)\s*[:：]?\s*)[^\s.،,؛]+")
@@ -60,7 +60,7 @@ for f in sorted(glob.glob("/var/www/tenders/*/.private/tenders-full.json")):
         cc = r[1] if site == "eg" else PLAT.get(site, "")
         if site == "eg" and cc == "xa": cc = "intl"
         det = r[13] if len(r) > 13 and isinstance(r[13], dict) else {}
-        title = (r[4] or r[5] or "").strip(); ent = (r[8] or r[9] or "").strip()
+        title = clean(r[4] or r[5] or ""); ent = clean(r[8] or r[9] or "")
         if not title: continue
         if BAN.search(title + " " + ent): stats["skip_mil"] += 1; continue
         ct = [[str(a), str(b)] for a, b in [c for c in lst(det.get("ct")) if isinstance(c, (list, tuple)) and len(c) == 2]
@@ -79,7 +79,12 @@ for f in sorted(glob.glob("/var/www/tenders/*/.private/tenders-full.json")):
 L = sorted(rows.values(), key=lambda x: (x[8] != "o", x[7] if x[8] == "o" else "", "" if x[8] == "o" else x[7]), reverse=False)
 op = [x for x in L if x[8] == "o"]; cl = sorted([x for x in L if x[8] == "c"], key=lambda x: x[7], reverse=True)
 op.sort(key=lambda x: x[7]); L = op + cl
-save("tall.json", {"updated": datetime.datetime.utcnow().isoformat() + "Z", "rows": [x[:9] for x in L]})
-save("td.json", det_pub); save("tc.json", det_mem)
+save("tall.json", {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(), "rows": [x[:9] for x in L]})
+os.makedirs(OUT + "/td", exist_ok=True); os.system("chown root:www-data %s/td; chmod 750 %s/td" % (OUT, OUT))
+shards = {}
+for k, v in det_pub.items(): shards.setdefault(hashlib.md5(k.encode()).hexdigest()[:2], {})[k] = v
+for sh, obj in shards.items(): save("td/%s.json" % sh, obj)
+save("tc.json", det_mem)
+if os.path.exists(OUT + "/td.json"): os.remove(OUT + "/td.json")
 from collections import Counter
 print("total", len(L), "open", len(op), "closed", len(cl), stats, dict(Counter(x[4] for x in op)), dict(Counter(x[4] for x in cl)))
