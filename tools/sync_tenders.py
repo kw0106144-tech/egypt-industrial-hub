@@ -83,14 +83,15 @@ for f in sorted(glob.glob("/var/www/tenders/*/.private/tenders-full.json")) + so
         ref = r[0]
         if ref in rows and rows[ref][9] and not has_ct: continue
         rows[ref] = [ref, title, ent, cc, region(cc), SEC.get(r[2], "خدمات متنوعة"), r[10] or "", close, st, has_ct]
+        ten = clean(r[5] or ""); een = clean(r[9] or ""); rows[ref] += [ten if ten != title else "", een if een != ent else ""]
         no = det.get("no") or ""
-        det_pub[ref] = {"d": clean(r[6], no)[:900], "w": [clean(w, no) for w in lst(det.get("work"))][:12], "p": r[10], "c": close,
+        det_pub[ref] = {"d": clean(r[6], no)[:900], "de": (clean(r[7], no)[:900] if len(r) > 7 and r[7] and r[7] != r[6] else ""), "w": [clean(w, no) for w in lst(det.get("work"))][:12], "p": r[10], "c": close,
                         "k": det.get("comp") or "", "has": {"ct": has_ct, "no": bool(no), "val": bool(det.get("val") or det.get("usd"))}}
         det_mem[ref] = {"no": no, "val": det.get("val") or "", "usd": det.get("usd") or "", "ct": ct, "email": email}
 L = sorted(rows.values(), key=lambda x: (x[8] != "o", x[7] if x[8] == "o" else "", "" if x[8] == "o" else x[7]), reverse=False)
 op = [x for x in L if x[8] == "o"]; cl = sorted([x for x in L if x[8] == "c"], key=lambda x: x[7], reverse=True)
 op.sort(key=lambda x: x[7]); L = op + cl
-save("tall.json", {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(), "rows": [x[:9] for x in L]})
+save("tall.json", {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(), "rows": [x[:9] + x[10:12] for x in L]})
 os.makedirs(OUT + "/td", exist_ok=True); os.system("chown root:www-data %s/td; chmod 750 %s/td" % (OUT, OUT))
 shards = {}
 for k, v in det_pub.items(): shards.setdefault(hashlib.md5(k.encode()).hexdigest()[:2], {})[k] = v

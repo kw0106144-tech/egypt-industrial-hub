@@ -31,6 +31,11 @@ section[hidden]{display:none!important}
 .cnt{color:var(--mute);margin:0 0 14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>(function(){var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}var L=q;if(!L){try{L=localStorage.getItem("eih-lang")}catch(e){}}if(["ar","en","fr"].indexOf(L)<0)L="ar";if(q){try{localStorage.setItem("eih-lang",L)}catch(e){}}window.LANG=L;if(L!=="ar"){var h=document.documentElement;h.lang=L;h.dir="ltr";h.classList.add("i18n-wait");setTimeout(function(){h.classList.remove("i18n-wait")},3000)}})();</script>
+<style>html.i18n-wait body{opacity:0}html[dir=ltr] .hero::after{background:linear-gradient(to right,rgba(10,20,56,.93) 0%,rgba(10,20,56,.78) 38%,rgba(10,20,56,.25) 72%,rgba(10,20,56,.1) 100%),linear-gradient(to top,rgba(10,20,56,.85),rgba(10,20,56,0) 40%)}
+.lng{display:flex;gap:2px;border:1.5px solid var(--line,#dde3ee);border-radius:99px;padding:2px;font-size:13px;font-weight:800}.lng a{padding:5px 10px;border-radius:99px;color:inherit;text-decoration:none;line-height:1}.lng a.on{background:#0f1f4d;color:#fff}
+html[lang=en] .pl article.hot::before{content:"Most popular"}html[lang=fr] .pl article.hot::before{content:"Le plus demandé"}
+@media(max-width:600px){html[dir=ltr] .hero::after{background:linear-gradient(to top,rgba(10,20,56,.95) 10%,rgba(10,20,56,.6) 60%,rgba(10,20,56,.45))}}</style>
 </head>
 <body>
 
@@ -56,6 +61,7 @@ section[hidden]{display:none!important}
     <nav class="nav" aria-label="الأقسام">
       <a href="#dir">المصانع</a><a href="#zones">المناطق الصناعية</a><a href="#tenders">المناقصات</a><a href="#rfq">الطلبيات</a><a href="#projects">المشروعات</a><a href="#export">التصدير</a><a href="#market">السوق</a><a href="#services">الخدمات</a><a href="#plans">الباقات</a>
     </nav>
+    <div class="lng" data-noi18n><a href="?lang=ar" data-l="ar" lang="ar">ع</a><a href="?lang=en" data-l="en">EN</a><a href="?lang=fr" data-l="fr">FR</a></div>
     <button class="btn" type="button" id="hjb">سجّل مصنعك</button>
   </div>
 </header>
@@ -134,7 +140,7 @@ section[hidden]{display:none!important}
   <div id="sls"></div>
   <div class="in" style="padding:clamp(40px,7vw,90px) 0 clamp(120px,12vw,160px)">
       <div class="ey"><i></i><span id="hey">بيانات محدّثة النهارده</span></div>
-      <h1>كل <span class="rw" id="rw">المصانع</span><br>في مكان واحد</h1>
+      <h1 id="hh1">كل <span class="rw" id="rw">المصانع</span><br>في مكان واحد</h1>
       <p class="sub">دليل المصانع، والمناطق الصناعية على الخريطة، والمناقصات السارية، والمشروعات اللي محتاجة توريد، والطلبيات من المشترين، في بوابة واحدة.</p>
       <div class="st" role="tablist" aria-label="ابحث في"><button type="button" class="on" data-w="dir">المصانع</button><button type="button" data-w="ten">المناقصات</button><button type="button" data-w="rfq">اطلب عرض سعر</button></div>
       <form class="srch" id="hs" role="search"><input id="hq" type="search" placeholder="منتج، مصنع، أو قطاع…" aria-label="كلمة البحث"><button class="btn" type="submit" id="hsb">ابحث</button></form>
@@ -731,11 +737,14 @@ section[hidden]{display:none!important}
   </div>
 </footer>
 
+<script src="i18n.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=n=>new Intl.NumberFormat("ar-EG").format(n);
+const fmt=n=>new Intl.NumberFormat(LANG==="ar"?"ar-EG":"en-US").format(n);
+const TR=x=>(window.tr?window.tr(x):x),cut=(x,n)=>{x=TR(x||"");return x.length>n?x.slice(0,n)+"…":x};
+const cname=c=>{if(LANG==="ar"||!c)return CN[c]||c;if(c==="intl")return LANG==="fr"?"International":"International";try{return new Intl.DisplayNames([LANG],{type:"region"}).of(String(c).toUpperCase())||c}catch(e){return CN[c]||c}};
 const PAL=["#1d3fb0","#e3342a","#0f766e","#b45309","#7c3aed","#0369a1","#be185d","#4d7c0f"];
 const ZT={industrial_city:"مدن صناعية",industrial_area:"مناطق صناعية",free_zone:"مناطق حرة",tech_park:"مناطق تكنولوجية",port_zone:"مناطق موانئ",investment_zone:"مناطق استثمارية"};
 const ZC={industrial_city:"#ffd36b",industrial_area:"#ffffff",free_zone:"#ff8a80",tech_park:"#7ee0d0",port_zone:"#9db4f6",investment_zone:"#ffb86b"};
@@ -790,17 +799,20 @@ function showSlide(i){const sl=document.querySelectorAll("#sls .sl"),d=document.
 $("#dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showSlide([...$("#dots").children].indexOf(b))});
 showSlide(0);
 $("#top").addEventListener("mousemove",e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;document.querySelectorAll("#sls .sl").forEach(s=>{s.style.setProperty("--px",(-x*18)+"px");s.style.setProperty("--py",(-y*12)+"px")})});
-const RW=["المصانع","المناقصات","الطلبيات","المشروعات","فرص التصدير"];let RI=0;
+const RW=LANG==="en"?["factories","tenders","RFQs","projects","export deals"]:LANG==="fr"?["Les usines","Les appels d'offres","Les demandes de devis","Les projets","L'export"]:["المصانع","المناقصات","الطلبيات","المشروعات","فرص التصدير"];let RI=0;
+document.querySelectorAll(".lng a").forEach(a=>a.classList.toggle("on",a.dataset.l===LANG));
+if(LANG!=="ar"){const h=$("#hh1");h.setAttribute("data-noi18n","");h.innerHTML=(LANG==="en"?'All <span class="rw" id="rw">factories</span><br>in one place':'<span class="rw" id="rw">Les usines</span><br>en un seul endroit')}
 setInterval(()=>{const r=$("#rw");r.classList.add("out");setTimeout(()=>{RI=(RI+1)%RW.length;r.textContent=RW[RI];r.classList.remove("out")},350)},2600);
 let SW="dir";
 document.querySelector(".st").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;SW=b.dataset.w;document.querySelectorAll(".st button").forEach(x=>x.classList.toggle("on",x===b));
   $("#hq").placeholder=SW==="ten"?"اسم المناقصة أو الجهة الطارحة…":SW==="rfq"?"إنت محتاج إيه؟ مثلاً: 500 متر كابلات جهد متوسط":"منتج، مصنع، أو قطاع…";$("#hsb").textContent=SW==="rfq"?"اطلب عروض":"ابحث";$("#hq").focus()});
 function go(k){if(location.hash==="#"+k)route();else location.hash=k}
-function liveCard(){const L=TT.slice(0,10);if(!L.length)return;let i=0,end=0;const box=$("#lvs"),ctr=$("#lvc"),bar=$("#lvp");
+function liveCard(){if(LANG!=="ar"&&LIVE&&!liveCard.srv){liveCard.srv=1;fetch("tenders.php?st=o&per=10&lang="+LANG,{cache:"no-cache"}).then(r=>r.json()).then(j=>{if(j&&j.items&&j.items.length){liveCard.raw=j.items;liveCard.L=j.items.map(x=>[x[1],x[2],"",x[5],x[7],"",x[0]])}}).catch(()=>{}).finally(()=>liveCard());return}
+const L=(liveCard.L||TT).slice(0,10);if(!L.length)return;let i=0,end=0;const box=$("#lvs"),ctr=$("#lvc"),bar=$("#lvp");
 const tick=()=>{let ms=Math.max(0,end-Date.now());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60;const p=n=>String(n).padStart(2,"0");
 ctr.innerHTML=[[d,"يوم"],[p(h),"ساعة"],[p(m),"دقيقة"],[p(sc),"ثانية"]].map((x,k)=>'<span'+(d<1&&k<3?' class="u"':'')+'>'+x[0]+'<em>'+x[1]+'</em></span>').join("")};
 const f=()=>{const t=L[i%L.length];end=new Date(t[4]+"T23:59:59").getTime();const old=box.querySelector(".lvx");if(old){old.classList.add("out");setTimeout(()=>old.remove(),550)}
-const n=document.createElement("div");n.className="lvx in";const b=document.createElement("b");b.textContent=t[0].length>110?t[0].slice(0,110)+"…":t[0];const e=document.createElement("span");e.className="lve";e.textContent=t[1];n.append(b,e);box.append(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove("in")));
+const n=document.createElement("div");n.className="lvx in";const b=document.createElement("b");b.textContent=cut(t[0],110);const e=document.createElement("span");e.className="lve";e.textContent=t[1];n.append(b,e);box.append(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove("in")));
 $("#lv").dataset.ref=t[6];$("#lvn").textContent=(i%L.length+1)+" / "+L.length;bar.classList.remove("go");void bar.offsetWidth;bar.classList.add("go");tick();i++};
 f();setInterval(f,5000);setInterval(tick,1000)}
 function countUp(){document.querySelectorAll(".figs b").forEach(b=>{if(LIVE&&b.id==="fT")return;const n=+String(b.textContent).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g,"");if(!n)return;const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=fmt(Math.round(n*e));if(k<1)requestAnimationFrame(st)})(t0)})}
@@ -914,7 +926,7 @@ function renderTenders(T){
     const c={};TT.forEach(t=>{if(t[3])c[t[3]]=(c[t[3]]||0)+1});const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]),mx=c[ks[0]]||1;
     $("#tsct").innerHTML+=ks.map(s=>`<option value="${esc(s)}">${esc(s)} (${fmt(c[s])})</option>`).join("");
     $("#tsb").innerHTML=ks.slice(0,8).map(s=>`<div><span>${esc(s)}</span><b>${fmt(c[s])}</b><i style="width:${c[s]/mx*100}%"></i></div>`).join("");
-    $("#tk").innerHTML=TT.slice(0,12).map(t=>`<a href="#tenders" data-ref="${esc(t[6])}">${esc(t[0].length>70?t[0].slice(0,70)+"…":t[0])}<span>${left(days(t[4]))}</span></a>`).join("");}
+    $("#tk").innerHTML=TT.slice(0,12).map(t=>`<a href="#tenders" data-ref="${esc(t[6])}">${esc(cut(t[0],70))}<span>${left(days(t[4]))}</span></a>`).join("");}
   if(LIVE){srvTenders();return}
   const q=$("#tq").value.trim(),sc=$("#tsct").value,tg=$("#tg").value,O=TT.filter(t=>(!sc||t[3]===sc)&&(!tg||t[2]===tg)&&(!q||t[0].includes(q)||t[1].includes(q))),n=Math.max(1,Math.ceil(O.length/15));TP=Math.min(TP,n-1);
   $("#tc").textContent=fmt(O.length)+" مناقصة سارية";
@@ -926,7 +938,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-ref]");if(
 ["#tq","#tsct","#tg"].forEach(s=>$(s).addEventListener("input",()=>{if(LIVE)return;TP=0;renderTenders()}));
 
 const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-const dAr=s=>{if(!s)return"";const [y,m,d]=s.split("-").map(Number);return fmt(d)+" "+MON[m-1]+" "+fmt(y)};
+const dAr=s=>{if(!s)return"";const [y,m,d]=s.split("-").map(Number);if(!y||!m||!d)return s;if(LANG!=="ar")return d+" "+MON[m-1]+" "+y;return fmt(d)+" "+MON[m-1]+" "+fmt(y)};
 const PLANS=[
  ["بداية","للشركات الصغيرة والورش اللي بتبدأ تبيع",2000,["مصر"],"مصر بس",["بروفايل المنشأة في الدليل","لحد 20 منتج بالصور","تنبيه يومي بمناقصات قطاع واحد","استقبال 10 طلبيات (RFQ) في الشهر","ظهور في نتايج البحث"]],
  ["نمو","للمصانع المتوسطة اللي عايزة توسّع عملاها",5000,["مصر","الخليج / أفريقيا"],"مصر + الخليج أو مصر + أفريقيا (تختار واحدة)",["كل مزايا «بداية»","3 قطاعات وكل المحافظات","لحد 100 منتج","استقبال 50 طلبية في الشهر","بيانات التواصل مع الجهات الطارحة","تنبيهات على الواتساب قبل الإغلاق","شارة «موثّق» بعد المراجعة"]],
@@ -977,9 +989,9 @@ function lockBox(title,items){return `<div class="lk"><h4>🔒 ${esc(title)}</h4
 function dd(tags,title,body,help){$("#ddt").innerHTML=tags.filter(Boolean).map(t=>Array.isArray(t)?`<span class="${t[1]}">${esc(t[0])}</span>`:`<span>${esc(t)}</span>`).join("");$("#ddh").textContent=title;$("#ddb").innerHTML=body;$("#dd").dataset.help=help||"";$("#dd").showModal();$("#dd").scrollTop=0}
 $("#dd").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){$("#dd").close();go(g.dataset.go);return}if(e.target.closest("[data-help]")){$("#dd").close();openSignup("مساعدة: "+$("#dd").dataset.help,"factory")}if(e.target===$("#dd"))$("#dd").close()});
 const kv=a=>`<div class="kv">${a.filter(x=>x&&x[1]).map(x=>`<div><small>${esc(x[0])}</small><b>${esc(x[1])}</b></div>`).join("")}</div>`;
-async function openTender(ref){const t=TT.find(x=>x[6]===ref);if(!t)return;const k=days(t[4]);
+async function openTender(ref){const t=TT.find(x=>x[6]===ref);if(!t){const r=(liveCard.raw||[]).find(x=>x[0]===ref);if(r){if(!SITEMS.find(x=>x[0]===ref))SITEMS.push(r);openSTender(ref)}return};const k=days(t[4]);
   dd([[left(k),"r"],t[3],G[t[2]],t[5]],t[0],`<p style="color:#596273">جاري تحميل التفاصيل…</p>`,t[0]);
-  let x=null;if(LIVE){try{const r=await fetch("tender.php?ref="+encodeURIComponent(ref),{cache:"no-cache"});if(r.ok)x=await r.json()}catch(e){}}
+  let x=null;if(LIVE){try{const r=await fetch("tender.php?ref="+encodeURIComponent(ref)+(LANG!=="ar"?"&lang="+LANG:""),{cache:"no-cache"});if(r.ok)x=await r.json()}catch(e){}}
   const w=(x&&x.w)||[],has=(x&&x.has)||{ct:true,no:true,val:false},items=[];if(has.ct)items.push("بيانات التواصل مع الجهة الطارحة","الإيميل والتليفون");if(has.no)items.push("رقم المناقصة");if(has.val)items.push("القيمة التقديرية");items.push("الكراسة والمستندات المطلوبة");
   $("#ddb").innerHTML=kv([["الجهة الطارحة",t[1]],["المحافظة",G[t[2]]||""],["نوع الطرح",(x&&x.k)||t[5]],["تاريخ النشر",x&&x.p?dAr(x.p):""],["آخر موعد",dAr(t[4])],["متبقي",left(k)]])
    +(x&&x.d?`<div><b>عن المناقصة</b><p>${esc(x.d)}</p></div>`:"")
@@ -995,24 +1007,24 @@ const CN={"eg": "مصر", "sa": "السعودية", "ae": "الإمارات", "q
 let TSV={st:"o",region:"",country:"",page:0},SVT=null,SITEMS=[];
 async function srvTenders(reset){if(reset)TSV.page=0;
   const q=$("#tq").value.trim(),u=new URLSearchParams({st:TSV.st,region:TSV.region,country:$("#tcc").value,sector:$("#tsct").value,q,page:TSV.page,per:15});
-  let J=null;try{const r=await fetch("tenders.php?"+u);J=await r.json()}catch(e){}
+  let J=null;try{const r=await fetch("tenders.php?"+u+(LANG!=="ar"?"&lang="+LANG:""));J=await r.json()}catch(e){}
   if(!J||!J.ok){$("#tc").textContent="تعذّر تحميل المناقصات، جرّب تاني.";return}
   if(!window._fT){window._fT=1;$("#fT").textContent=fmt(J.open);$("#hey").textContent="بيانات محدّثة النهارده · "+fmt(J.open)+" مناقصة سارية من مصر والعالم"}
   $("#tso").textContent=fmt(J.open);$("#tsc").textContent=fmt(J.closed);
   const rg=J.facets.region;$("#trg").innerHTML=`<button type="button" data-r="" class="${TSV.region?"":"on"}">كل المناطق</button>`+Object.keys(RGN).filter(k=>rg[k]||TSV.region===k).map(k=>`<button type="button" data-r="${k}" class="${TSV.region===k?"on":""}">${RGN[k]} ${fmt(rg[k]||0)}</button>`).join("");
-  const cv=$("#tcc").value;$("#tcc").innerHTML=`<option value="">كل الدول</option>`+Object.keys(J.facets.country).map(c=>`<option value="${c}" ${c===cv?"selected":""}>${esc(CN[c]||c)} (${fmt(J.facets.country[c])})</option>`).join("");
+  const cv=$("#tcc").value;$("#tcc").innerHTML=`<option value="">كل الدول</option>`+Object.keys(J.facets.country).map(c=>`<option value="${c}" ${c===cv?"selected":""}>${esc(cname(c))} (${fmt(J.facets.country[c])})</option>`).join("");
   const sv=$("#tsct").value;$("#tsct").innerHTML=`<option value="">كل القطاعات</option>`+Object.keys(J.facets.sector).map(s=>`<option ${s===sv?"selected":""}>${esc(s)}</option>`).join("");
   $("#tsb").innerHTML=(()=>{const ks=Object.keys(J.facets.sector).slice(0,8),mx=J.facets.sector[ks[0]]||1;return ks.map(s=>`<div><span>${esc(s)}</span><b>${fmt(J.facets.sector[s])}</b><i style="width:${J.facets.sector[s]/mx*100}%"></i></div>`).join("")})();
   SITEMS=J.items;const n=Math.max(1,Math.ceil(J.total/15));
   $("#tc").textContent=fmt(J.total)+(TSV.st==="o"?" مناقصة سارية":TSV.st==="c"?" مناقصة منتهية":" مناقصة");
-  $("#tl").innerHTML=J.items.map(t=>{const k=days(t[7]),[y,m,d]=(t[7]||"--").split("-"),cl=t[8]==="c";return `<div class="tr${cl?" cl":""}"><div class="d">${cl?"منتهية":left(k)}<small>${d}/${m}/${y}</small></div><div><h3><a href="#tenders" data-sref="${esc(t[0])}">${esc(t[1])}</a></h3><p>${esc(t[2])} · ${esc(CN[t[3]]||t[3])}</p><span class="tag">${esc(t[5])}</span><span class="tag ${cl?"x":"r"}">${cl?"منتهية":"سارية"}</span></div></div>`}).join("")||'<p class="cnt">مفيش مناقصات بالاختيار ده.</p>';
+  $("#tl").innerHTML=J.items.map(t=>{const k=days(t[7]),[y,m,d]=(t[7]||"--").split("-"),cl=t[8]==="c";return `<div class="tr${cl?" cl":""}"><div class="d">${cl?"منتهية":left(k)}<small>${d}/${m}/${y}</small></div><div><h3><a href="#tenders" data-sref="${esc(t[0])}">${esc(t[1])}</a></h3><p>${esc(t[2])} · ${esc(cname(t[3]))}</p><span class="tag">${esc(t[5])}</span><span class="tag ${cl?"x":"r"}">${cl?"منتهية":"سارية"}</span></div></div>`}).join("")||'<p class="cnt">مفيش مناقصات بالاختيار ده.</p>';
   $("#tp").innerHTML=n>1?`<button id="tpp" aria-label="السابق">›</button><span>${fmt(TSV.page+1)} من ${fmt(n)}</span><button id="tpn" aria-label="التالي">‹</button>`:"";
   if(n>1){$("#tpp").onclick=()=>{if(TSV.page>0){TSV.page--;srvTenders();$("#tenders").scrollIntoView()}};$("#tpn").onclick=()=>{if(TSV.page<n-1){TSV.page++;srvTenders();$("#tenders").scrollIntoView()}}}}
 async function openSTender(ref){const t=SITEMS.find(x=>x[0]===ref);if(!t)return;const cl=t[8]==="c",k=days(t[7]);
   dd([[cl?"منتهية":left(k),"r"],t[5],CN[t[3]]||t[3]],t[1],`<p style="color:#596273">جاري تحميل التفاصيل…</p>`,t[1]);
-  let x=null;try{const r=await fetch("tender.php?ref="+encodeURIComponent(ref),{cache:"no-cache"});if(r.ok)x=await r.json()}catch(e){}
+  let x=null;try{const r=await fetch("tender.php?ref="+encodeURIComponent(ref)+(LANG!=="ar"?"&lang="+LANG:""),{cache:"no-cache"});if(r.ok)x=await r.json()}catch(e){}
   const w=(x&&x.w)||[],has=(x&&x.has)||{},items=[];if(has.ct)items.push("بيانات التواصل مع الجهة الطارحة","الإيميل والتليفون");if(has.no)items.push("رقم المناقصة");if(has.val)items.push("القيمة التقديرية");items.push("الكراسة والمستندات المطلوبة");
-  $("#ddb").innerHTML=(cl?`<div style="background:#fff0ef;color:#b8241c;border-radius:12px;padding:10px 14px;font-weight:600">المناقصة دي انتهى موعدها يوم ${dAr(t[7])}.</div>`:"")+kv([["الجهة الطارحة",t[2]],["الدولة",CN[t[3]]||t[3]],["القطاع",t[5]],["نوع الطرح",x&&x.k],["تاريخ النشر",t[6]?dAr(t[6]):""],["آخر موعد",dAr(t[7])],["الحالة",cl?"منتهية":"سارية · "+left(k)]])
+  $("#ddb").innerHTML=(cl?`<div style="background:#fff0ef;color:#b8241c;border-radius:12px;padding:10px 14px;font-weight:600">المناقصة دي انتهى موعدها يوم ${dAr(t[7])}.</div>`:"")+kv([["الجهة الطارحة",t[2]],["الدولة",cname(t[3])],["القطاع",t[5]],["نوع الطرح",x&&x.k],["تاريخ النشر",t[6]?dAr(t[6]):""],["آخر موعد",dAr(t[7])],["الحالة",cl?"منتهية":"سارية · "+left(k)]])
    +(x&&x.d?`<div><b>عن المناقصة</b><p>${esc(x.d)}</p></div>`:"")
    +(w.length?`<div><b>تفاصيل الأعمال</b><ul>${w.slice(0,2).map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${w.length>2?`<div class="lkline" data-go="plans">🔒 <span>${fmt(w.length-2)} بند تفاصيل كمان للمشتركين</span></div>`:""}</div>`:"")
    +lockBox("بيانات للمشتركين",items)}
@@ -1037,7 +1049,7 @@ function renderExtra(J){
   const xc={};XX.forEach(x=>xc[x[1]]=(xc[x[1]]||0)+1);
   $("#xs").innerHTML=`<button type="button" data-s="">كل الدول ${fmt(XX.length)}</button>`+Object.keys(xc).sort((a,b)=>xc[b]-xc[a]).slice(0,11).map(k=>`<button type="button" data-s="${esc(k)}">${esc(k)} ${fmt(xc[k])}</button>`).join("");
   renderExport();
-  $("#awl").innerHTML=J.A.slice(0,9).map(a=>`<div><b>${esc(a[1])}</b><p>${esc(a[0].length>140?a[0].slice(0,140)+"…":a[0])}</p><small>${esc(a[2])} · ${dAr(a[3])}${a[4]?" · "+fmt(a[4])+" مليون ج.م":""}</small></div>`).join("");
+  $("#awl").innerHTML=J.A.slice(0,9).map(a=>`<div><b>${esc(a[1])}</b><p>${esc(cut(a[0],140))}</p><small>${esc(a[2])} · ${dAr(a[3])}${a[4]?" · "+fmt(a[4])+" مليون ج.م":""}</small></div>`).join("");
   $("#mk").innerHTML=J.M.map(m=>{const up=m[3]>=0;return `<div><span>${esc(m[1])}</span><b>${new Intl.NumberFormat("ar-EG",{maximumFractionDigits:2}).format(m[2])}</b><i class="${up?"up":"dn"}">${up?"▲":"▼"} ${new Intl.NumberFormat("ar-EG",{maximumFractionDigits:2}).format(Math.abs(m[3]))}٪</i><span style="font-size:12.5px">${esc(m[0])} · إغلاق ${dAr(m[4])}</span></div>`}).join("");
   EV=E;$("#evl").innerHTML=E.slice(0,7).map((e,ei)=>{const [y,m,d]=e[1].split("-").map(Number);const t=`<a href="#events" data-ev="${ei}">${esc(e[0])}</a>`;return `<div class="ev"><div class="dt">${fmt(d)}<small>${MON[m-1]}</small></div><div><h3>${t}</h3><p>${esc([e[3],e[4]].filter(Boolean).join(" · "))}${e[2]&&e[2]!==e[1]?" · لحد "+dAr(e[2]):""}</p></div></div>`}).join("");
   NW=J.N;$("#nwl").innerHTML=J.N.slice(0,7).map((n,ni)=>`<div class="nw"><h3><a href="#events" data-nw="${ni}">${esc(n[0])}</a></h3><p>${dAr(n[1])}${n[2]?" · "+esc(n[2]):""}</p></div>`).join("");
@@ -1067,6 +1079,9 @@ fetch("data.json").then(r=>r.json()).then(J=>{
 }
 </script>
 <style id="mv-css">
+@media(min-width:1101px){.top .lng,.top #hjb,.brand{flex:none}.brand b{white-space:nowrap}.top .nav{min-width:0;overflow-x:auto;scrollbar-width:none}.top .nav::-webkit-scrollbar{display:none}#hjb{white-space:nowrap}}
+@media(min-width:1101px){html[lang=fr] .nav a{padding:10px 3px;font-size:12.5px}html[lang=fr] .brand small{display:none}.top .in{flex-wrap:nowrap;gap:14px}.nav a{padding:10px 7px;font-size:14.5px}html[dir=ltr] .nav a{padding:10px 6px;font-size:14px}.brand small{white-space:nowrap}}
+
 @media (prefers-reduced-motion:no-preference){
 .mv{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--mvd,0ms)}
 .mv.mv-on{opacity:1;transform:none}
