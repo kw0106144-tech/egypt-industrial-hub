@@ -140,15 +140,18 @@ def run():
     import concurrent.futures as cf, socket
     socket.setdefaulttimeout(25)
     res = {}
-    with cf.ThreadPoolExecutor(16) as ex:
-        futs = [ex.submit(one, l) for l in E.strip().splitlines()]
+    ex = cf.ThreadPoolExecutor(16)
+    futs = [ex.submit(one, l) for l in E.strip().splitlines()]
+    try:
         for f in cf.as_completed(futs, timeout=900):
             try: k, v = f.result(); res[k] = v
             except Exception: pass
+    except cf.TimeoutError: pass
+    ex.shutdown(wait=False, cancel_futures=True)
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(OUT))
     with os.fdopen(fd, "w", encoding="utf-8") as f: json.dump(res, f, ensure_ascii=False, indent=0)
     os.chmod(tmp, 0o640); os.replace(tmp, OUT); os.system("chown root:www-data " + OUT)
     ok = [k for k, v in res.items() if v["email"] or v["phone"] or v["contact"]]
     print("entities", len(res), "with contacts", len(ok), "email", sum(1 for v in res.values() if v["email"]),
           "phone", sum(1 for v in res.values() if v["phone"]), "contact page only", sum(1 for v in res.values() if v["contact"] and not (v["email"] or v["phone"])))
-if __name__ == "__main__": run()
+if __name__ == "__main__": run(); os._exit(0)
