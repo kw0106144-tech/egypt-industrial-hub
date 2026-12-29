@@ -50,7 +50,7 @@ button,select,input{font:inherit;font-size:16px}
   <div class="in">
     <a class="brand" href="#top">
       <img src="logo-mark.png" alt="شعار Egypt Industrial Hub" width="48" height="42">
-      <span><b>Egypt Industrial Hub</b><small>البوابة الصناعية المصرية · نسخة تجريبية</small></span>
+      <span><b>Egypt Industrial Hub</b><small>البوابة الصناعية المصرية · نسخة أولى</small></span>
     </a>
     <nav class="nav" aria-label="الأقسام">
       <a href="#dir">المصانع</a><a href="#zones">المناطق الصناعية</a><a href="#tenders">المناقصات</a><a href="#rfq">الطلبيات</a><a href="#projects">المشروعات</a><a href="#export">التصدير</a><a href="#market">السوق</a><a href="#services">الخدمات</a><a href="#plans">الباقات</a>
@@ -307,6 +307,8 @@ button,select,input{font:inherit;font-size:16px}
           <p>كل صباح على الواتساب والإيميل: المناقصات الجديدة في قطاعك، وتذكير قبل الإغلاق بأسبوع و3 أيام ويوم.</p>
           <form id="af">
             <select id="as" aria-label="قطاعك"><option value="">اختار قطاعك</option></select>
+            <input class="f" id="am" type="tel" placeholder="رقم الواتساب" aria-label="رقم الواتساب" dir="ltr" style="border:0">
+            <input class="f" id="ae" type="email" placeholder="الإيميل (اختياري)" aria-label="الإيميل" dir="ltr" style="border:0">
             <button class="btn" type="submit" style="background:#fff;color:#b8241c">فعّل التنبيه</button>
             <div class="ok" id="ao" hidden></div>
           </form>
@@ -358,6 +360,10 @@ button,select,input{font:inherit;font-size:16px}
         <input class="f" id="rqp" required placeholder="المنتج أو الخدمة (مثلاً: كابلات جهد متوسط)" aria-label="المنتج">
         <select class="f" id="rqs" aria-label="القطاع"><option value="">اختار القطاع</option></select>
         <div class="two"><input class="f" id="rqq" placeholder="الكمية" aria-label="الكمية"><select class="f" id="rqg" aria-label="المحافظة"><option value="">كل المحافظات</option></select></div>
+        <textarea class="f" id="rqd" rows="3" placeholder="المواصفات وأي تفاصيل (اختياري)" aria-label="التفاصيل" style="padding:12px 14px;resize:vertical"></textarea>
+        <div class="two"><input class="f" id="rqn" placeholder="اسمك" aria-label="الاسم" autocomplete="name"><input class="f" id="rqc" placeholder="اسم الشركة" aria-label="الشركة" autocomplete="organization"></div>
+        <div class="two"><input class="f" id="rqm" type="tel" placeholder="الموبايل" aria-label="الموبايل" autocomplete="tel" dir="ltr"><input class="f" id="rqe" type="email" placeholder="الإيميل" aria-label="الإيميل" autocomplete="email" dir="ltr"></div>
+        <input type="text" name="website" id="rqw" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <div class="hit" id="rqh">اختار القطاع وهنقولك طلبيتك هتوصل لكام مصنع وشركة.</div>
         <button class="btn" type="submit">ابعت الطلبية للموردين</button>
         <div class="ok" id="rqo" hidden></div>
@@ -595,6 +601,29 @@ button,select,input{font:inherit;font-size:16px}
 </section>
 
 <style>
+.dlg{border:0;border-radius:22px;padding:0;max-width:520px;width:calc(100% - 24px);box-shadow:0 30px 80px rgba(0,0,0,.35);color:#0f1420;background:#fff}
+.dlg::backdrop{background:rgba(10,20,56,.6)}
+.dlg form{display:grid;gap:10px;padding:24px}
+.dlg h3{font-size:24px}.dlg .pl2{color:#596273;margin:0}
+.dlg .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlg .f{width:100%;background:#fff;color:#0f1420}
+.dlg .row{display:flex;gap:10px}.dlg .row .btn{flex:1}
+.dlg .ok{background:#eefaf2;border-radius:12px;padding:12px 14px}
+.dlg .er{background:#fff0ef;color:#b8241c;border-radius:12px;padding:10px 14px}
+@media(max-width:480px){.dlg .two{grid-template-columns:1fr}}
+</style>
+<dialog class="dlg" id="sgd"><form id="sgf" method="dialog">
+  <h3 id="sgt">اشترك</h3><p class="pl2" id="sgs"></p>
+  <input class="f" id="sgc" required placeholder="اسم الشركة أو المصنع" autocomplete="organization">
+  <div class="two"><input class="f" id="sgn" required placeholder="اسمك" autocomplete="name"><select class="f" id="sgsec"><option value="">القطاع</option></select></div>
+  <div class="two"><input class="f" id="sgm" type="tel" placeholder="الموبايل" autocomplete="tel" dir="ltr"><input class="f" id="sge" type="email" placeholder="الإيميل" autocomplete="email" dir="ltr"></div>
+  <textarea class="f" id="sgx" rows="2" placeholder="ملاحظات (اختياري)" style="padding:12px 14px"></textarea>
+  <input type="text" id="sgw" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <div id="sgo" hidden></div>
+  <div class="row"><button class="btn" type="submit" id="sgb">ابعت الطلب</button><button class="btn" type="button" id="sgx2" style="background:#eef1f8;color:#0a1438">إلغاء</button></div>
+</form></dialog>
+
+<style>
 .foot{background:#0a1438;color:#c9d5ff;font-size:14.5px}
 .foot .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
 .foot b{color:#fff;display:block;margin-bottom:10px;font-family:Cairo,sans-serif;font-size:16px}
@@ -637,8 +666,22 @@ const SV=[
  ["#4d7c0f","العمالة الفنية والتدريب","فنيين ومهندسين مدرّبين، وبرامج تدريب تطبيقي للعمالة الصناعية.","M24 6a7 7 0 1 0 0 14a7 7 0 1 0 0-14M8 42c2-10 9-15 16-15s14 5 16 15"]];
 $("#ig").innerHTML=INV.map(x=>`<a href="${x[2]}" target="_blank" rel="noopener"><svg viewBox="0 0 56 56" fill="none" stroke="var(--tintk)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="54" height="54" rx="14" fill="var(--tint)" stroke="none"/><path d="${x[3]}" transform="translate(4 4) scale(.86)"/></svg><h3>${x[0]}</h3><p>${x[1]}</p><span>افتح الموقع الرسمي ←</span></a>`).join("");
 $("#sv").innerHTML=SV.map(x=>`<div style="background:${x[0]}"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${x[3]}"/></svg><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("");
-$("#jb").onclick=()=>{$("#jo").hidden=false};
-$("#af").addEventListener("submit",e=>{e.preventDefault();const o=$("#ao");o.hidden=false;o.textContent="دي نسخة تجريبية: التنبيهات هتتفعّل مع إطلاق البوابة."});
+$("#jb").onclick=()=>openSignup("","factory");
+$("#af").addEventListener("submit",async e=>{e.preventDefault();const o=$("#ao");o.hidden=false;if(!$("#as").value){o.textContent="اختار قطاعك الأول";return}if(!$("#am").value.trim()&&!$("#ae").value.trim()){o.textContent="اكتب رقم الواتساب أو الإيميل";return}const r=await post({type:"alert",sector:$("#as").value,phone:$("#am").value,email:$("#ae").value});o.textContent=r.ok?"تمام، اتسجّلت في تنبيهات «"+$("#as").value+"». هتوصلك أول ما الخدمة تبدأ.":r.demo?DEMO:(r.error||"حصلت مشكلة، جرّب تاني");if(r.ok)$("#af").reset()});
+
+const LIVE=/(^|\.)hub\.elhousenigroup\.com$/.test(location.hostname)||location.hostname==="localhost";
+async function post(o){if(!LIVE)return {ok:false,demo:true};try{const r=await fetch("api.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});return await r.json()}catch(e){return {ok:false,error:"في مشكلة في الاتصال، جرّب تاني"}}}
+const DEMO="دي نسخة عرض. التسجيل الحقيقي شغّال على hub.elhousenigroup.com";
+let SG={};
+function openSignup(plan,kind){SG={plan,kind};const per=PER_==="y"?"سنوي":"شهري";
+  $("#sgt").textContent=kind==="buyer"?"سجّل كمشتري":kind==="enterprise"?"طلب عرض كبار الصناعة":plan?"اشترك في «"+plan+"»":"سجّل مصنعك";
+  $("#sgs").textContent=plan?("الباقة: "+plan+(kind==="enterprise"||plan.indexOf("مجان")>=0?"":" · "+per)+". فريق البوابة هيكلمك يأكد البيانات ويبعتلك رابط الدفع."):"سيب بياناتك وفريق البوابة هيكلمك يكمّل تسجيل مصنعك.";
+  $("#sgo").hidden=true;$("#sgb").disabled=false;$("#sgd").showModal()}
+$("#sgx2").onclick=()=>$("#sgd").close();
+$("#sgf").addEventListener("submit",async e=>{e.preventDefault();const o=$("#sgo");
+  if(!$("#sgm").value.trim()&&!$("#sge").value.trim()){o.hidden=false;o.className="er";o.textContent="اكتب الموبايل أو الإيميل علشان نوصلك";return}
+  $("#sgb").disabled=true;const r=await post({type:"signup",kind:SG.kind||"factory",plan:SG.plan||"",period:PER_,company:$("#sgc").value,name:$("#sgn").value,sector:$("#sgsec").value,phone:$("#sgm").value,email:$("#sge").value,notes:$("#sgx").value,website:$("#sgw").value});
+  o.hidden=false;if(r.ok){o.className="ok";o.textContent="وصلنا طلبك. فريق البوابة هيكلمك قريب.";setTimeout(()=>$("#sgd").close(),2600);$("#sgf").reset()}else{o.className=r.demo?"ok":"er";o.textContent=r.demo?DEMO:(r.error||"حصلت مشكلة، جرّب تاني");$("#sgb").disabled=false}});
 
 function today(){const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()]}
 function days(s){const [y,m,d]=s.split("-").map(Number),[a,b,c]=today();return Math.round((Date.UTC(y,m-1,d)-Date.UTC(a,b-1,c))/864e5)}
@@ -759,7 +802,7 @@ function renderPlans(){
   $("#pl").innerHTML=PLANS.map((p,i)=>{const y=PER_==="y",v=y?p[2]*10:p[2];return `<article class="${i===2?"hot":""}"><h3>${p[0]}</h3><div class="for">${p[1]}</div><div class="pr">${fmt(v)} <small>ج.م / ${y?"سنة":"شهر"}</small></div><div class="was">${y?`<s>${fmt(p[2]*12)}</s><b>وفّرت ${fmt(p[2]*2)} ج.م</b>`:`أو ${fmt(p[2]*10)} ج.م في السنة`}</div><ul>${p[3].map(f=>`<li>${f}</li>`).join("")}</ul><button class="btn" type="button" data-plan="${p[0]}" style="${i===2?"":"background:var(--navy)"}">اشترك في ${p[0]}</button></article>`}).join("");
 }
 document.querySelector(".tg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){PER_=b.dataset.p;renderPlans()}});
-$("#plans").addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(!b)return;const o=$("#pok");o.hidden=false;o.textContent="اخترت باقة «"+b.dataset.plan+"». دي نسخة تجريبية: الاشتراك والدفع هيتفتحوا مع إطلاق البوابة على دومينها.";o.scrollIntoView({block:"nearest"})});
+$("#plans").addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(!b)return;const p=b.dataset.plan;openSignup(p,p==="كبار الصناعة"?"enterprise":p.indexOf("مشتري")===0?"buyer":"factory")});
 renderPlans();
 
 let PJ=[],PJS="",PJP=0;
@@ -783,7 +826,11 @@ function rfqHit(){const s=$("#rqs").value,g=$("#rqg").value;if(!s){$("#rqh").tex
   const all=D.filter(r=>r[1]===s).length,loc=g?D.filter(r=>r[1]===s&&r[2]===g).length:all;
   $("#rqh").innerHTML=`<b>${fmt(all)}</b>مصنع وشركة في قطاع «${esc(s)}» في الدليل${g?`، منهم ${fmt(loc)} في ${esc(G[g]||"")}`:""}. طلبيتك هتوصلهم كلهم.`}
 ["#rqs","#rqg"].forEach(s=>$(s).addEventListener("input",rfqHit));
-$("#rqf").addEventListener("submit",e=>{e.preventDefault();const o=$("#rqo");o.hidden=false;o.textContent="دي نسخة تجريبية: إرسال الطلبيات للموردين هيتفتح مع إطلاق البوابة على دومينها."});
+$("#rqf").addEventListener("submit",async e=>{e.preventDefault();const o=$("#rqo");o.hidden=false;o.style.background="";
+  if(!$("#rqm").value.trim()&&!$("#rqe").value.trim()){o.style.background="#fff0ef";o.textContent="اكتب الموبايل أو الإيميل علشان العروض توصلك";return}
+  const s=$("#rqs").value,g=$("#rqg").value,reach=s?D.filter(r=>r[1]===s&&(!g||r[2]===g)).length:0;
+  const r=await post({type:"rfq",product:$("#rqp").value,sector:s,qty:$("#rqq").value,gov:g,details:$("#rqd").value,name:$("#rqn").value,company:$("#rqc").value,phone:$("#rqm").value,email:$("#rqe").value,reach,website:$("#rqw").value});
+  if(r.ok){o.textContent="وصلتنا طلبيتك رقم "+fmt(r.id)+". فريق البوابة هيراجعها ويبعتها للمصانع المناسبة، والعروض هتوصلك.";$("#rqf").reset();rfqHit()}else{o.style.background=r.demo?"":"#fff0ef";o.textContent=r.demo?DEMO:(r.error||"حصلت مشكلة، جرّب تاني")}});
 
 function renderExtra(J){
   $("#rqs").innerHTML+=$("#ds").innerHTML.replace(/<option value="">[^<]*<\/option>/,"");$("#rqg").innerHTML+=J.G.map(g=>`<option value="${g[0]}">${esc(g[1])}</option>`).join("");
@@ -809,7 +856,7 @@ fetch("data.json").then(r=>r.json()).then(J=>{
   const ss=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);ss.forEach((s,i)=>SC[s]=i);
   $("#fD").textContent=fmt(D.length);$("#fZ").textContent=fmt(ZZ.length);
   $("#ds").innerHTML+=ss.map(s=>`<option value="${esc(s)}">${esc(s)} (${fmt(cnt[s])})</option>`).join("");
-  $("#as").innerHTML+=ss.map(s=>`<option>${esc(s)}</option>`).join("");
+  $("#as").innerHTML+=ss.map(s=>`<option>${esc(s)}</option>`).join("");$("#sgsec").innerHTML+=ss.map(s=>`<option>${esc(s)}</option>`).join("");
   $("#dg").innerHTML+=J.G.map(g=>`<option value="${g[0]}">${esc(g[1])}</option>`).join("");
   $("#sg").innerHTML=ss.slice(0,12).map(s=>`<button type="button" data-s="${esc(s)}"><span>${esc(s)}</span><b>${fmt(cnt[s])}</b></button>`).join("");
   D.forEach(r=>{if(r[2])GF[r[2]]=(GF[r[2]]||0)+1});const GN={};J.G.forEach(g=>GN[g[1]]=g[0]);J.P.forEach(p=>{const k=GN[p[1]]||GN[p[1].replace(/^ال/,'')];if(k)GP[k]=(GP[k]||0)+1});

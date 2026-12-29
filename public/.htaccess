@@ -1,0 +1,4 @@
+Options -Indexes
+<Files "data.json">
+  Header set Cache-Control "public, max-age=3600"
+</Files>
