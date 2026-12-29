@@ -744,7 +744,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>new Intl.NumberFormat(LANG==="ar"?"ar-EG":"en-US").format(n);
 const TR=x=>(window.tr?window.tr(x):x),cut=(x,n)=>{x=TR(x||"");return x.length>n?x.slice(0,n)+"…":x};
-const cname=c=>{if(LANG==="ar"||!c)return CN[c]||c;if(c==="intl")return LANG==="fr"?"International":"International";try{return new Intl.DisplayNames([LANG],{type:"region"}).of(String(c).toUpperCase())||c}catch(e){return CN[c]||c}};
+const cname=c=>{if(!c)return LANG==="ar"?"غير محدد":LANG==="fr"?"Non précisé":"Not specified";if(LANG==="ar")return CN[c]||c;if(c==="intl")return LANG==="fr"?"International":"International";try{return new Intl.DisplayNames([LANG],{type:"region"}).of(String(c).toUpperCase())||c}catch(e){return CN[c]||c}};
 const PAL=["#1d3fb0","#e3342a","#0f766e","#b45309","#7c3aed","#0369a1","#be185d","#4d7c0f"];
 const ZT={industrial_city:"مدن صناعية",industrial_area:"مناطق صناعية",free_zone:"مناطق حرة",tech_park:"مناطق تكنولوجية",port_zone:"مناطق موانئ",investment_zone:"مناطق استثمارية"};
 const ZC={industrial_city:"#ffd36b",industrial_area:"#ffffff",free_zone:"#ff8a80",tech_park:"#7ee0d0",port_zone:"#9db4f6",investment_zone:"#ffb86b"};

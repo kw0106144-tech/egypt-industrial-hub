@@ -103,7 +103,7 @@
     e.preventDefault(); try { localStorage.setItem("eih-lang", a.getAttribute("data-l")); } catch (x) {}
     location.href = location.pathname + "?lang=" + a.getAttribute("data-l") + location.hash;
   });
-  fetch("i18n-" + L + ".json?v=1").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("i18n-" + L + ".json?v=2").then(function (r) { return r.json(); }).then(function (d) {
     D = d;
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   }).catch(function () { document.documentElement.classList.remove("i18n-wait"); });
