@@ -1058,7 +1058,10 @@ fetch("data.json").then(r=>r.json()).then(J=>{
   $("#qc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#ds").value=b.dataset.s;$("#dq").value="";PG=0;renderDir();go("dir")});
   $("#hey").textContent="بيانات محدّثة النهارده · "+fmt(TT.length)+" مناقصة سارية";
   const XC=[["dir","pv/p2252.jpg",fmt(D.length),"دليل المصانع","مصانع وشركات بالقطاع والمحافظة"],["zones","pv/p1947.jpg",fmt(ZZ.length),"المناطق الصناعية","خريطة تفاعلية للمناطق والمصانع"],["tenders","pv/p4319.jpg",fmt(TT.length),"المناقصات","سارية الآن من كل الجهات"],["rfq","pv/p2233.jpg","مجاناً","الطلبيات","اطلب عروض أسعار من المصانع"],["projects","pv/p4010.jpg",fmt(PJ.length),"المشروعات","مشروعات محتاجة توريد"],["export","pv/p4450.jpg",fmt(XX.length),"التصدير","مناقصات بره مصر للمصدّرين"],["market","pv/p1675.jpg",fmt(J.M.length),"البورصة الصناعية","أسعار إغلاق أسهم الصناعة"],["events","pv/p4011.jpg",fmt(J.E.filter(e=>days(e[2]||e[1])>=0).length),"المعارض والأخبار","معارض جاية وأخبار القطاع"],["plans","pv/p2237.jpg","من "+fmt(2000),"الباقات","ج.م في الشهر · وفّر شهرين سنوي"]];
-  $("#xp").innerHTML=XC.map(c=>`<a href="#${c[0]}" style="background-image:url(${c[1]})"><span class="bg"></span><em>افتح ←</em><b>${c[2]}</b><h3>${esc(c[3])}</h3><span>${esc(c[4])}</span></a>`).join("");
+  $("#xp").innerHTML=XC.map(c=>`<a href="#${c[0]}" style="background-image:url(${c[1]})"><span class="bg"></span><em>افتح ←</em><b data-xk="${c[0]}">${c[2]}</b><h3>${esc(c[3])}</h3><span>${esc(c[4])}</span></a>`).join("");
+  if(LIVE)fetch("tenders.php?st=o&per=1",{cache:"no-cache"}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const rg=(j.facets&&j.facets.region)||{};const out=j.open-(rg.eg||0);
+    const t=document.querySelector('[data-xk="tenders"]'),x=document.querySelector('[data-xk="export"]');if(t)t.textContent=fmt(j.open);if(x)x.textContent=fmt(out);
+    const xs=x&&x.parentNode.querySelector("span:last-child");if(xs)xs.textContent="مناقصات سارية بره مصر في الخليج وأفريقيا وأوروبا والعالم"}).catch(()=>{});
   liveCard();route();countUp();
 }).catch(()=>{$("#dc").textContent="تعذّر تحميل البيانات، افتح الصفحة تاني."});
 }
