@@ -110,9 +110,7 @@ def phones(html, cc):
         t = re.sub(r"[^\d+]", "", t)
         if 7 <= len(re.sub(r"\D", "", t)) <= 15 and t not in out: out.append(t)
     return out[:2]
-def run():
-    res = {}
-    for line in E.strip().splitlines():
+def one(line):
         cc, name, dom, word = line.split("|")
         rec = {"site": "", "email": "", "phone": "", "contact": "", "checked": datetime.date.today().isoformat()}
         html, base = "", ""
@@ -120,7 +118,7 @@ def run():
             base, html = get(u)
             if html: break
         if not html or (word not in html and norm(word) not in norm(html)):
-            res[cc + "|" + norm(name)] = rec; continue
+            return cc + "|" + norm(name), rec
         host = urllib.parse.urlparse(base).netloc
         rec["site"] = "https://" + host + "/"
         pages = [html]
@@ -137,8 +135,16 @@ def run():
         pref = sorted(set(full), key=lambda e: (0 if re.match(r"(tender|procure|purchas|bid|munaqas|info|contact|cs|care)", e, re.I) else 1, e))
         rec["email"] = pref[0] if pref else ""
         ph = phones(alltxt, CC[cc]); rec["phone"] = ph[0] if ph else ""
-        res[cc + "|" + norm(name)] = rec
-        time.sleep(1)
+        return cc + "|" + norm(name), rec
+def run():
+    import concurrent.futures as cf, socket
+    socket.setdefaulttimeout(25)
+    res = {}
+    with cf.ThreadPoolExecutor(16) as ex:
+        futs = [ex.submit(one, l) for l in E.strip().splitlines()]
+        for f in cf.as_completed(futs, timeout=900):
+            try: k, v = f.result(); res[k] = v
+            except Exception: pass
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(OUT))
     with os.fdopen(fd, "w", encoding="utf-8") as f: json.dump(res, f, ensure_ascii=False, indent=0)
     os.chmod(tmp, 0o640); os.replace(tmp, OUT); os.system("chown root:www-data " + OUT)
