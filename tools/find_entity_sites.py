@@ -14,6 +14,7 @@ BAN = re.compile(r"عسكر|دفاع|الجيش|القوات|شرطة|الداخ
 BADDOM = re.compile(r"(etimad|tender|monaqasat|bayt|linkedin|facebook|twitter|x\.com|instagram|youtube|wikipedia|google|maps|tiktok|zawya|argaam|"
                     r"gulfbusiness|yellowpages|dalil|daleeli|saudiyellow|bidding|biddetail|scribd|pdf|blogspot|wordpress|news|sabq|okaz|alriyadh\.com|spa\.gov)", re.I)
 OKDOM = re.compile(r"\.(gov|edu|org|com|net|med)\.(sa|om|kw|bh|ae|qa|eg)$|\.(sa|om|kw|bh|ae|qa|eg)$|\.(gov|edu)$|\.com$|\.org$|\.net$", re.I)
+PORTALS = {"balady.gov.sa", "gov.om", "my.gov.sa", "u.ae", "bahrain.bh", "hukoomi.gov.qa", "e.gov.kw", "gov.sa", "gov.ae", "gov.bh", "gov.kw", "gov.qa"}
 STOP = set(norm(w) for w in "و ال في من على عن الى إلى لل بال وزارة هيئة الهيئة العامة العام شركة مؤسسة المؤسسة جامعة مكتب الديوان السعودية سلطنة دولة مملكة".split())
 def words(s):
     return [w for w in re.findall(r"[\u0600-\u06FFa-zA-Z]{3,}", norm(s)) if w not in STOP]
@@ -53,7 +54,8 @@ def pick(name, res):
     for title, link, bonus in cands:
         host = urllib.parse.urlparse(link).netloc.lower().split(":")[0]
         if host.startswith("www."): host = host[4:]
-        if not host or BADDOM.search(host) or not OKDOM.search(host): continue
+        if not host or BADDOM.search(host) or not OKDOM.search(host) or host in PORTALS: continue
+        if re.search(r"\.(com|net)$", host) and not bonus: continue
         tw = set(words(title)); hit = sum(1 for w in need if w in tw)
         if hit / len(need) >= 0.6 or (bonus and hit / len(need) >= 0.4):
             return host, max(need, key=len)
@@ -68,13 +70,13 @@ def main():
     todo = missing(); q = 0; found = 0
     for cc, name, n in todo:
         k = cc + "|" + norm(name)
-        if k in sites: continue
         if k not in cache:
             if q >= MAXQ: break
             try: cache[k] = serper(name + " " + CNAME.get(cc, "") + " الموقع الرسمي", cc if cc != "eg" else "eg", key); q += 1
             except Exception as e: print("serper error", type(e).__name__); break
             time.sleep(0.3)
         p = pick(name, cache[k])
+        if k in sites and not p: del sites[k]
         if p: sites[k] = {"cc": cc, "name": name, "domain": p[0], "word": p[1], "tenders": n}; found += 1
     for path, obj in ((CACHE, cache), (OUT, sites)):
         fd, tmp = tempfile.mkstemp(dir=DATA)

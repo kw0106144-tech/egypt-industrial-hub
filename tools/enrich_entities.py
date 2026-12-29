@@ -110,7 +110,7 @@ def phones(html, cc):
         t = re.sub(r"[^\d+]", "", t)
         d = t[1:] if t.startswith("+") else (t[2:] if t.startswith("00") else None)
         ok = False
-        if d is not None: ok = d.startswith(cc) and 7 <= len(d) - len(cc) <= 10
+        if d is not None: ok = d.startswith(cc) and not d[len(cc):].startswith("0") and 7 <= len(d) - len(cc) <= 10
         elif cc == "966": ok = bool(re.fullmatch(r"920\d{6}|9200\d{5}|800\d{7}|0\d{8,9}", t))
         elif cc in ("968", "973", "965", "974"): ok = bool(re.fullmatch(r"[1-9]\d{7}", t))
         elif cc == "971": ok = bool(re.fullmatch(r"0\d{8,9}|800\d{3,7}", t))
