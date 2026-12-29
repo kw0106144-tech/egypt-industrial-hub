@@ -557,6 +557,17 @@ section[hidden]{display:none!important}
 .bg li::before{content:"✓";position:absolute;inset-inline-start:2px;top:5px;color:#0f766e;font-weight:800}
 .bg .btn{width:100%;background:#0f766e}.bg .was{font-size:14px;color:var(--mute);margin-top:6px;min-height:1.6em}.bg .was s{margin-inline-end:6px}.bg .was b{color:#0f7b3e}
 @media(max-width:800px){.bg{grid-template-columns:1fr}.bg .pro ul{columns:1}}
+.pl .sc{margin-top:16px;background:#eef3ff;border-radius:14px;padding:12px 14px}
+.pl .sc small{display:block;font-weight:700;color:#1d3fb0;font-size:13px;margin-bottom:6px}
+.pl .sc span{display:inline-block;background:#1d3fb0;color:#fff;border-radius:99px;padding:3px 11px;font-size:13px;margin:0 0 5px 5px;font-weight:600}
+.pl .sc em{display:block;font-style:normal;font-size:13px;color:#3b4a6b;margin-top:2px}
+.cov{margin-top:28px;background:var(--bg);border:1.5px solid var(--line);border-radius:22px;padding:clamp(16px,2.5vw,28px);overflow-x:auto}
+.cov h3{font-size:22px;margin-bottom:4px}.cov p{color:var(--mute);margin:0 0 14px}
+.cov table{width:100%;border-collapse:collapse;min-width:620px}
+.cov th,.cov td{padding:11px 10px;text-align:center;border-bottom:1px solid var(--line);font-size:15px}
+.cov th:first-child,.cov td:first-child{text-align:start;font-weight:600}
+.cov thead th{font:800 16px Cairo,sans-serif;color:var(--tintk)}
+.cov .y{color:#0f7b3e;font-weight:800;font-size:18px}.cov .n{color:#c3c9d4}.cov .o{color:#b45309;font-size:13px;font-weight:700}
 .pnote{color:var(--mute);font-size:14px;margin-top:16px}
 .pok{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px}
 @media(max-width:1100px){.pl{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -566,7 +577,7 @@ section[hidden]{display:none!important}
 <section class="plans band" id="plans" data-page="plans">
   <div class="in">
     <h2>باقات العضوية</h2>
-    <p class="lead">باقات للمصانع والشركات، وباقات للمشترين. الاشتراك السنوي بسعر 10 شهور بس: وفّر شهرين.</p>
+    <p class="lead">كل باقة ليها نطاق: من مصر بس لحد العالم كله، في المناقصات وطلبات الأسعار والشركات والمصانع والموردين. الاشتراك السنوي بسعر 10 شهور بس: وفّر شهرين.</p>
     <div class="tg" role="group" aria-label="مدة الاشتراك"><button type="button" data-p="m">شهري</button><button type="button" data-p="y" class="on">سنوي<em>وفّر شهرين</em></button></div>
     <div class="pl" id="pl"></div>
     <div class="ent">
@@ -575,6 +586,7 @@ section[hidden]{display:none!important}
         <h3>كبار الصناعة</h3>
         <p>للمجموعات الصناعية والمصانع الكبيرة والشركات القابضة: كل قوة البوابة متفصّلة على شركتك، بفريق شغّال معاك.</p>
         <ul>
+          <li><b>🌍 النطاق: العالم كله · كل القارات</b></li>
           <li>كل مزايا باقة «ريادة» لكل مصانع المجموعة</li>
           <li>مدير حساب وفريق متابعة مخصص</li>
           <li>مستخدمين بلا حدود لكل الإدارات</li>
@@ -586,6 +598,20 @@ section[hidden]{display:none!important}
         </ul>
       </div>
       <div><div class="pr" id="entp">300,000 ج.م<small id="ents">في السنة · أو 30,000 ج.م في الشهر</small></div><button class="btn" type="button" data-plan="كبار الصناعة">اطلب عرض كبار الصناعة</button></div>
+    </div>
+    <div class="cov" id="cov">
+      <h3>نطاق كل باقة</h3>
+      <p>النطاق بيحدد المناطق اللي بتوصلك منها المناقصات وطلبات الأسعار، والشركات والمصانع والموردين اللي تقدر توصلهم.</p>
+      <table>
+        <thead><tr><th>المنطقة</th><th>بداية</th><th>نمو</th><th>احترافي</th><th>ريادة</th><th>كبار الصناعة</th></tr></thead>
+        <tbody>
+          <tr><td>🇪🇬 مصر</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>🌴 الخليج (السعودية، الإمارات، قطر، الكويت، عُمان، البحرين)</td><td class="n">—</td><td class="o">واحدة من الاتنين</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>🌍 أفريقيا</td><td class="n">—</td><td class="o">واحدة من الاتنين</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>🇪🇺 أوروبا</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>🌏 آسيا والأمريكتين وأستراليا (العالم كله)</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+        </tbody>
+      </table>
     </div>
     <div class="byr" id="buyers">
       <h3 class="t">باقات المشترين</h3>
@@ -633,6 +659,7 @@ section[hidden]{display:none!important}
   <input class="f" id="sgc" required placeholder="اسم الشركة أو المصنع" autocomplete="organization">
   <div class="two"><input class="f" id="sgn" required placeholder="اسمك" autocomplete="name"><select class="f" id="sgsec"><option value="">القطاع</option></select></div>
   <div class="two"><input class="f" id="sgm" type="tel" placeholder="الموبايل" autocomplete="tel" dir="ltr"><input class="f" id="sge" type="email" placeholder="الإيميل" autocomplete="email" dir="ltr"></div>
+  <select class="f" id="sgreg" hidden><option value="">اختار المنطقة التانية مع مصر</option><option>الخليج</option><option>أفريقيا</option></select>
   <textarea class="f" id="sgx" rows="2" placeholder="ملاحظات (اختياري)" style="padding:12px 14px"></textarea>
   <input type="text" id="sgw" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
   <div id="sgo" hidden></div>
@@ -716,11 +743,11 @@ let SG={};
 function openSignup(plan,kind){SG={plan,kind};const per=PER_==="y"?"سنوي":"شهري";
   $("#sgt").textContent=kind==="buyer"?"سجّل كمشتري":kind==="enterprise"?"طلب عرض كبار الصناعة":plan?"اشترك في «"+plan+"»":"سجّل مصنعك";
   $("#sgs").textContent=plan?("الباقة: "+plan+(kind==="enterprise"||plan.indexOf("مجان")>=0?"":" · "+per)+". فريق البوابة هيكلمك يأكد البيانات ويبعتلك رابط الدفع."):"سيب بياناتك وفريق البوابة هيكلمك يكمّل تسجيل مصنعك.";
-  $("#sgo").hidden=true;$("#sgb").disabled=false;$("#sgd").showModal()}
+  $("#sgreg").hidden=plan!=="نمو";$("#sgreg").required=plan==="نمو";$("#sgo").hidden=true;$("#sgb").disabled=false;$("#sgd").showModal()}
 $("#sgx2").onclick=()=>$("#sgd").close();
 $("#sgf").addEventListener("submit",async e=>{e.preventDefault();const o=$("#sgo");
   if(!$("#sgm").value.trim()&&!$("#sge").value.trim()){o.hidden=false;o.className="er";o.textContent="اكتب الموبايل أو الإيميل علشان نوصلك";return}
-  $("#sgb").disabled=true;const r=await post({type:"signup",kind:SG.kind||"factory",plan:SG.plan||"",period:PER_,company:$("#sgc").value,name:$("#sgn").value,sector:$("#sgsec").value,phone:$("#sgm").value,email:$("#sge").value,notes:$("#sgx").value,website:$("#sgw").value});
+  $("#sgb").disabled=true;const r=await post({type:"signup",kind:SG.kind||"factory",plan:SG.plan||"",period:PER_,company:$("#sgc").value,name:$("#sgn").value,sector:$("#sgsec").value,phone:$("#sgm").value,email:$("#sge").value,notes:(SG.plan==="نمو"&&$("#sgreg").value?"النطاق: مصر + "+$("#sgreg").value+". ":"")+$("#sgx").value,website:$("#sgw").value});
   o.hidden=false;if(r.ok){o.className="ok";o.textContent="وصلنا طلبك. فريق البوابة هيكلمك قريب.";setTimeout(()=>$("#sgd").close(),2600);$("#sgf").reset()}else{o.className=r.demo?"ok":"er";o.textContent=r.demo?DEMO:(r.error||"حصلت مشكلة، جرّب تاني");$("#sgb").disabled=false}});
 
 const HSL=[["hv/v0", "صناعات البترول والبتروكيماويات", "طاقة وصناعات تحويلية"], ["hv/v1", "التشغيل والصناعات المعدنية", "مصانع ومخارط وخطوط إنتاج"], ["hv/v2", "الموانئ والتصدير", "حاويات وشحن بحري"], ["hv/v3", "اللحام والإنشاءات المعدنية", "هياكل ومشروعات"], ["hv/v4", "المحاجر والتعدين والمقاولات", "معدات ثقيلة ونقل"], ["hv/v5", "النقل البحري والحاويات", "سلاسل الإمداد"]];
@@ -871,16 +898,17 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-ref]");if(
 const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const dAr=s=>{if(!s)return"";const [y,m,d]=s.split("-").map(Number);return fmt(d)+" "+MON[m-1]+" "+fmt(y)};
 const PLANS=[
- ["بداية","للشركات الصغيرة والورش اللي بتبدأ تبيع",2000,["بروفايل المنشأة في الدليل","لحد 20 منتج بالصور","تنبيه يومي بمناقصات قطاع واحد","استقبال 10 طلبيات (RFQ) في الشهر","ظهور في نتايج البحث"]],
- ["نمو","للمصانع المتوسطة اللي عايزة توسّع عملاها",5000,["كل مزايا «بداية»","3 قطاعات وكل المحافظات","لحد 100 منتج","استقبال 50 طلبية في الشهر","بيانات التواصل مع الجهات الطارحة","تنبيهات على الواتساب قبل الإغلاق","شارة «موثّق» بعد المراجعة"]],
- ["احترافي","للمصانع اللي بتدخل مناقصات ومشروعات كبيرة",10000,["كل مزايا «نمو»","قطاعات ومنتجات بلا حدود","طلبيات بلا حدود + تنبيه فوري بكل طلبية","المشروعات تحت التنفيذ واحتياجاتها","مناقصات التصدير الدولية","مساعدة في تجهيز ملف المناقصة","أولوية في نتايج البحث","3 مستخدمين"]],
- ["ريادة","للمصانع الكبيرة والمصدّرين",20000,["كل مزايا «احترافي»","ظهور مميز في الرئيسية وصدارة قطاعك","أولوية في الطلبيات الكبيرة والتصدير","حملة ترويج شهرية لمنتجاتك","ترسيات المنافسين وتقرير سوق القطاع","ترشيح لمشترين من بره مصر","مدير حساب","10 مستخدمين"]]];
+ ["بداية","للشركات الصغيرة والورش اللي بتبدأ تبيع",2000,["مصر"],"مصر بس",["بروفايل المنشأة في الدليل","لحد 20 منتج بالصور","تنبيه يومي بمناقصات قطاع واحد","استقبال 10 طلبيات (RFQ) في الشهر","ظهور في نتايج البحث"]],
+ ["نمو","للمصانع المتوسطة اللي عايزة توسّع عملاها",5000,["مصر","الخليج / أفريقيا"],"مصر + الخليج أو مصر + أفريقيا (تختار واحدة)",["كل مزايا «بداية»","3 قطاعات وكل المحافظات","لحد 100 منتج","استقبال 50 طلبية في الشهر","بيانات التواصل مع الجهات الطارحة","تنبيهات على الواتساب قبل الإغلاق","شارة «موثّق» بعد المراجعة"]],
+ ["احترافي","للمصانع اللي بتدخل مناقصات ومشروعات كبيرة",10000,["مصر","الخليج","أفريقيا"],"مصر + الخليج + أفريقيا",["كل مزايا «نمو»","قطاعات ومنتجات بلا حدود","طلبيات بلا حدود + تنبيه فوري بكل طلبية","المشروعات تحت التنفيذ واحتياجاتها","مساعدة في تجهيز ملف المناقصة","أولوية في نتايج البحث","3 مستخدمين"]],
+ ["ريادة","للمصانع الكبيرة والمصدّرين",20000,["مصر","الخليج","أفريقيا","أوروبا"],"مصر + الخليج + أفريقيا + أوروبا",["كل مزايا «احترافي»","ظهور مميز في الرئيسية وصدارة قطاعك","أولوية في الطلبيات الكبيرة والتصدير","حملة ترويج شهرية لمنتجاتك","ترسيات المنافسين وتقرير سوق القطاع","ترشيح لمشترين من بره مصر","مدير حساب","10 مستخدمين"]]];
+const SCOPE_NOTE="النطاق بيشمل: المناقصات، وطلبات الأسعار (RFQs)، والشركات والمصانع والموردين في المناطق دي.";
 let PER_="y";
 function renderPlans(){
   document.querySelectorAll(".tg button").forEach(b=>b.classList.toggle("on",b.dataset.p===PER_));
   $("#entp").firstChild.textContent=fmt(PER_==="y"?300000:30000)+" ج.م";$("#ents").textContent=PER_==="y"?"في السنة · وفّرت "+fmt(60000)+" ج.م":"في الشهر · أو "+fmt(300000)+" ج.م في السنة";
   {const y=PER_==="y";$("#byp").innerHTML=fmt(y?30000:3000)+` <small>ج.م / ${y?"سنة":"شهر"}</small>`;$("#byw").innerHTML=y?`<s>${fmt(36000)}</s><b>وفّرت ${fmt(6000)} ج.م</b>`:`أو ${fmt(30000)} ج.م في السنة`;}
-  $("#pl").innerHTML=PLANS.map((p,i)=>{const y=PER_==="y",v=y?p[2]*10:p[2];return `<article class="${i===2?"hot":""}"><h3>${p[0]}</h3><div class="for">${p[1]}</div><div class="pr">${fmt(v)} <small>ج.م / ${y?"سنة":"شهر"}</small></div><div class="was">${y?`<s>${fmt(p[2]*12)}</s><b>وفّرت ${fmt(p[2]*2)} ج.م</b>`:`أو ${fmt(p[2]*10)} ج.م في السنة`}</div><ul>${p[3].map(f=>`<li>${f}</li>`).join("")}</ul><button class="btn" type="button" data-plan="${p[0]}" style="${i===2?"":"background:var(--navy)"}">اشترك في ${p[0]}</button></article>`}).join("");
+  $("#pl").innerHTML=PLANS.map((p,i)=>{const y=PER_==="y",v=y?p[2]*10:p[2];return `<article class="${i===2?"hot":""}"><h3>${p[0]}</h3><div class="for">${p[1]}</div><div class="pr">${fmt(v)} <small>ج.م / ${y?"سنة":"شهر"}</small></div><div class="was">${y?`<s>${fmt(p[2]*12)}</s><b>وفّرت ${fmt(p[2]*2)} ج.م</b>`:`أو ${fmt(p[2]*10)} ج.م في السنة`}</div><div class="sc"><small>🌍 نطاق التغطية</small><div>${p[3].map(r=>`<span>${r}</span>`).join("")}</div><em>${p[4]}</em></div><ul>${p[5].map(f=>`<li>${f}</li>`).join("")}</ul><button class="btn" type="button" data-plan="${p[0]}" style="${i===2?"":"background:var(--navy)"}">اشترك في ${p[0]}</button></article>`}).join("");
 }
 document.querySelector(".tg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){PER_=b.dataset.p;renderPlans()}});
 $("#plans").addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(!b)return;const p=b.dataset.plan;openSignup(p,p==="كبار الصناعة"?"enterprise":p.indexOf("مشتري")===0?"buyer":"factory")});
