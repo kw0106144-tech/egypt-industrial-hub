@@ -138,6 +138,34 @@ def ocds(base, name, cc, since_param):
     save(name + ".json", list(out.values())); return len(out)
 def ukcf(): return ocds("https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search?stages=tender&limit=100", "ukcf", "gb", "publishedFrom")
 def ukfts(): return ocds("https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?stages=tender&limit=100", "ukfts", "gb", "updatedFrom")
-for name, fn in (("ted", ted), ("wb", wb), ("ca", canada), ("ukcf", ukcf), ("ukfts", ukfts)):
+
+def usa():
+    """SAM.gov needs the owner's own free API key, typed by him into /root/.eih-sam-key (never in the repo)."""
+    try: key = open("/root/.eih-sam-key").read().strip()
+    except Exception: print("usa: no key yet (skipped)"); return 0
+    out, frm = {}, (today - datetime.timedelta(days=90)).strftime("%m/%d/%Y")
+    for page in range(8):
+        d = req("https://api.sam.gov/opportunities/v2/search?api_key=%s&postedFrom=%s&postedTo=%s&ptype=o,k,p&limit=1000&offset=%d"
+                % (urllib.request.quote(key), frm, today.strftime("%m/%d/%Y"), page * 1000))
+        L = d.get("opportunitiesData") or []
+        for x in L:
+            dl = str(x.get("responseDeadLine") or "")[:10]
+            pocs = x.get("pointOfContact") or []
+            em = next((p.get("email") for p in pocs if p.get("email")), "") or ""
+            tel = next((p.get("phone") for p in pocs if p.get("phone")), "") or ""
+            dept = x.get("fullParentPathName") or x.get("department") or ""
+            if dl < T or not (em or tel) or re.search(r"DEFENSE|ARMY|NAVY|AIR FORCE|HOMELAND|MARINE|POLICE|SECURITY", dept, re.I): continue
+            ct = [c for c in (["name", next((p.get("fullName") for p in pocs if p.get("fullName")), "")], ["email", em], ["phone", tel]) if c[1]]
+            naics = str(x.get("naicsCode") or "")
+            sec = {"23": "construction", "54": "professional", "33": "manufacturing", "31": "manufacturing", "32": "manufacturing", "42": "trade",
+                   "48": "logistics", "49": "logistics", "51": "technology", "56": "services", "61": "education", "62": "health", "22": "energy"}.get(naics[:2], "services")
+            ref = "us-" + str(x.get("noticeId"))
+            out[ref] = [ref, "us", sec, "", "", (x.get("title") or "").strip(), dept.replace(".", " — "), "", "", dept.split(".")[-1].strip(),
+                        str(x.get("postedDate") or "")[:10], dl, "", {"no": x.get("solicitationNumber") or "", "ct": ct, "email": em}]
+        if len(L) < 1000: break
+        time.sleep(1)
+    save("us.json", list(out.values())); return len(out)
+import re
+for name, fn in (("ted", ted), ("wb", wb), ("ca", canada), ("ukcf", ukcf), ("ukfts", ukfts), ("us", usa)):
     try: print(name, fn())
     except Exception as e: print(name, "FAILED (previous file kept):", e, file=sys.stderr)
